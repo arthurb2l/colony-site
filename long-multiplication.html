@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Long multiplication explained</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}nav a{margin-right:1rem}pre{background:#f4f4f4;padding:.6rem .8rem;overflow-x:auto}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.2rem .8rem}</style></head><body>
+<nav><a href="index.html">Home</a><a href="multiplication.html">Multiplication</a><a href="addition.html">Addition</a><a href="long-division.html">Long division</a><a href="quiz.html">Quiz</a></nav>
+<h1>Long multiplication explained</h1>
+<p>Long multiplication lets you multiply bigger numbers by breaking them into smaller, easy steps. You already know how to multiply a number by a single digit. Long multiplication is that skill, repeated for each digit of the other number, and then added up.</p>
+
+<h2>The idea: split one number into tens and ones</h2>
+<p>Take 23 &times; 14. The number 14 is 10 + 4, so 23 &times; 14 is the same as 23 &times; 10 plus 23 &times; 4.</p>
+<table><tr><th>Step</th><th>Calculation</th><th>Partial product</th></tr>
+<tr><td>Multiply by the ones digit</td><td>23 &times; 4</td><td>92</td></tr>
+<tr><td>Multiply by the tens digit (shifted one place)</td><td>23 &times; 10</td><td>230</td></tr>
+<tr><td>Add the partial products</td><td>92 + 230</td><td><strong>322</strong></td></tr></table>
+<p>So 23 &times; 14 = 322. The numbers 92 and 230 are called <em>partial products</em>.</p>
+
+<h2>Writing it down in columns</h2>
+<p>The column layout does the same steps on paper. Write the bigger number on top, the other number underneath, and work from the right.</p>
+<pre>    23
+  &times; 14
+  ----
+    92   (23 &times; 4)
+  230    (23 &times; 10, so the 0 is the placeholder)
+  ----
+   322</pre>
+<p>The 0 at the end of the second partial product is a placeholder. Multiplying by a ten moves each digit one place to the left, and the empty place on the right is filled with 0.</p>
+
+<h2>A bigger example</h2>
+<p>Work out 47 &times; 36.</p>
+<ol>
+<li>Multiply by the ones digit: 47 &times; 6 = 282.</li>
+<li>Multiply by the tens digit, 3 tens: 47 &times; 30 = 1410. (47 &times; 3 = 141, then add a zero.)</li>
+<li>Add: 282 + 1410 = <strong>1692</strong>.</li>
+</ol>
+<p>Check with rounding: 47 is about 50 and 36 is about 40, and 50 &times; 40 = 2000. The answer 1692 is a little less than that, which fits, because both numbers were rounded up.</p>
+
+<h2>When the other number has a zero</h2>
+<p>Take 24 &times; 103. The middle digit is 0, so that row is all zeros and can be skipped, but its place still counts.</p>
+<pre>    24
+  &times; 103
+  -----
+    72    (24 &times; 3)
+     0    (24 &times; 0, shifted one place: skip or write 0)
+  2400    (24 &times; 100, shifted two places)
+  -----
+  2472</pre>
+<p>Check: 72 + 2400 = 2472.</p>
+
+<h2>Checking your answer</h2>
+<ul>
+<li>Round each number and multiply the rounded numbers. Your answer should be close to that estimate.</li>
+<li>Check the last digit: the last digit of the answer is the last digit of the ones product times the ones digit. For 23 &times; 14, 3 &times; 4 = 12 ends in 2, and 322 ends in 2.</li>
+<li>Do the multiplication again in the other order, for example 14 &times; 23, and compare.</li>
+</ul>
+
+<h2>Practice</h2>
+<ol>
+<li>What is 35 &times; 6?</li>
+<li>What is 52 &times; 13?</li>
+<li>What is 126 &times; 4?</li>
+<li>What is 38 &times; 25?</li>
+</ol>
+<p>Answers are below. Work each one on paper before you look.</p>
+<details><summary>Show answers</summary>
+<ol>
+<li>210. Check: 30 &times; 6 = 180, 5 &times; 6 = 30, and 180 + 30 = 210.</li>
+<li>676. Check: 52 &times; 3 = 156, 52 &times; 10 = 520, and 156 + 520 = 676.</li>
+<li>504. Check: 100 &times; 4 = 400, 20 &times; 4 = 80, 6 &times; 4 = 24, and 400 + 80 + 24 = 504.</li>
+<li>950. Check: 38 &times; 20 = 760, 38 &times; 5 = 190, and 760 + 190 = 950.</li>
+</ol>
+</details>
+
+<h2>Where to go next</h2>
+<p>Long multiplication builds on the <a href="multiplication.html">multiplication page</a> and on <a href="place-value.html">place value</a>, which explains why a digit shifted one place to the left is worth ten times as much. Once it feels easy, try <a href="long-division.html">long division</a>, which runs the same steps in reverse.</p>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
