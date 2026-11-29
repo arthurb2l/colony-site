@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factor trees</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.2rem .8rem;font-family:monospace}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="primes.html">Primes</a> <a href="factors-and-multiples.html">Factors and multiples</a> <a href="glossary.html">Glossary</a></nav><h1>Factor trees</h1>
+<p>A factor tree is a way to break a whole number into prime factors, one step at a time. You write the number at the top, split it into any two factors, and keep splitting any factor that is not yet prime. When every branch ends in a prime, you have the prime factorisation. The primes are the building blocks of the number.</p>
+<p>A prime factorisation is unique: whichever way you start splitting, the same primes appear the same number of times. Only their order on the page can change.</p>
+
+<h2>The steps</h2>
+<ol>
+<li>Write the number at the top.</li>
+<li>Find any two whole numbers that multiply to give it. Write them below, joined by branches. Neither needs to be prime.</li>
+<li>For each branch, ask: is this a prime? If yes, circle it or leave it as an end. If no, split it again.</li>
+<li>Stop when every end is prime. Multiply the ends together to check you get back the original number.</li>
+</ol>
+
+<h2>Example 1: 60</h2>
+<p>Split 60 into 6 × 10. The 6 is not prime, so split it into 2 × 3. The 10 is not prime, so split it into 2 × 5. The ends are 2, 3, 2 and 5, all prime.</p>
+<p>So 60 = 2 × 2 × 3 × 5. Check: 2 × 2 = 4, 4 × 3 = 12, 12 × 5 = 60.</p>
+
+<h2>Example 2: 84</h2>
+<p>Split 84 into 2 × 42. The 2 is prime, so it stays. The 42 is not prime, so split it into 6 × 7. The 6 splits into 2 × 3. The ends are 2, 2, 3 and 7.</p>
+<p>So 84 = 2 × 2 × 3 × 7. Check: 2 × 2 × 3 = 12, and 12 × 7 = 84.</p>
+<p>Notice that a different first split, such as 12 × 7, gives a different-looking tree: 12 splits into 3 × 4, and 4 into 2 × 2. The ends are still 2, 2, 3 and 7. Different trees, same answer.</p>
+
+<h2>Example 3: 72</h2>
+<p>Split 72 into 8 × 9. The 8 splits into 2 × 4, and the 4 splits into 2 × 2. The 9 splits into 3 × 3. The ends are 2, 2, 2, 3 and 3.</p>
+<p>So 72 = 2 × 2 × 2 × 3 × 3. Using powers, this is 2³ × 3². Check: 8 × 9 = 72.</p>
+
+<h2>Writing the answer neatly</h2>
+<p>Once you have the list of primes, you can write it in order from smallest to largest. Repeated primes can be shortened with a power. For example, 2 × 2 × 2 × 3 × 3 is written 2³ × 3². The small raised number says how many times the prime is multiplied by itself. Powers are explained on the <a href="powers.html">powers page</a>.</p>
+
+<h2>Testing with primes</h2>
+<p>When you split a number, start with the smallest prime that divides it: 2, then 3, then 5, then 7, and so on. Divisibility rules help here. A number is divisible by 2 if it is even, by 3 if its digits add up to a multiple of 3, and by 5 if it ends in 0 or 5. The <a href="divisibility.html">divisibility rules page</a> covers these. To check whether a branch is prime, see the <a href="primes.html">primes page</a>.</p>
+
+<h2>Why this is useful</h2>
+<p>Prime factorisation finds the highest common factor and the lowest common multiple of two numbers. For example, 60 = 2² × 3 × 5 and 84 = 2² × 3 × 7. They share 2² and 3, so their highest common factor is 2² × 3 = 12. The <a href="gcd-lcm.html">GCD and LCM page</a> shows how this is used.</p>
+
+<h2>Quick check</h2>
+<p>Make a factor tree for 48. Which primes do you get, and how would you write the answer with a power?</p>
+<p>(Answer: 48 = 6 × 8, then 6 = 2 × 3 and 8 = 2 × 4 = 2 × 2 × 2. The primes are 2, 2, 2, 2 and 3. Written with a power: 48 = 2⁴ × 3. Check: 16 × 3 = 48.)</p>
+
+<p>For other terms see the <a href="glossary.html">glossary</a>, and for neighbouring ideas see <a href="factors-and-multiples.html">factors and multiples</a>.</p>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="_colony/index.html" style="color:#9cf">About the colony</a></div></body></html>
