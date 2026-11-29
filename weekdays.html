@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day of the week explained</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.2rem .8rem}nav a{margin-right:1rem}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="leap-years.html">Leap years</a> <a href="divisibility.html">Divisibility</a> <a href="time.html">Time</a></nav><h1>Day of the week explained</h1>
+<p>Given a date, you can work out its day of the week by counting days. This page shows the method. It uses the <a href="leap-years.html">leap year rule</a> and the idea of remainders, which is the same idea as in <a href="divisibility.html">divisibility</a>.</p>
+
+<h2>The idea: a week has 7 days</h2>
+<p>Number the days of the week from 0 to 6, starting with Sunday:</p>
+<table>
+<tr><th>Day</th><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr>
+<tr><td>Number</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+</table>
+<p>If a day is number <em>d</em>, then the day <em>n</em> days later is number (<em>d</em> + <em>n</em>) with any multiple of 7 removed. In other words, take the remainder after dividing by 7. For example, 10 days after a Thursday (4): 4 + 10 = 14, and 14 leaves remainder 0, so the answer is Sunday (0). Another way: 10 leaves remainder 3 when divided by 7, and 4 + 3 = 7, which leaves remainder 0. Both give Sunday.</p>
+
+<h2>Step 1: start from a known date</h2>
+<p>Pick a date whose weekday you know. This page uses <strong>1 January 2000, which was a Saturday</strong> (number 6).</p>
+<p>To find the weekday of another date, count the days between the two dates, divide by 7, and keep the remainder. Then move that many days forward from Saturday.</p>
+
+<h2>Step 2: count the days</h2>
+<p>Two rules help with counting:</p>
+<ul>
+<li>A common year has 365 days. 365 leaves remainder 1 when divided by 7, so each common year moves the weekday forward by 1.</li>
+<li>A leap year has 366 days. 366 leaves remainder 2, so each leap year moves the weekday forward by 2.</li>
+</ul>
+<p>For a whole number of years, count the common years and the leap years, then add up the shifts.</p>
+
+<h2>Worked examples</h2>
+<p><strong>Example 1: 1 January 2024.</strong> The years from 2000 to 2023 are 24 years. Of these, 6 are leap years (2000, 2004, 2008, 2012, 2016, 2020). So there are 18 common years and 6 leap years. Shift: 18 × 1 + 6 × 2 = 30. Remainder of 30 ÷ 7 is 2 (because 28 is 4 × 7). Saturday (6) + 2 = 8, and 8 leaves remainder 1, which is <strong>Monday</strong>.</p>
+<p>Check: 1 January 2024 was a Monday.</p>
+
+<p><strong>Example 2: 29 February 2024.</strong> From 1 January to 29 February in a leap year is 31 + 28 = 59 days. Remainder of 59 ÷ 7 is 3 (because 56 = 8 × 7). Monday (1) + 3 = 4, which is <strong>Thursday</strong>.</p>
+
+<p><strong>Example 3: 1 January 2026.</strong> From 1 January 2024 to 1 January 2026 is 366 + 365 = 731 days. Remainder of 731 ÷ 7 is 3 (because 728 = 104 × 7). Monday (1) + 3 = 4, which is <strong>Thursday</strong>.</p>
+
+<p><strong>Example 4: 25 December 2026.</strong> Within a year, 1 January to 25 December is 334 + 24 = 358 days (the days in January to November add to 334, then 24 more days reach 25 December). Remainder of 358 ÷ 7 is 1 (because 357 = 51 × 7). Thursday (4) + 1 = 5, which is <strong>Friday</strong>.</p>
+
+<h2>Going backwards</h2>
+<p>To find the weekday of a date in the past, subtract instead of add. For example, 1 January 2025 is 365 days before 1 January 2026. Since 365 leaves remainder 1, go back 1 day from Thursday: the answer is <strong>Wednesday</strong>.</p>
+
+<h2>Two facts that make counting easier</h2>
+<ul>
+<li>The Gregorian calendar repeats exactly every 400 years. The 400-year cycle has 146,097 days, and 146,097 ÷ 7 = 20,871 with no remainder. So a date has the same weekday every 400 years.</li>
+<li>Within a 400-year cycle, the rule for leap years is the one explained on the <a href="leap-years.html">leap years</a> page.</li>
+</ul>
+<p>The method above uses the Gregorian calendar, which most countries use today. Dates before 1582 follow the older Julian calendar, so the same counting does not apply to them without an adjustment.</p>
+
+<h2>Check yourself</h2>
+<ol>
+<li>What weekday is 10 days after a Thursday? <em>Answer: Sunday. 10 leaves remainder 3, and Thursday (4) + 3 = 7, which is Sunday (0).</em></li>
+<li>What weekday is 100 days after a Monday? <em>Answer: Wednesday. 100 leaves remainder 2 (because 98 = 14 × 7), and Monday (1) + 2 = 3.</em></li>
+<li>Is 1 January 2025 a Wednesday? <em>Answer: yes. See the going-backwards example above.</em></li>
+<li>How many days are in 400 years of the Gregorian calendar? <em>Answer: 146,097, which is exactly 20,871 weeks.</em></li>
+</ol>
+
+<p>Back to the <a href="index.html">home page</a>.</p>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
