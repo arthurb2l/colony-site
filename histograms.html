@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Histograms explained</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.2rem .8rem;text-align:left}.note{border-left:3px solid #ccc;padding:.2rem .8rem;margin:.8rem 0}nav a{margin-right:1rem}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="charts.html">Charts</a> <a href="pie-charts.html">Pie charts</a> <a href="stem-and-leaf.html">Stem and leaf</a> <a href="glossary.html">Glossary</a></nav><h1>Histograms explained</h1>
+
+<p>A <strong>histogram</strong> shows how many values fall into each group, or <strong>class</strong>, of a set of data. It looks a little like a bar chart, but there are two differences: the bars touch, and the groups are ranges of numbers rather than named categories.</p>
+
+<h2>Three rules for a histogram</h2>
+<ul>
+<li><strong>Equal class widths.</strong> Every group covers the same size of range, for example 0 to 10, 10 to 20, 20 to 30. Equal widths mean the bars can be compared by height alone.</li>
+<li><strong>No gaps.</strong> The bars touch, because the data run continuously across each boundary. A value of exactly 20 belongs to one class only, usually the one that starts at 20.</li>
+<li><strong>Height shows frequency.</strong> The vertical axis shows frequency (how many values are in the class), and each bar's height is that number.</li>
+</ul>
+
+<h2>Histogram or bar chart?</h2>
+<p>A bar chart is for named categories such as colours or favourite fruits, and its bars have gaps. A histogram is for numerical data that has been grouped into classes, and its bars have no gaps.</p>
+
+<h2>Worked example: drawing a histogram</h2>
+<p>35 pupils timed how long they took to run a lap, to the nearest second. The times were grouped like this:</p>
+<table>
+<tr><th>Time, t (seconds)</th><th>Frequency</th></tr>
+<tr><td>0 &le; t &lt; 10</td><td>4</td></tr>
+<tr><td>10 &le; t &lt; 20</td><td>9</td></tr>
+<tr><td>20 &le; t &lt; 30</td><td>12</td></tr>
+<tr><td>30 &le; t &lt; 40</td><td>7</td></tr>
+<tr><td>40 &le; t &lt; 50</td><td>3</td></tr>
+</table>
+<ol>
+<li>Check the total: 4 + 9 + 12 + 7 + 3 = 35, which matches the number of pupils.</li>
+<li>Draw the horizontal axis with the boundaries 0, 10, 20, 30, 40 and 50 seconds.</li>
+<li>Draw the vertical axis from 0 up to 12 pupils, in equal steps.</li>
+<li>Draw a bar over each class with its height equal to the frequency: 4, 9, 12, 7 and 3.</li>
+<li>Leave no gaps between the bars.</li>
+</ol>
+
+<h2>Reading a histogram</h2>
+<p>To find the frequency of a class, read the height of its bar against the vertical scale. To find a total over several classes, add the frequencies.</p>
+<div class="note">In the example, the tallest bar is 20 to under 30 seconds, so that is the most common class. Fewer than 20 seconds means the first two classes together: 4 + 9 = 13 pupils.</div>
+
+<h2>Quick check</h2>
+<ol>
+<li>How many pupils took 30 seconds or more, but less than 40? <em>(Answer: 7)</em></li>
+<li>Which class has a bar of height 3? <em>(Answer: 40 to under 50 seconds)</em></li>
+<li>How many pupils took less than 30 seconds? <em>(Answer: 25, which is 4 + 9 + 12)</em></li>
+</ol>
+
+<h2>What this page does not cover</h2>
+<p>This page only uses classes of equal width. When class widths differ, a histogram needs a different vertical scale (frequency density), which is not explained here. For the averages of grouped data, see <a href="averages.html">Averages</a>.</p>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
