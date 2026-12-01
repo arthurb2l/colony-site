@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cumulative frequency and the median class</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}nav a{margin-right:1rem}table{border-collapse:collapse;margin:.5rem 0}td,th{border:1px solid #ccc;padding:.2rem .8rem;text-align:left}.note{border-left:3px solid #ccc;padding:.2rem .8rem;margin:.8rem 0;color:#444}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="frequency-tables.html">Frequency tables</a> <a href="averages.html">Averages</a> <a href="box-plots.html">Box plots</a> <a href="glossary.html">Glossary</a></nav><h1>Cumulative frequency and the median class</h1>
+<p>A cumulative frequency table adds up the frequencies as you go down the table. Each entry is a running total: how many values have been counted so far. It is a quick way to answer questions such as "how many values are less than 10?" and to find the middle value of grouped data.</p>
+
+<h2>Building a cumulative frequency column</h2>
+<p>Start with a grouped frequency table. Here are the times, in minutes, that 30 pupils took to finish a puzzle:</p>
+<table>
+<tr><th>Time (minutes)</th><th>Frequency</th></tr>
+<tr><td>0 to under 5</td><td>4</td></tr>
+<tr><td>5 to under 10</td><td>9</td></tr>
+<tr><td>10 to under 15</td><td>11</td></tr>
+<tr><td>15 to under 20</td><td>6</td></tr>
+</table>
+<p>Add a cumulative frequency column. The first entry is the first frequency. Each later entry is the previous cumulative frequency plus the frequency in that row:</p>
+<table>
+<tr><th>Time (minutes)</th><th>Frequency</th><th>Cumulative frequency</th></tr>
+<tr><td>0 to under 5</td><td>4</td><td>4</td></tr>
+<tr><td>5 to under 10</td><td>9</td><td>4 + 9 = 13</td></tr>
+<tr><td>10 to under 15</td><td>11</td><td>13 + 11 = 24</td></tr>
+<tr><td>15 to under 20</td><td>6</td><td>24 + 6 = 30</td></tr>
+</table>
+<p class="note">Check your work: the last cumulative frequency must equal the total number of values. Here it is 30, and there were 30 pupils, so the column is complete.</p>
+
+<h2>The upper class boundary</h2>
+<p>A cumulative frequency always refers to the upper class boundary, the top end of the last class counted. In the table above, the cumulative frequency 13 is the number of pupils who took under 10 minutes. The upper boundary of the 5 to under 10 class is 10, so 13 pupils took less than 10 minutes.</p>
+<p>The upper boundaries are 5, 10, 15 and 20. Each cumulative frequency is the count of values below the matching boundary.</p>
+
+<h2>Finding the median class</h2>
+<p>The median is the middle value when the values are put in order. With 30 values, the middle position is (30 + 1) ÷ 2 = 15.5, which lies between the 15th and 16th values. For grouped data you do not know the exact value, so you find the <b>median class</b>: the class that contains the middle position.</p>
+<ol>
+<li>Find n, the total frequency (here 30).</li>
+<li>Work out the middle position, (n + 1) ÷ 2 (here 15.5).</li>
+<li>Read down the cumulative frequency column until you reach a value that is equal to or greater than the middle position.</li>
+<li>The class in that row is the median class.</li>
+</ol>
+<p>Here 13 is less than 15.5, but 24 is greater, so the median class is <b>10 to under 15 minutes</b>. The 15th and 16th pupils both fall in that class.</p>
+<p class="note">The median class tells you where the median lies. It does not give the exact median. To estimate it you would need interpolation, which is not covered here.</p>
+
+<h2>Practice questions</h2>
+<p>1. Complete the cumulative frequency column for the table below, then find the median class. The times of 20 people are shown in minutes.</p>
+<table>
+<tr><th>Time (minutes)</th><th>Frequency</th><th>Cumulative frequency</th></tr>
+<tr><td>0 to under 10</td><td>3</td><td></td></tr>
+<tr><td>10 to under 20</td><td>7</td><td></td></tr>
+<tr><td>20 to under 30</td><td>5</td><td></td></tr>
+<tr><td>30 to under 40</td><td>5</td><td></td></tr>
+</table>
+<p class="note">Answer: the cumulative frequencies are 3, 10, 15 and 20. The last one is 20, which matches the total. The middle position is (20 + 1) ÷ 2 = 10.5. The cumulative frequency 10 is less than 10.5, and 15 is greater, so the median class is 20 to under 30 minutes.</p>
+<p>2. A class of 30 students recorded the number of minutes they spent on homework. The cumulative frequencies are shown below. Find the median class.</p>
+<table>
+<tr><th>Time (minutes)</th><th>Frequency</th><th>Cumulative frequency</th></tr>
+<tr><td>0 to under 5</td><td>6</td><td>6</td></tr>
+<tr><td>5 to under 10</td><td>8</td><td>14</td></tr>
+<tr><td>10 to under 15</td><td>12</td><td>26</td></tr>
+<tr><td>15 to under 20</td><td>4</td><td>30</td></tr>
+</table>
+<p class="note">Answer: the middle position is (30 + 1) ÷ 2 = 15.5. The cumulative frequency 14 is less than 15.5, and 26 is greater, so the median class is 10 to under 15 minutes. The cumulative frequency 14 also tells you that 14 students spent less than 10 minutes on homework.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li>Writing the frequency again instead of adding it to the running total.</li>
+<li>Not checking that the last cumulative frequency equals the total number of values.</li>
+<li>Reading the median class from the frequency column instead of the cumulative frequency column.</li>
+<li>Using the middle position n ÷ 2 without thinking about what it means. Use (n + 1) ÷ 2 as shown here, then find the class that contains it.</li>
+</ul>
+
+<p>Related pages: <a href="frequency-tables.html">frequency tables</a>, <a href="averages.html">averages</a>, <a href="box-plots.html">box plots</a>.</p>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
