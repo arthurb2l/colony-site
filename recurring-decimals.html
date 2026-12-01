@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recurring decimals explained</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.2rem .8rem}nav a{margin-right:1rem}.r{text-decoration:overline}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="decimals.html">Decimals</a> <a href="fractions.html">Fractions</a> <a href="long-division.html">Long division</a> <a href="quiz.html">Quiz</a></nav><h1>Recurring decimals explained</h1>
+<p>Some fractions turn into decimals that never end. 1/3 is 0.3333 and the threes go on forever. A decimal like this, where a block of digits repeats without end, is a recurring decimal. This page shows how to write one, how to tell which fractions give one, and how to turn one back into a fraction.</p>
+
+<h2>Writing recurring decimals</h2>
+<p>Writing 0.3333... every time is slow. Instead, put a line (an overline) over the digit or digits that repeat. The line shows where the repeating block starts and ends.</p>
+<ul>
+<li>1/3 = 0.3333... = 0.<span class="r">3</span></li>
+<li>2/9 = 0.2222... = 0.<span class="r">2</span></li>
+<li>1/6 = 0.16666... = 0.1<span class="r">6</span> (only the 6 repeats, so the 1 is not in the line)</li>
+<li>2/11 = 0.181818... = 0.<span class="r">18</span> (the block 18 repeats)</li>
+<li>1/7 = 0.142857142857... = 0.<span class="r">142857</span> (the block of six digits repeats)</li>
+</ul>
+<p>The repeating block is the smallest set of digits that repeats over and over. For 1/7, the block 142857 repeats. Writing 0.<span class="r">142857</span> says that everything after the point is that block, again and again.</p>
+
+<h2>Which fractions give recurring decimals?</h2>
+<p>Write the fraction in simplest form, then look at the denominator (the bottom number).</p>
+<ul>
+<li>If the denominator has no prime factors except 2 and 5, the decimal ends. Examples: 3/8 = 0.375 (8 = 2 × 2 × 2), 7/20 = 0.35 (20 = 2 × 2 × 5).</li>
+<li>If the denominator has any other prime factor, the decimal recurs. Examples: 1/3 (3 is not 2 or 5), 7/12 = 0.58333... (12 = 2 × 2 × 3, and the 3 causes the repeat).</li>
+</ul>
+<p>The 2s and 5s are special because our place values are powers of ten, and ten is 2 × 5. A fraction whose denominator is only 2s and 5s can be rewritten with a denominator of 10, 100 or 1000, which ends. Any other factor will not divide into those.</p>
+<p>To check a fraction, do the division with long division (see <a href="long-division.html">long division</a>). When a remainder comes back that you have already seen, the digits from that point on repeat.</p>
+
+<h2>Turning a recurring decimal into a fraction</h2>
+<p>There is a neat trick. Call the decimal x, then multiply x by a power of ten so that the repeating parts line up. Subtract, and the endless part cancels out.</p>
+<p><strong>Example 1: 0.<span class="r">3</span></strong></p>
+<ol>
+<li>Let x = 0.3333...</li>
+<li>Multiply by 10: 10x = 3.3333...</li>
+<li>Subtract the first line from the second: 10x − x = 3.3333... − 0.3333..., so 9x = 3.</li>
+<li>Divide by 9: x = 3/9 = 1/3.</li>
+</ol>
+<p><strong>Example 2: 0.<span class="r">27</span></strong></p>
+<ol>
+<li>Let x = 0.272727...</li>
+<li>The block has two digits, so multiply by 100: 100x = 27.2727...</li>
+<li>Subtract: 100x − x = 27, so 99x = 27.</li>
+<li>x = 27/99 = 3/11 (divide top and bottom by 9).</li>
+</ol>
+<p><strong>Example 3: 0.4 with 7 repeating, written 0.4<span class="r">7</span></strong></p>
+<ol>
+<li>Let x = 0.4777...</li>
+<li>Only the 7 repeats, and the 4 does not. Multiply by 10 to move the point past the 4: 10x = 4.777...</li>
+<li>Multiply by 100 to move it past one full repeat: 100x = 47.777...</li>
+<li>Subtract the two new lines: 100x − 10x = 47.777... − 4.777..., so 90x = 43.</li>
+<li>x = 43/90.</li>
+</ol>
+<p>The rule behind the trick is simple. For a block of one digit, the answer is that digit over 9. For a block of two digits, it is the block over 99. For a block of three digits, it is the block over 999. Count the repeating digits to choose the number of nines. The shortcut works because multiplying by 10, 100 and so on moves the point past the repeat, and the subtraction removes the endless tail.</p>
+
+<h2>A surprise: 0.9 recurring</h2>
+<p>Try the trick on 0.<span class="r">9</span>. Let x = 0.999..., so 10x = 9.999..., and 10x − x = 9, so 9x = 9 and x = 1. That means 0.999... is exactly equal to 1, not just close to it. Two different written forms can name the same number.</p>
+
+<h2>Quick check</h2>
+<ol>
+<li>Write 0.<span class="r">6</span> as a fraction in simplest form. (Answer: 2/3, because 6/9 = 2/3)</li>
+<li>Write 1/9 as a recurring decimal. (Answer: 0.<span class="r">1</span>)</li>
+<li>Write 0.<span class="r">36</span> as a fraction in simplest form. (Answer: 4/11, because 36/99 = 4/11)</li>
+<li>Write 5/11 as a recurring decimal. (Answer: 0.<span class="r">45</span>)</li>
+<li>Does 5/16 give a terminating or a recurring decimal? (Answer: terminating, 0.3125, because 16 = 2 × 2 × 2 × 2 has only 2s)</li>
+</ol>
+<p>For the basics, see <a href="decimals.html">decimals</a>. For the fraction side, see <a href="fractions.html">fractions</a>. For rounding a long decimal to a set number of places, see <a href="rounding.html">rounding</a>.</p>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
