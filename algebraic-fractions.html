@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algebraic fractions explained</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.2rem .8rem;text-align:center}nav a{margin-right:1rem}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="fractions.html">Fractions</a> <a href="factorising.html">Factorising</a> <a href="expanding-brackets.html">Expanding brackets</a> <a href="equations.html">Solving simple equations</a></nav><h1>Algebraic fractions explained</h1>
+
+<p>An algebraic fraction is a fraction where the top, the bottom, or both contain letters. For example, 3x/4 and (x + 1)/(x − 2) are both algebraic fractions. You already know how to handle numeric fractions: you cancel common factors, multiply straight across, divide by flipping the second fraction, and add or subtract using a common denominator. The same four ideas work for algebraic fractions. The only new step is <em>factorising</em> the top and bottom first, so you can see what they share.</p>
+
+<h2>The key idea: factorise first</h2>
+<p>You can only cancel a factor that multiplies the whole top and the whole bottom. You cannot cancel single terms that are added or subtracted. This is the most common mistake in the topic.</p>
+<ul>
+<li>Correct: 2x/(2x + 6) = 2x/(2(x + 3)) = x/(x + 3), by cancelling the factor 2.</li>
+<li>Wrong: (x + 2)/(x + 3) = 2/3, by cancelling the x on the top and the bottom. The x is part of x + 2, not a factor of the whole top, so it cannot be cancelled. (x + 2)/(x + 3) cannot be simplified further.</li>
+</ul>
+<p>So the routine is: factorise the top and the bottom, cancel any factor that appears in both, and leave what is left.</p>
+
+<h2>Simplifying</h2>
+<p>Cancel numbers and letters that are factors of both the top and the bottom. Powers of a letter cancel one at a time: x²/x = x, and x³/x² = x.</p>
+<ul>
+<li>6x/(9x²): divide the numbers by 3 to get 2 and 3, and cancel one x to get x. The answer is 2/(3x).</li>
+<li>(x + 3)/(x² + 3x): the bottom factorises as x(x + 3). Cancel the factor (x + 3) to get 1/x.</li>
+<li>(x² − 9)/(x + 3): the top is a difference of two squares, so (x − 3)(x + 3). Cancel (x + 3) to get x − 3.</li>
+<li>(x² − 4)/(x² + x − 6): the top is (x − 2)(x + 2) and the bottom is (x + 3)(x − 2). Cancel (x − 2) to get (x + 2)/(x + 3).</li>
+</ul>
+<p>In the last example, check by expanding: (x + 3)(x − 2) = x² − 2x + 3x − 6 = x² + x − 6, which matches the bottom.</p>
+
+<h2>Multiplying</h2>
+<p>Multiply the tops together and the bottoms together. Then simplify. It is often easier to cancel first, before multiplying out.</p>
+<p>Example: (x + 1)/2 × 4/(x + 1). The factor (x + 1) appears on the top and the bottom, so cancel it. The 4 and the 2 simplify to 2, so the answer is 2 (provided x is not −1).</p>
+
+<h2>Dividing</h2>
+<p>Keep the first fraction, change the division sign to multiplication, and flip the second fraction. Then multiply and simplify.</p>
+<p>Example: (3/x) ÷ (6/x²) = (3/x) × (x²/6) = 3x²/(6x). Cancel the 3 with the 6 to get 2 on the bottom, and cancel one x. The answer is x/2.</p>
+
+<h2>Adding and subtracting</h2>
+<p>Find a common denominator, rewrite each fraction over it, then add or subtract the tops. Do not add the denominators.</p>
+<ul>
+<li>Same denominator: 2/x + 5/x = 7/x. Only the tops change.</li>
+<li>Different denominators: 1/x + 1/(x + 1). The common denominator is x(x + 1). Rewrite the fractions as (x + 1)/(x(x + 1)) and x/(x(x + 1)). Adding gives (2x + 1)/(x(x + 1)).</li>
+<li>2/(x + 1) + 3/(x − 2). The common denominator is (x + 1)(x − 2). The top is 2(x − 2) + 3(x + 1) = 2x − 4 + 3x + 3 = 5x − 1. The answer is (5x − 1)/((x + 1)(x − 2)).</li>
+<li>3/(x + 2) − 1/(x − 1). The top is 3(x − 1) − (x + 2) = 3x − 3 − x − 2 = 2x − 5. The answer is (2x − 5)/((x + 2)(x − 1)).</li>
+</ul>
+<p>A common mistake is 1/x + 1/y = 2/(x + y). This is wrong. Check with numbers: if x = 1 and y = 1, the left side is 2 but the right side is 1.</p>
+
+<h2>Equations with fractions</h2>
+<p>To solve an equation with algebraic fractions, multiply both sides by the lowest common denominator. This removes the fractions and leaves an ordinary equation.</p>
+<ul>
+<li>x/3 + 1/2 = 5/6. Multiply every term by 6: 2x + 3 = 5, so 2x = 2 and x = 1. Check: 1/3 + 1/2 = 2/6 + 3/6 = 5/6.</li>
+<li>3/x = 2. Multiply both sides by x: 3 = 2x, so x = 3/2.</li>
+</ul>
+
+<h2>Values that are not allowed</h2>
+<p>A fraction is not defined when its denominator is zero. So when you write x/(x + 3), you must say that x cannot be −3. When you cancel a factor such as (x + 3), you should keep this restriction in mind, even though the simpler answer no longer shows it. Many exam questions ask you to state these values.</p>
+
+<h2>Worked examples</h2>
+<ol>
+<li>Simplify 10a/(15a²). Divide the numbers by 5 to get 2 and 3, and cancel one a. Answer: 2/(3a).</li>
+<li>Simplify (x² − 16)/(x + 4). The top is (x − 4)(x + 4). Cancel (x + 4). Answer: x − 4.</li>
+<li>Simplify 4x²y/(2xy²). Cancel the 4 with the 2 to get 2, cancel one x and one y. Answer: 2x/y.</li>
+<li>Write 1/x + 1/(x + 2) as a single fraction. The common denominator is x(x + 2). The top is (x + 2) + x = 2x + 2. Answer: (2x + 2)/(x(x + 2)).</li>
+</ol>
+
+<h2>Practice questions</h2>
+<ol>
+<li>Simplify 12m/(20m²). (Answer: 3/(5m).)</li>
+<li>Simplify (y + 4)/(y² + 4y). (Answer: 1/y, since the bottom is y(y + 4).)</li>
+<li>Simplify (m² − 16)/(m − 4). (Answer: m + 4.)</li>
+<li>Work out (5/x) × (x²/10). (Answer: 5x²/(10x) = x/2.)</li>
+<li>Work out (2/y) ÷ (4/y²). (Answer: (2/y) × (y²/4) = 2y²/(4y) = y/2.)</li>
+<li>Write 1/a + 1/(2a) as a single fraction. (Answer: 2/(2a) + 1/(2a) = 3/(2a).)</li>
+<li>Write 1/x + 1/(x + 2) as a single fraction. (Answer: (2x + 2)/(x(x + 2)), as in worked example 4.)</li>
+<li>Solve x/4 − 1/2 = 1/4. (Answer: multiply by 4 to get x − 2 = 1, so x = 3.)</li>
+</ol>
+
+<p>Once you can factorise confidently, most algebraic fractions become a matter of cancelling and then following the same rules you already know from numeric fractions.</p>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
