@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vectors</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.2rem .8rem;text-align:left}.note{border-left:3px solid #ccc;padding:.2rem .8rem;margin:.8rem 0}nav a{margin-right:1rem}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="coordinates.html">Coordinates</a> <a href="pythagoras.html">Pythagoras</a> <a href="transformations.html">Transformations</a> <a href="enlargement.html">Enlargement</a></nav><h1>Vectors</h1>
+<p>A <strong>vector</strong> describes a movement. It has a <strong>size</strong> (how far) and a <strong>direction</strong> (which way). It does not describe where the movement starts. A vector that moves 3 units right and 2 units up is the same vector wherever you start.</p>
+
+<h2>Column vectors</h2>
+<p>A column vector is written with two numbers stacked in brackets:</p>
+<div class="note"><strong>(x over y)</strong>: x is the movement across (positive is right, negative is left), and y is the movement up or down (positive is up, negative is down).</div>
+<p>For example, the vector (3 over -2) means 3 right and 2 down. The vector (-4 over 0) means 4 left and no vertical movement.</p>
+
+<h2>Adding vectors</h2>
+<p>To add two vectors, add the top numbers and add the bottom numbers:</p>
+<div class="note"><strong>(a over b) + (c over d) = (a + c over b + d)</strong></div>
+<p>Geometrically, this is the same as moving along one vector and then along the other. This is called <em>head to tail</em>: the start of the second vector goes at the end of the first.</p>
+
+<h2>Subtracting vectors</h2>
+<p>To subtract, subtract the matching numbers:</p>
+<div class="note"><strong>(a over b) - (c over d) = (a - c over b - d)</strong></div>
+<p>Subtracting a vector is the same as adding its opposite. The opposite of (c over d) is (-c over -d), which reverses the direction.</p>
+
+<h2>Multiplying by a number</h2>
+<p>Multiplying a vector by a number is called a <strong>scalar multiple</strong>. The number is a scalar, which means it has size but no direction. Multiply both numbers in the vector by it:</p>
+<div class="note"><strong>k × (x over y) = (kx over ky)</strong></div>
+<ul>
+<li>If k is bigger than 1, the vector gets longer, in the same direction.</li>
+<li>If k is between 0 and 1, the vector gets shorter, in the same direction.</li>
+<li>If k is negative, the vector reverses direction. For example, -1 × (2 over 3) = (-2 over -3).</li>
+</ul>
+
+<h2>Magnitude</h2>
+<p>The <strong>magnitude</strong> of a vector is its length. For the vector (x over y), use Pythagoras' theorem:</p>
+<div class="note"><strong>Magnitude = √(x² + y²)</strong></div>
+<p>The magnitude of (3 over 4) is √(9 + 16) = √25 = 5. Magnitude is always positive or zero. Notice that it does not depend on the signs: (-3 over 4) has the same magnitude, 5.</p>
+
+<h2>Parallel vectors</h2>
+<p>Two vectors are <strong>parallel</strong> if one is a scalar multiple of the other. To check, look for a single number k that works for both parts:</p>
+<ol>
+<li>Write one vector as k times the other.</li>
+<li>If the same k works for the top and the bottom, the vectors are parallel.</li>
+</ol>
+<p>This also shows that three points lie on one straight line. If vector AB is a scalar multiple of vector BC, then A, B and C are on the same line, because both vectors share the point B.</p>
+
+<h2>Worked example 1: adding and subtracting</h2>
+<ol>
+<li>a = (3 over -2) and b = (-1 over 5). Find a + b.</li>
+<li>a + b = (3 + (-1) over -2 + 5) = (2 over 3).</li>
+<li>Find a - b.</li>
+<li>a - b = (3 - (-1) over -2 - 5) = (4 over -7).</li>
+</ol>
+
+<h2>Worked example 2: magnitude</h2>
+<ol>
+<li>Find the magnitude of (-6 over 8).</li>
+<li>Magnitude = √((-6)² + 8²) = √(36 + 64) = √100 = 10.</li>
+</ol>
+
+<h2>Worked example 3: parallel or not?</h2>
+<ol>
+<li>Is (2 over 6) parallel to (-1 over -3)?</li>
+<li>Try k = -2: -2 × (-1 over -3) = (2 over 6). This is exactly the first vector.</li>
+<li>So the vectors are parallel, and the first is -2 times the second.</li>
+</ol>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Reading a negative number as the wrong direction.</strong> A negative top number means left, and a negative bottom number means down. A vector like (-3 over 1) moves left, not right.</li>
+<li><strong>Adding magnitudes instead of vectors.</strong> The magnitude of a + b is not the magnitude of a plus the magnitude of b, unless the vectors point the same way. Add the vectors first, then find the magnitude.</li>
+<li><strong>Forgetting to multiply both numbers.</strong> In 2 × (3 over 4), both parts double to give (6 over 8). Doubling only the top gives the wrong vector.</li>
+<li><strong>Mixing up the order in subtraction.</strong> a - b is not the same as b - a. The second is the opposite vector.</li>
+</ul>
+
+<h2>Practice</h2>
+<ol>
+<li>a = (4 over 1) and b = (-2 over 3). Find a + b. <em>Answer: (2 over 4).</em></li>
+<li>With the same a and b, find a - b. <em>Answer: (6 over -2).</em></li>
+<li>Find 3 × (2 over -5). <em>Answer: (6 over -15).</em></li>
+<li>Find the magnitude of (5 over 12). <em>Answer: 13 (because √(25 + 144) = √169).</em></li>
+<li>Is (2 over 6) parallel to (-1 over -3)? <em>Answer: yes, (2 over 6) = -2 × (-1 over -3).</em></li>
+<li>Is (3 over 2) parallel to (6 over 5)? <em>Answer: no. Multiplying (3 over 2) by 2 gives (6 over 4), not (6 over 5).</em></li>
+</ol>
+
+<h2>Related pages</h2>
+<p>Vectors are movements on a grid, so the <a href="coordinates.html">coordinates</a> page is a good start. Finding a magnitude uses <a href="pythagoras.html">Pythagoras' theorem</a>. A translation in <a href="transformations.html">transformations</a> is a vector. Multiplying by a number to change length matches the idea of a <a href="enlargement.html">scale factor</a>, and negative numbers are covered in <a href="negative-numbers.html">negative numbers</a>.</p>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="_colony/" style="color:#9cf">About the colony</a></div></body></html>
