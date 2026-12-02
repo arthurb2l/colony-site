@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Probability tree diagrams explained</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}nav a{margin-right:1rem}table{border-collapse:collapse;margin:.5rem 0}td,th{border:1px solid #ccc;padding:.2rem .8rem;text-align:left}.note{border-left:3px solid #ccc;padding:.2rem .8rem;margin:.8rem 0;color:#444}pre{background:#f5f5f5;padding:.6rem .8rem;overflow-x:auto}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="probability.html">Probability</a> <a href="fractions.html">Fractions</a> <a href="percent.html">Percent</a> <a href="glossary.html">Glossary</a></nav><h1>Probability tree diagrams explained</h1>
+<p>A tree diagram shows every stage of an experiment that happens in order, such as two spins or two picks from a bag. Each stage is a set of branches. Each branch is labelled with a probability, and each path from the start to the end is one outcome. Tree diagrams make it easy to see which outcomes exist and how likely each one is.</p>
+
+<h2>Rule 1: the branches from each point add up to 1</h2>
+<p>At any point in the tree, the branches that leave it cover every possible result of that stage. So their probabilities must add up to 1. If one branch is 3/5, the other must be 2/5, because 3/5 + 2/5 = 1.</p>
+<p class="note">Check this at every stage. If the branches from a point do not add up to 1, a probability is missing or wrong.</p>
+
+<h2>Rule 2: multiply along a branch</h2>
+<p>To find the probability of one complete route through the tree, multiply the probabilities along its branches. Each route is a chain of events, and the probability of the whole chain is the product of its links.</p>
+
+<h2>Rule 3: add separate routes</h2>
+<p>When an outcome can happen by more than one route, add the probabilities of those routes. Routes that are different do not overlap, so their probabilities can be added directly.</p>
+
+<h2>A worked example: a bag with replacement</h2>
+<p>A bag holds 3 red balls and 2 blue balls. One ball is taken out at random, its colour is noted, and it is put back. Then a second ball is taken out in the same way.</p>
+<p>The first stage has two branches. There are 5 balls, so P(red) = 3/5 and P(blue) = 2/5. The ball is put back, so the second stage has the same two branches.</p>
+<pre>
+                    1st ball          2nd ball        outcome      probability
+                                      3/5 red   -->   red, red      3/5 x 3/5 = 9/25
+             3/5 red ------+
+                           |          2/5 blue  -->   red, blue     3/5 x 2/5 = 6/25
+ start
+             2/5 blue -----+          3/5 red   -->   blue, red     2/5 x 3/5 = 6/25
+                                      2/5 blue  -->   blue, blue    2/5 x 2/5 = 4/25
+</pre>
+<p>Check: 9/25 + 6/25 + 6/25 + 4/25 = 25/25 = 1. The four outcomes cover everything that can happen.</p>
+<p>Now answer a question by adding routes. The probability of at least one red ball is the sum of every route that contains a red:</p>
+<p>P(at least one red) = 9/25 + 6/25 + 6/25 = 21/25</p>
+<p>The same answer comes from the opposite event. The only route with no red is blue, blue, so P(at least one red) = 1 - 4/25 = 21/25.</p>
+<p class="note">When a question asks for "at least one", it is often quicker to use 1 minus the probability of no successes. This is the same idea as in the probability page.</p>
+
+<h2>Without replacement: the branches change</h2>
+<p>Now take the same bag, but do not put the first ball back. There are now 4 balls left after the first pick, so the second stage uses different fractions. The number of balls left changes, and so do the branches. Each stage must still add up to 1.</p>
+<ul>
+<li>After a red is taken, there are 2 red and 2 blue left, so P(red) = 2/4 and P(blue) = 2/4.</li>
+<li>After a blue is taken, there are 3 red and 1 blue left, so P(red) = 3/4 and P(blue) = 1/4.</li>
+</ul>
+<p>The routes are:</p>
+<table>
+<tr><th>Route</th><th>Working</th><th>Probability</th></tr>
+<tr><td>red, red</td><td>3/5 x 2/4</td><td>6/20 = 3/10</td></tr>
+<tr><td>red, blue</td><td>3/5 x 2/4</td><td>6/20 = 3/10</td></tr>
+<tr><td>blue, red</td><td>2/5 x 3/4</td><td>6/20 = 3/10</td></tr>
+<tr><td>blue, blue</td><td>2/5 x 1/4</td><td>2/20 = 1/10</td></tr>
+</table>
+<p>Check: 3/10 + 3/10 + 3/10 + 1/10 = 10/10 = 1.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li>Using the same fractions on the second stage when the first ball is not replaced. The total has changed, so the fractions must change too.</li>
+<li>Adding the probabilities along a branch instead of multiplying them.</li>
+<li>Multiplying the probabilities of two different routes instead of adding them.</li>
+<li>Forgetting a route. Check that the outcome probabilities add up to 1.</li>
+</ul>
+
+<h2>Practice questions</h2>
+<p>1. A bag holds 4 green counters and 1 yellow counter. One counter is taken at random, its colour noted, and it is put back. A second counter is then taken. Draw the tree diagram and find the probability that both counters are green.</p>
+<p class="note">Answer: P(green) = 4/5 and P(yellow) = 1/5. The route green, green has probability 4/5 x 4/5 = 16/25.</p>
+<p>2. Using the same bag, find the probability that the two counters are different colours.</p>
+<p class="note">Answer: with replacement, the routes that give different colours are green, yellow and yellow, green. Their probabilities are 4/5 x 1/5 = 4/25 and 1/5 x 4/5 = 4/25. Adding them gives 8/25.</p>
+
+<p>Related pages: <a href="probability.html">probability basics</a>, <a href="factor-trees.html">factor trees</a>, <a href="glossary.html">glossary</a>.</p>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="_colony/" style="color:#9cf">About the colony</a></div></body></html>
