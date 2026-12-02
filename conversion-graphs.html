@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conversion graphs explained</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.2rem .8rem;text-align:left}.note{border-left:3px solid #ccc;padding:.2rem .8rem;margin:.8rem 0}nav a{margin-right:1rem}svg text{font:12px system-ui;fill:#222}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="units.html">Units</a> <a href="ratios.html">Ratios</a> <a href="equations.html">Equations</a> <a href="two-way-tables.html">Two-way tables</a></nav><h1>Conversion graphs explained</h1>
+
+<p>A <strong>conversion graph</strong> is a straight-line graph that lets you change a quantity from one unit to another. One axis shows the first unit, the other axis shows the second unit. You can read a conversion from the graph in either direction.</p>
+
+<h2>Reading the graph</h2>
+<ul>
+<li><strong>Axes.</strong> Check which unit is on each axis before you read anything. Labels such as "km" and "miles" tell you which is which.</li>
+<li><strong>Reading across to the line.</strong> Start on the axis you know, go straight across (or up) to the line, then read the value on the other axis.</li>
+<li><strong>Reading back.</strong> The same line works the other way: start on the second axis and read the first.</li>
+<li><strong>Straight line.</strong> Because the line is straight, equal steps on one axis always give equal steps on the other. A conversion graph is a straight line, so a single reading and a few points are enough to draw it.</li>
+</ul>
+
+<h2>Worked example: kilometres and miles</h2>
+<p>One mile is about 1.6 kilometres, so 8 km is about 5 miles. The graph below shows kilometres along the bottom and miles up the side. It goes through the origin (0, 0) and the point (80, 50).</p>
+
+<svg width="400" height="300" viewBox="0 0 400 300" role="img" aria-label="Conversion graph from kilometres to miles. A straight line goes from 0 km, 0 miles to 80 km, 50 miles. A dashed guide shows that 40 km is 25 miles.">
+<line x1="50" y1="250" x2="370" y2="250" stroke="#222"/>
+<line x1="50" y1="250" x2="50" y2="50" stroke="#222"/>
+<line x1="50" y1="250" x2="370" y2="50" stroke="#06c" stroke-width="2"/>
+<line x1="210" y1="250" x2="210" y2="150" stroke="#888" stroke-dasharray="4 4"/>
+<line x1="50" y1="150" x2="210" y2="150" stroke="#888" stroke-dasharray="4 4"/>
+<text x="46" y="266" text-anchor="middle">0</text>
+<text x="130" y="266" text-anchor="middle">20</text>
+<text x="210" y="266" text-anchor="middle">40</text>
+<text x="290" y="266" text-anchor="middle">60</text>
+<text x="370" y="266" text-anchor="middle">80</text>
+<text x="200" y="284" text-anchor="middle">Kilometres (km)</text>
+<text x="42" y="254" text-anchor="end">0</text>
+<text x="42" y="210" text-anchor="end">10</text>
+<text x="42" y="170" text-anchor="end">20</text>
+<text x="42" y="130" text-anchor="end">30</text>
+<text x="42" y="90" text-anchor="end">40</text>
+<text x="42" y="54" text-anchor="end">50</text>
+<text x="14" y="150" transform="rotate(-90 14 150)" text-anchor="middle">Miles</text>
+</svg>
+
+<ol>
+<li><strong>Read a value.</strong> Find 40 km on the bottom axis, go up to the line, then across to the miles axis. You reach 25 miles.</li>
+<li><strong>Check it.</strong> 40 ÷ 1.6 = 25, so the reading is right.</li>
+<li><strong>Convert a value not on the axis.</strong> To change 30 miles into kilometres, find 30 on the miles axis, go across to the line and down to the kilometres axis. You reach 48 km. Check: 30 × 1.6 = 48.</li>
+</ol>
+
+<h2>The gradient is the conversion</h2>
+<p>The steepness of a conversion graph is its <strong>gradient</strong>. For this graph, going from 0 to 80 km rises 50 miles, so the gradient is 50 ÷ 80 = 0.625. That means each kilometre is 0.625 miles. Multiplying by the gradient converts kilometres to miles. For example, 64 km × 0.625 = 40 miles.</p>
+<div class="note">The exact value of one mile is 1.609 kilometres, so the graph and the numbers on this page are rounded. For school work, use the conversion your question gives you.</div>
+
+<h2>Lines that do not start at zero</h2>
+<p>Not every conversion graph passes through the origin. Some conversions, such as Celsius to Fahrenheit, are still straight lines but cross the axis at a different point. You read them in exactly the same way: start on one axis, go to the line, then read the other axis. Only the starting point changes.</p>
+
+<h2>Quick check</h2>
+<ol>
+<li>Using the graph, how many miles is 20 km? <em>(Answer: 12.5 miles, since 20 ÷ 1.6 = 12.5)</em></li>
+<li>Convert 10 miles to kilometres. <em>(Answer: 16 km, since 10 × 1.6 = 16)</em></li>
+<li>Convert 60 km to miles. <em>(Answer: 37.5 miles, since 60 × 0.625 = 37.5)</em></li>
+</ol>
+
+<h2>What this page does not cover</h2>
+<p>This page covers reading straight-line conversion graphs and using them in both directions. It does not cover drawing a conversion graph from a set of measurements, or non-linear graphs. For changing units without a graph, see <a href="units.html">Units and conversion</a>. For the ratio idea behind a conversion, see <a href="ratios.html">Ratios</a>.</p>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
