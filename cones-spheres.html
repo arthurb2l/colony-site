@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cones and spheres explained</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.3rem .6rem;text-align:left}nav a{margin-right:1rem}details{margin:.5rem 0}summary{cursor:pointer}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="shapes.html">Shapes</a> <a href="prisms-cylinders.html">Prisms and cylinders</a> <a href="volume.html">Volume</a> <a href="surface-area.html">Surface area</a> <a href="pi.html">Pi</a></nav>
+
+<h1>Cones and spheres explained</h1>
+<p>A cone has a flat circular base and one curved face that comes to a point, called the apex. A sphere is a perfectly round solid: every point on its surface is the same distance from the centre. Both shapes use pi (π) in their formulae, because they are built from circles.</p>
+<p>This page covers only what is new here. For volume in general, see <a href="volume.html">volume</a>. For surface area in general, see <a href="surface-area.html">surface area</a>. For pi, see <a href="pi.html">pi</a>.</p>
+
+<h2>Faces, edges and vertices</h2>
+<table>
+<tr><th>Shape</th><th>Faces</th><th>Edges</th><th>Vertices</th></tr>
+<tr><td>Cone</td><td>1 flat circle and 1 curved face</td><td>1 (the circular rim)</td><td>1 (the apex)</td></tr>
+<tr><td>Sphere</td><td>1 curved face</td><td>0</td><td>0</td></tr>
+</table>
+<p>A sphere has no edges and no vertices, because it has no straight lines and no corners. Some people are surprised by the cone's single edge: the circular rim counts as one edge, even though it is curved.</p>
+
+<h2>Radius, height and slant height of a cone</h2>
+<p>A cone has three measurements that are easy to mix up:</p>
+<ul>
+<li><strong>Radius (r)</strong>: the distance from the centre of the base to its edge.</li>
+<li><strong>Perpendicular height (h)</strong>: the straight distance from the base, going straight up to the apex. It meets the base at right angles.</li>
+<li><strong>Slant height (l)</strong>: the distance from the apex down the side to the edge of the base.</li>
+</ul>
+<p>The slant height is always longer than the perpendicular height. The three form a right-angled triangle, so Pythagoras' theorem links them: l² = r² + h². If you know two of them, you can find the third.</p>
+
+<h2>Volume</h2>
+<p>A cone holds one third of the volume of a cylinder with the same base and height:</p>
+<p><strong>V = (1/3) π r² h</strong></p>
+<p>A sphere's volume is:</p>
+<p><strong>V = (4/3) π r³</strong></p>
+<p>Use the perpendicular height h in the cone formula, not the slant height.</p>
+
+<h2>Surface area</h2>
+<p>The surface area of a cone is the area of the base plus the area of the curved side:</p>
+<p><strong>Surface area = π r² + π r l</strong></p>
+<p>The sphere's surface area is:</p>
+<p><strong>Surface area = 4 π r²</strong></p>
+<p>Notice that the sphere's surface area is exactly four times the area of a circle with the same radius.</p>
+
+<h2>Worked example 1: volume of a cone</h2>
+<p>A cone has radius 3 cm and perpendicular height 4 cm.</p>
+<ol>
+<li>Write the formula: V = (1/3) π r² h.</li>
+<li>Substitute: V = (1/3) × π × 3² × 4.</li>
+<li>Square the radius: 3² = 9. So V = (1/3) × π × 9 × 4.</li>
+<li>Multiply: 9 × 4 = 36, and 36 ÷ 3 = 12. So V = 12π.</li>
+<li>Evaluate: 12π ≈ 37.7 cm³.</li>
+</ol>
+
+<h2>Worked example 2: volume of a sphere</h2>
+<p>A sphere has radius 5 cm.</p>
+<ol>
+<li>Write the formula: V = (4/3) π r³.</li>
+<li>Cube the radius: 5³ = 125.</li>
+<li>Multiply by 4 and divide by 3: 4 × 125 = 500, and 500 ÷ 3 = 166.67 (to 2 decimal places).</li>
+<li>So V = (500/3) π ≈ 523.6 cm³.</li>
+</ol>
+
+<h2>Worked example 3: slant height and surface area of a cone</h2>
+<p>A cone has radius 5 cm and perpendicular height 12 cm. Find the slant height and the total surface area.</p>
+<ol>
+<li>Find the slant height with Pythagoras: l² = r² + h² = 5² + 12² = 25 + 144 = 169.</li>
+<li>Take the square root: l = √169 = 13 cm.</li>
+<li>Find the base area: π r² = 25π.</li>
+<li>Find the curved area: π r l = π × 5 × 13 = 65π.</li>
+<li>Add them: 25π + 65π = 90π ≈ 282.7 cm².</li>
+</ol>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using the slant height in the volume formula.</strong> Volume uses the perpendicular height h. Check whether the question says "perpendicular height" or gives a slanted side.</li>
+<li><strong>Forgetting the base in the surface area.</strong> A cone's total surface area includes the flat circle as well as the curved side.</li>
+<li><strong>Using the diameter as the radius.</strong> If the question gives a diameter, halve it first.</li>
+<li><strong>Forgetting the factor 1/3 or 4/3.</strong> The cone's volume is one third of a cylinder's, and the sphere's formula has 4/3, not 4.</li>
+<li><strong>Squaring the wrong number.</strong> In the sphere formula, cube the radius (r³), not the diameter.</li>
+</ul>
+
+<h2>Practice questions</h2>
+<details>
+<summary>Question 1: A cone has radius 2 cm and perpendicular height 9 cm. Find its volume in terms of π.</summary>
+<p>Answer: V = (1/3) π × 2² × 9 = (1/3) × π × 4 × 9 = 12π cm³ (about 37.7 cm³).</p>
+</details>
+<details>
+<summary>Question 2: A sphere has radius 6 cm. Find its volume and its surface area, both in terms of π.</summary>
+<p>Answer: Volume = (4/3) π × 6³ = (4/3) × 216π = 288π cm³ (about 904.8 cm³). Surface area = 4π × 6² = 4 × 36π = 144π cm² (about 452.4 cm²).</p>
+</details>
+<details>
+<summary>Question 3: A cone has radius 4 cm and slant height 5 cm. Find its perpendicular height, then its volume in terms of π.</summary>
+<p>Answer: h² = l² − r² = 25 − 16 = 9, so h = 3 cm. Volume = (1/3) π × 4² × 3 = 16π cm³ (about 50.3 cm³).</p>
+</details>
+
+<h2>Related pages</h2>
+<ul>
+<li><a href="volume.html">Volume</a></li>
+<li><a href="surface-area.html">Surface area</a></li>
+<li><a href="prisms-cylinders.html">Prisms and cylinders</a></li>
+<li><a href="pi.html">Pi</a></li>
+<li><a href="shapes.html">Shapes</a></li>
+</ul>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
