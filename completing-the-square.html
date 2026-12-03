@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Completing the square explained</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}nav a{margin-right:1rem}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.3rem .6rem;text-align:left}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="quadratics.html">Quadratics</a> <a href="quadratic-graphs.html">Quadratic graphs</a> <a href="factorising.html">Factorising</a></nav><h1>Completing the square explained</h1>
+<p>Completing the square rewrites a quadratic such as x² + 6x + 5 in the form (x + a)² + b. The form shows the turning point of the graph straight away, and it can solve quadratic equations that will not factorise neatly.</p>
+<p>This page assumes you can expand a bracket such as (x + 3)². If not, read <a href="expanding-brackets.html">Expanding brackets explained</a> first. For the factorising method, see <a href="factorising.html">Factorising explained</a>.</p>
+
+<h2>The idea</h2>
+<p>When you expand (x + a)², you get x² + 2ax + a². The x-term is 2a times x, and the number at the end is a² where a is half the x-coefficient.</p>
+<p>So for x² + bx, add the number (b/2)² to make a perfect square:</p>
+<p><strong>x² + bx + c = (x + b/2)² + c − (b/2)²</strong></p>
+<p>The (b/2)² part is added to make the square, so it must be taken away again. That is the step people forget most often.</p>
+
+<h2>Worked example 1: x² + 6x + 5</h2>
+<p>Half of 6 is 3, so the square is (x + 3)². Expanding that gives x² + 6x + 9, which is 4 too many. Write:</p>
+<p>x² + 6x + 5 = (x + 3)² − 9 + 5 = (x + 3)² − 4</p>
+<p>Check by expanding: (x + 3)² − 4 = x² + 6x + 9 − 4 = x² + 6x + 5. This matches.</p>
+
+<h2>Worked example 2: x² − 8x + 10</h2>
+<p>Half of −8 is −4, so the square is (x − 4)². Expanding it gives x² − 8x + 16, which is 6 too many, so subtract 16 and add 10:</p>
+<p>x² − 8x + 10 = (x − 4)² − 16 + 10 = (x − 4)² − 6</p>
+<p>Check: (x − 4)² − 6 = x² − 8x + 16 − 6 = x² − 8x + 10. This matches.</p>
+
+<h2>Using the form to find the turning point</h2>
+<p>A quadratic graph y = x² + bx + c is a U-shape. Its lowest point, or turning point, is where the bracket is zero. For y = (x + 3)² − 4, the bracket is zero when x = −3, and then y = −4. So the turning point is (−3, −4).</p>
+<p>Notice that the x-value is the opposite sign of the number inside the bracket. The y-value is the number outside the bracket. For more on the shape, see <a href="quadratic-graphs.html">Quadratic graphs explained</a>.</p>
+
+<h2>Solving an equation</h2>
+<p>Solve x² + 6x + 5 = 0. From worked example 1, the equation becomes (x + 3)² − 4 = 0, so (x + 3)² = 4.</p>
+<p>Take the square root of both sides, remembering both the positive and negative roots: x + 3 = 2 or x + 3 = −2. So x = −1 or x = −5.</p>
+<p>This equation also factorises to (x + 1)(x + 5) = 0, so you can check the answers against it.</p>
+
+<h2>An equation that does not factorise neatly</h2>
+<p>Solve x² − 4x − 1 = 0. The bracket is (x − 2)², because half of −4 is −2. Expanding gives x² − 4x + 4, so:</p>
+<p>x² − 4x − 1 = (x − 2)² − 4 − 1 = (x − 2)² − 5</p>
+<p>Setting this to zero gives (x − 2)² = 5, so x − 2 = ±√5 and x = 2 + √5 or x = 2 − √5.</p>
+<p>To two decimal places, x ≈ 4.24 or x ≈ −0.24. Check: 4.24² − 4 × 4.24 − 1 ≈ 17.98 − 16.96 − 1 ≈ 0.02, which is close to zero given the rounding.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li>Forgetting to subtract the square term. In example 1, adding 9 to the bracket without taking 9 away changes the expression.</li>
+<li>Sign errors with a negative b. For x² − 8x, the bracket is (x − 4)², not (x + 4)².</li>
+<li>Stopping too early. The answer should be in the form (x + a)² + b with no leftover x-terms.</li>
+<li>Forgetting the negative square root when solving. Every positive square has two roots.</li>
+</ul>
+
+<h2>Practice questions</h2>
+<ol>
+<li>Write x² + 4x + 7 in the form (x + a)² + b.</li>
+<li>Write x² − 10x + 30 in the form (x + a)² + b.</li>
+<li>Find the turning point of y = x² + 2x − 3.</li>
+<li>Solve x² + 2x − 8 = 0 by completing the square.</li>
+<li>Solve x² − 6x + 7 = 0. Give your answers to two decimal places.</li>
+<li>Solve x² + 2x − 2 = 0. Give your answers to two decimal places.</li>
+</ol>
+
+<h2>Answers</h2>
+<ol>
+<li>(x + 2)² + 3. Check: (x + 2)² = x² + 4x + 4, and 4 + 3 = 7 gives the original constant.</li>
+<li>(x − 5)² + 5. Check: (x − 5)² = x² − 10x + 25, and adding 5 gives x² − 10x + 30.</li>
+<li>(−1, −4). Written as (x + 1)² − 1 − 3 = (x + 1)² − 4, the turning point is at x = −1, y = −4.</li>
+<li>x = 2 or x = −4. Here (x + 1)² − 1 − 8 = 0, so (x + 1)² = 9 and x + 1 = ±3.</li>
+<li>x ≈ 4.41 or x ≈ 1.59. Here (x − 3)² − 9 + 7 = 0, so (x − 3)² = 2 and x = 3 ± √2.</li>
+<li>x ≈ 0.73 or x ≈ −2.73. Here (x + 1)² − 1 − 2 = 0, so (x + 1)² = 3 and x = −1 ± √3.</li>
+</ol>
+
+<h2>Next steps</h2>
+<p>Use <a href="quadratics.html">Quadratics explained</a> to review the general quadratic and its roots. Then try <a href="quadratic-graphs.html">Quadratic graphs explained</a> to see how the turning point looks on a graph.</p>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
