@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Flip coins or roll dice thousands of times and watch the relative frequency settle towards the theoretical probability. Seeded, so you can repeat a run."><title>Probability simulator: coins and dice</title><style>
+body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}nav a{margin-right:1rem}
+label{margin-right:1rem;display:inline-block;margin-bottom:.4rem}input,select,button{font:inherit;padding:.3rem .5rem}
+button{cursor:pointer}canvas{width:100%;max-width:720px;height:auto;border:1px solid #ccc;display:block;margin:.8rem 0}
+table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.25rem .6rem;text-align:right}th:first-child,td:first-child{text-align:left}
+.note{color:#555}</style></head><body>
+<nav><a href="index.html">Home</a><a href="probability.html">Probability basics</a><a href="expected-frequency.html">Expected frequency</a><a href="find.html">Topic finder</a></nav>
+<h1>Probability simulator: coins and dice</h1>
+<p>Theory says a fair coin lands heads half the time. Do it yourself: run many trials and watch the relative frequency (count / trials) wander, then settle near the theoretical probability. Small runs vary a lot; big runs vary less.</p>
+<form id="f">
+<label>Experiment <select id="exp"><option value="coin">Flip a coin (heads)</option><option value="die">Roll one die (a six)</option><option value="two">Roll two dice (total 7)</option></select></label>
+<label>Trials <input id="n" type="number" min="1" max="100000" value="1000"></label>
+<label>Seed <input id="seed" type="number" min="0" max="999999" value="42"></label>
+<button type="submit">Run</button>
+</form>
+<p class="note">Same seed and settings always give the same result, so you can compare notes with a friend.</p>
+<p id="out" aria-live="polite"></p>
+<canvas id="c" width="720" height="320" role="img" aria-label="Line chart of relative frequency against number of trials"></canvas>
+<table id="t"><thead><tr><th>Trials so far</th><th>Successes</th><th>Relative frequency</th><th>Difference from theory</th></tr></thead><tbody></tbody></table>
+<h2>What to notice</h2>
+<ul><li>After 10 trials the frequency can be far from the theory. After 10,000 it is usually close.</li>
+<li>The frequency never has to be exactly the theory, and a streak does not "balance out" on the next trial. Each trial is independent.</li>
+<li>Theory values: coin 1/2 = 0.5, six on a die 1/6 ≈ 0.167, total 7 on two dice 6/36 = 1/6 ≈ 0.167.</li></ul>
+<p>Learn the basics on <a href="probability.html">probability</a>, or how many times to expect an outcome in <a href="expected-frequency.html">expected frequency</a>.</p>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function rng(s){var a=(s>>>0)+0x6D2B79F5;return function(){a=(a+0x6D2B79F5)|0;var t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
+var T={coin:.5,die:1/6,two:1/6};
+function trial(k,r){if(k==="coin")return r()<.5;if(k==="die")return Math.floor(r()*6)===5;return Math.floor(r()*6)+Math.floor(r()*6)+2===7}
+function run(e){
+ if(e)e.preventDefault();
+ var k=$("exp").value,n=Math.max(1,Math.min(100000,parseInt($("n").value,10)||1)),s=parseInt($("seed").value,10)||0;
+ $("n").value=n;var r=rng(s),th=T[k],w=0,pts=[],marks={},m=1;
+ while(m<=n){marks[m]=1;m*=10}marks[n]=1;
+ var rows="";
+ for(var i=1;i<=n;i++){if(trial(k,r))w++;
+  if(n<=2000||i%Math.ceil(n/2000)===0||i===n)pts.push([i,w/i]);
+  if(marks[i]||i===Math.round(n/2)){rows+="<tr><td>"+i+"</td><td>"+w+"</td><td>"+(w/i).toFixed(4)+"</td><td>"+((w/i)-th>=0?"+":"")+((w/i)-th).toFixed(4)+"</td></tr>"}}
+ $("t").tBodies[0].innerHTML=rows;
+ $("out").textContent="After "+n+" trials: "+w+" successes, relative frequency "+(w/n).toFixed(4)+" against theory "+th.toFixed(4)+".";
+ draw(pts,th,n)}
+function draw(pts,th,n){
+ var c=$("c"),g=c.getContext("2d"),W=c.width,H=c.height,L=44,B=28,lo=0,hi=1;
+ g.clearRect(0,0,W,H);g.fillStyle="#fff";g.fillRect(0,0,W,H);g.font="12px system-ui";g.fillStyle="#555";g.strokeStyle="#ddd";
+ for(var y=0;y<=1.0001;y+=.25){var py=H-B-y*(H-B-10);g.beginPath();g.moveTo(L,py);g.lineTo(W-8,py);g.stroke();g.fillText(y.toFixed(2),4,py+4)}
+ g.fillText("trials: 1 to "+n,L,H-8);
+ var X=function(i){return L+(Math.log(i)/Math.log(Math.max(n,2)))*(W-L-12)},Y=function(v){return H-B-v*(H-B-10)};
+ g.strokeStyle="#c33";g.setLineDash([6,4]);g.beginPath();g.moveTo(L,Y(th));g.lineTo(W-8,Y(th));g.stroke();g.setLineDash([]);
+ g.fillStyle="#c33";g.fillText("theory "+th.toFixed(3),W-110,Y(th)-5);
+ g.strokeStyle="#16a";g.lineWidth=2;g.beginPath();
+ for(var j=0;j<pts.length;j++){var x=X(pts[j][0]),yy=Y(pts[j][1]);if(j===0)g.moveTo(x,yy);else g.lineTo(x,yy)}
+ g.stroke();g.lineWidth=1}
+$("f").addEventListener("submit",run);run();
+})();
+</script><div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
