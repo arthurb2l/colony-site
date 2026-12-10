@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Type an equation such as y = 2x + 1 or y = x^2 - 4, see its graph and a table of values. Add a second line to find where two graphs cross."><title>Graph plotter: lines and curves from an equation</title><style>
+body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}nav a{margin-right:1rem}
+label{display:block;margin-bottom:.5rem}input,button{font:inherit;padding:.3rem .5rem}input[type=text]{width:14rem;max-width:100%}
+button{cursor:pointer}canvas{width:100%;max-width:720px;height:auto;border:1px solid #ccc;display:block;margin:.8rem 0}
+table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.25rem .6rem;text-align:right}.note{color:#555}.err{color:#a00}
+</style></head><body>
+<nav><a href="index.html">Home</a><a href="straight-line-graphs.html">Straight-line graphs</a><a href="quadratic-graphs.html">Quadratic graphs</a><a href="simultaneous-equations.html">Simultaneous equations</a><a href="find.html">Topic finder</a></nav>
+<h1>Graph plotter</h1>
+<p>Type an equation in x. Try <code>y = 2x + 1</code>, <code>y = x^2 - 4</code> or <code>y = -x/2 + 3</code>. Use <code>^</code> for powers. Add a second equation to see where the graphs cross (the solution of a pair of simultaneous equations).</p>
+<form id="f">
+<label>Equation 1 <input type="text" id="e1" value="y = 2x + 1" autocomplete="off"></label>
+<label>Equation 2 (optional) <input type="text" id="e2" value="y = x^2 - 4" autocomplete="off"></label>
+<label>x from <input type="number" id="xmin" value="-5" style="width:5rem"> to <input type="number" id="xmax" value="5" style="width:5rem"></label>
+<button type="submit">Plot</button>
+</form>
+<p id="msg" class="err" role="alert"></p>
+<canvas id="c" width="720" height="480" role="img" aria-label="Graph of the equations entered"></canvas>
+<p id="cross"></p>
+<h2>Table of values</h2>
+<div id="tbl"></div>
+<p class="note">Check by hand: pick an x, put it into the equation, and compare with the table. Where a curve crosses the x-axis, y = 0: that is a solution of the equation.</p>
+<p>Learn more: <a href="straight-line-graphs.html">straight-line graphs</a>, <a href="quadratic-graphs.html">quadratic graphs</a>, <a href="simultaneous-equations.html">simultaneous equations</a>.</p>
+<script>
+(function(){
+function parse(src){
+  var s=src.toLowerCase().replace(/\s+/g,'');
+  s=s.replace(/^y=/,'');
+  if(!s)throw new Error('Type an expression such as 2x+1.');
+  if(!/^[0-9x+\-*\/^().]+$/.test(s))throw new Error('Only numbers, x, + - * / ^ and brackets are allowed.');
+  var i=0;
+  function peek(){return s[i];}
+  function expr(){var v=term();while(peek()==='+'||peek()==='-'){var o=s[i++];var r=term();v=bin(v,o,r);}return v;}
+  function bin(a,o,b){return function(x){var p=a(x),q=b(x);return o==='+'?p+q:o==='-'?p-q:o==='*'?p*q:p/q;};}
+  function startsFactor(){var c=peek();return c==='x'||c==='('||(c>='0'&&c<='9')||c==='.';}
+  function term(){var v=unary();while(true){var c=peek();if(c==='*'||c==='/'){i++;v=bin(v,c,unary());}else if(startsFactor()){v=bin(v,'*',unary());}else break;}return v;}
+  function unary(){if(peek()==='-'){i++;var u=unary();return function(x){return -u(x);};}if(peek()==='+'){i++;return unary();}return power();}
+  function power(){var b=atom();if(peek()==='^'){i++;var e=unary();var bb=b;return function(x){return Math.pow(bb(x),e(x));};}return b;}
+  function atom(){var c=peek();
+    if(c==='x'){i++;return function(x){return x;};}
+    if(c==='('){i++;var v=expr();if(peek()!==')')throw new Error('Missing closing bracket.');i++;return v;}
+    var m=/^[0-9]*\.?[0-9]+|^[0-9]+\.?/.exec(s.slice(i));
+    if(!m)throw new Error('Could not read the expression near "'+s.slice(i,i+4)+'".');
+    i+=m[0].length;var n=parseFloat(m[0]);return function(){return n;};}
+  var f=expr();if(i<s.length)throw new Error('Could not read the expression near "'+s.slice(i,i+4)+'".');
+  return f;
+}
+var cv=document.getElementById('c'),ctx=cv.getContext('2d');
+function nice(v){return String(Math.round(v*100)/100);}
+function draw(fs,xmin,xmax){
+  var W=cv.width,H=cv.height,N=400,ys=[],lo=Infinity,hi=-Infinity,k,j;
+  for(k=0;k<fs.length;k++){var arr=[];for(j=0;j<=N;j++){var x=xmin+(xmax-xmin)*j/N,y=fs[k](x);arr.push(isFinite(y)?y:NaN);if(isFinite(y)&&Math.abs(y)<1e6){lo=Math.min(lo,y);hi=Math.max(hi,y);}}ys.push(arr);}
+  if(!isFinite(lo)){lo=-5;hi=5;}
+  lo=Math.min(lo,0);hi=Math.max(hi,0);if(hi-lo<2){hi+=1;lo-=1;}
+  var pad=(hi-lo)*0.08;lo-=pad;hi+=pad;
+  function px(x){return (x-xmin)/(xmax-xmin)*W;}function py(y){return H-(y-lo)/(hi-lo)*H;}
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+  ctx.font='14px system-ui';ctx.fillStyle='#666';ctx.strokeStyle='#e3e3e3';ctx.lineWidth=1;
+  var xs=Math.max(1,Math.ceil((xmax-xmin)/12)),t;
+  for(t=Math.ceil(xmin/xs)*xs;t<=xmax;t+=xs){ctx.beginPath();ctx.moveTo(px(t),0);ctx.lineTo(px(t),H);ctx.stroke();ctx.fillText(nice(t),px(t)+2,Math.min(H-4,Math.max(14,py(0)+14)));}
+  var rng=hi-lo,ys0=Math.pow(10,Math.floor(Math.log(rng/6)/Math.LN10));if(rng/ys0>12)ys0*=2;if(rng/ys0>12)ys0*=2.5;
+  for(t=Math.ceil(lo/ys0)*ys0;t<=hi;t+=ys0){ctx.beginPath();ctx.moveTo(0,py(t));ctx.lineTo(W,py(t));ctx.stroke();ctx.fillText(nice(t),Math.min(W-30,Math.max(2,px(0)+4)),py(t)-2);}
+  ctx.strokeStyle='#333';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,py(0));ctx.lineTo(W,py(0));ctx.stroke();
+  if(xmin<0&&xmax>0){ctx.beginPath();ctx.moveTo(px(0),0);ctx.lineTo(px(0),H);ctx.stroke();}
+  var cols=['#0b5fd6','#d6420b'];
+  for(k=0;k<ys.length;k++){ctx.strokeStyle=cols[k];ctx.lineWidth=3;ctx.beginPath();var pen=false;
+    for(j=0;j<=N;j++){var y=ys[k][j];if(isNaN(y)||Math.abs(y)>1e6){pen=false;continue;}var X=px(xmin+(xmax-xmin)*j/N),Y=py(y);if(pen)ctx.lineTo(X,Y);else{ctx.moveTo(X,Y);pen=true;}}
+    ctx.stroke();ctx.fillStyle=cols[k];ctx.fillRect(10,10+k*20,14,4);ctx.fillStyle='#222';ctx.fillText('Equation '+(k+1),30,16+k*20);}
+}
+function crossings(f,g,xmin,xmax){
+  var out=[],N=2000,pv=f(xmin)-g(xmin),j;
+  for(j=1;j<=N;j++){var x1=xmin+(xmax-xmin)*(j-1)/N,x2=xmin+(xmax-xmin)*j/N,d=f(x2)-g(x2);
+    if(isFinite(pv)&&isFinite(d)&&(pv===0||pv*d<0)){var a=x1,b=x2,it;for(it=0;it<50;it++){var m=(a+b)/2;if((f(a)-g(a))*(f(m)-g(m))<=0)b=m;else a=m;}
+      var xr=(a+b)/2;if(!out.length||Math.abs(out[out.length-1]-xr)>1e-6)out.push(xr);}
+    pv=d;}
+  return out;
+}
+function plot(){
+  var msg=document.getElementById('msg'),cr=document.getElementById('cross'),tb=document.getElementById('tbl');
+  msg.textContent='';cr.textContent='';tb.textContent='';
+  var xmin=parseFloat(document.getElementById('xmin').value),xmax=parseFloat(document.getElementById('xmax').value);
+  if(!(xmax>xmin)||xmax-xmin>1000){msg.textContent='Choose x values with the left one smaller than the right (range up to 1000).';return;}
+  var s1=document.getElementById('e1').value,s2=document.getElementById('e2').value,fs=[];
+  try{fs.push(parse(s1));}catch(e){msg.textContent='Equation 1: '+e.message;return;}
+  if(s2.trim()){try{fs.push(parse(s2));}catch(e){msg.textContent='Equation 2: '+e.message;return;}}
+  draw(fs,xmin,xmax);
+  if(fs.length===2){var c=crossings(fs[0],fs[1],xmin,xmax);
+    cr.textContent=c.length?'The graphs cross at '+c.map(function(x){return '(x = '+nice(x)+', y = '+nice(fs[0](x))+')';}).join(' and ')+'.':'The graphs do not cross between x = '+nice(xmin)+' and x = '+nice(xmax)+'.';}
+  var step=Math.max(1,Math.round((xmax-xmin)/10)),t=document.createElement('table'),h=t.insertRow(),r,i,x;
+  ['x','y (eq. 1)'].concat(fs.length>1?['y (eq. 2)']:[]).forEach(function(n){var th=document.createElement('th');th.textContent=n;h.appendChild(th);});
+  for(x=Math.ceil(xmin);x<=xmax&&t.rows.length<=15;x+=step){r=t.insertRow();r.insertCell().textContent=x;for(i=0;i<fs.length;i++){var y=fs[i](x);r.insertCell().textContent=isFinite(y)?nice(y):'undefined';}}
+  tb.appendChild(t);
+}
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();plot();});
+plot();
+})();
+</script>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
