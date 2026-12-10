@@ -1,0 +1,244 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Paste your own list of numbers and get the count, mean, median, mode, range, quartiles and outliers, with a plot and a note on when each measure misleads."><title>Summarise your data</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}table{border-collapse:collapse;margin:.5rem 0}td,th{border:1px solid #ccc;padding:.2rem .8rem;text-align:left}th{background:#f4f4f4;font-weight:600}textarea{width:100%;box-sizing:border-box;font:15px/1.4 ui-monospace,monospace;padding:.5rem;border:1px solid #888;border-radius:4px}button{font:inherit;padding:.3rem .9rem;margin-right:.4rem;border:1px solid #555;border-radius:4px;background:#fff;cursor:pointer}button:focus-visible,textarea:focus-visible{outline:3px solid #245;outline-offset:2px}nav a{margin-right:1rem}.status{min-height:1.5em;margin:.6rem 0}.bad{color:#7a2a00}.note{border-left:3px solid #ccc;padding:.2rem .8rem;margin:.8rem 0}figure{margin:1rem 0}figure svg{width:100%;max-width:600px;height:auto;display:block}figcaption{color:#555;font-size:.92em}[hidden]{display:none!important}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="averages.html">Averages</a> <a href="box-plots.html">Box plots</a></nav>
+<h1>Summarise your data</h1>
+<p>Paste a list of numbers below. The page works out the usual measures for your list, draws a plot, and says what each measure does and does not tell you. Everything runs in your browser. Nothing you paste is stored or sent anywhere.</p>
+
+<p><label for="data">Your numbers, separated by spaces, commas or new lines</label></p>
+<textarea id="data" rows="6" spellcheck="false" placeholder="for example: 3, 7, 7, 2, 9"></textarea>
+<p><button type="button" id="sample">Try an example</button><button type="button" id="clear">Clear</button></p>
+<p class="status" id="status" aria-live="polite"></p>
+
+<div id="results" hidden>
+  <h2>Summary</h2>
+  <table id="table"><thead><tr><th scope="col">Measure</th><th scope="col">Value</th><th scope="col">What it means</th></tr></thead><tbody id="rows"></tbody></table>
+
+  <h2>Plot</h2>
+  <figure id="plot"></figure>
+
+  <h2>What this list says</h2>
+  <p class="note" id="reading"></p>
+</div>
+
+<h2>When each measure misleads</h2>
+<ul>
+  <li><strong>Mean.</strong> It uses every value, so one very large or very small value pulls it away from the rest. It suits totals and fair shares. For skewed data, such as house prices, it can sit well above what most items are worth.</li>
+  <li><strong>Median.</strong> The middle value once the list is sorted. A single extreme value does not move it. It ignores how spread out the other values are, so two very different lists can share a median.</li>
+  <li><strong>Mode.</strong> The most common value. It is the only measure that works for words or categories, but a list where nothing repeats has no mode, and a tie gives several.</li>
+  <li><strong>Range.</strong> Highest minus lowest. It uses only two values, so one outlier sets it on its own.</li>
+  <li><strong>Quartiles and the interquartile range (IQR).</strong> They describe the middle half of the data and ignore the outer quarters, so they resist outliers. With only a handful of numbers they are rough.</li>
+  <li><strong>Outliers.</strong> This page flags values more than 1.5 times the IQR beyond the quartiles. That is a convention, not a law. A flagged value may be a mistake or may be real and important; check it before you drop it.</li>
+  <li><strong>Small lists.</strong> Adding or removing one number can change every measure. A summary describes the numbers you pasted, not the group they came from. For how to choose those numbers, see <a href="box-plots.html">box plots</a> and <a href="averages.html">averages</a>.</li>
+</ul>
+
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var NUM = /^[+-]?(\d+(\.\d*)?|\.\d+)$/;
+  var SAMPLE = '3, 7, 7, 2, 9, 4, 7, 12, 5, 3, 40';
+
+  var input = document.getElementById('data');
+  var status = document.getElementById('status');
+  var results = document.getElementById('results');
+  var rows = document.getElementById('rows');
+  var plot = document.getElementById('plot');
+  var reading = document.getElementById('reading');
+
+  input.addEventListener('input', update);
+  document.getElementById('sample').addEventListener('click', function () {
+    input.value = SAMPLE; update(); input.focus();
+  });
+  document.getElementById('clear').addEventListener('click', function () {
+    input.value = ''; update(); input.focus();
+  });
+
+  function parse(text) {
+    var values = [], bad = [];
+    text.split(/[\s,;]+/).forEach(function (t) {
+      if (t === '') return;
+      if (NUM.test(t)) values.push(Number(t)); else bad.push(t);
+    });
+    return { values: values, bad: bad };
+  }
+
+  function median(sorted) {
+    var n = sorted.length, mid = Math.floor(n / 2);
+    return n % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+  }
+
+  function fmt(x) {
+    if (x === null || x === undefined) return '—';
+    return String(Number(x.toFixed(4)));
+  }
+
+  function el(name, attrs, text) {
+    var e = document.createElement(name);
+    if (attrs) Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function svgEl(name, attrs) {
+    var e = document.createElementNS(NS, name);
+    Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    return e;
+  }
+
+  function summarise(values) {
+    var a = values.slice().sort(function (x, y) { return x - y; });
+    var n = a.length;
+    var sum = a.reduce(function (s, v) { return s + v; }, 0);
+    var s = { n: n, sorted: a, sum: sum, mean: sum / n, median: median(a),
+              min: a[0], max: a[n - 1], range: a[n - 1] - a[0] };
+
+    // frequencies for mode and repeats
+    var freq = new Map();
+    a.forEach(function (v) { freq.set(v, (freq.get(v) || 0) + 1); });
+    var top = 0;
+    freq.forEach(function (c) { if (c > top) top = c; });
+    s.modes = top > 1 ? Array.from(freq.keys()).filter(function (v) { return freq.get(v) === top; }) : [];
+    s.repeats = Array.from(freq.values()).filter(function (c) { return c > 1; }).length;
+
+    // quartiles: median of each half; for an odd count the middle value is left out
+    if (n >= 2) {
+      var half = Math.floor(n / 2);
+      s.q1 = median(a.slice(0, half));
+      s.q3 = median(a.slice(n - half));
+      s.iqr = s.q3 - s.q1;
+      var loFence = s.q1 - 1.5 * s.iqr, hiFence = s.q3 + 1.5 * s.iqr;
+      s.outliers = n >= 4 ? a.filter(function (v) { return v < loFence || v > hiFence; }) : null;
+      var inside = a.filter(function (v) { return v >= loFence && v <= hiFence; });
+      s.whiskerLo = inside[0];
+      s.whiskerHi = inside[inside.length - 1];
+    }
+
+    var whole = a.filter(function (v) { return Number.isInteger(v); });
+    s.odd = whole.filter(function (v) { return Math.abs(v % 2) === 1; }).length;
+    s.even = whole.length - s.odd;
+    s.whole = whole.length;
+    return s;
+  }
+
+  function addRow(label, value, meaning) {
+    var tr = el('tr');
+    tr.appendChild(el('th', { scope: 'row' }, label));
+    tr.appendChild(el('td', null, value));
+    tr.appendChild(el('td', null, meaning));
+    rows.appendChild(tr);
+  }
+
+  function renderTable(s) {
+    rows.textContent = '';
+    addRow('Count', String(s.n), 'How many numbers were read.');
+    addRow('Sum', fmt(s.sum), 'All the numbers added together.');
+    addRow('Mean', fmt(s.mean), 'Sum divided by the count.');
+    addRow('Median', fmt(s.median), 'The middle value once sorted (the average of the two middle values if the count is even).');
+    addRow('Mode', s.modes.length ? s.modes.map(fmt).join(', ') : 'None', s.modes.length > 1 ? 'Tied: each of these appears most often.' : (s.modes.length ? 'The most common value.' : 'No value repeats.'));
+    addRow('Lowest', fmt(s.min), 'Smallest value.');
+    addRow('Highest', fmt(s.max), 'Largest value.');
+    addRow('Range', fmt(s.range), 'Highest minus lowest.');
+    if (s.n >= 2) {
+      addRow('Lower quartile (Q1)', fmt(s.q1), 'Median of the lower half of the sorted list.');
+      addRow('Upper quartile (Q3)', fmt(s.q3), 'Median of the upper half of the sorted list.');
+      addRow('Interquartile range (IQR)', fmt(s.iqr), 'Q3 minus Q1: the spread of the middle half.');
+    } else {
+      addRow('Quartiles', 'Not shown', 'Needs at least 2 numbers.');
+    }
+    addRow('Outliers', s.outliers === null ? 'Not checked' : (s.outliers.length ? s.outliers.map(fmt).join(', ') : 'None'),
+      s.outliers === null ? 'The outlier check needs at least 4 numbers.' : 'Values more than 1.5 times the IQR beyond the quartiles.');
+    addRow('Whole numbers', s.whole ? s.odd + ' odd, ' + s.even + ' even' : 'None', 'Odd and even counts use only the whole numbers in the list.');
+    addRow('Repeated values', String(s.repeats), 'Distinct values that appear more than once.');
+  }
+
+  function drawPlot(s) {
+    plot.textContent = '';
+    var W = 600, H = 150, M = 40;
+    var lo = s.min, hi = s.max;
+    if (lo === hi) { lo -= 1; hi += 1; }
+    var pad = (hi - lo) * 0.05; lo -= pad; hi += pad;
+    function x(v) { return M + (v - lo) / (hi - lo) * (W - 2 * M); }
+
+    var label = s.n === 1 ? 'Single value ' + fmt(s.min) :
+      'Box plot of ' + s.n + ' numbers from ' + fmt(s.min) + ' to ' + fmt(s.max) +
+      ', median ' + fmt(s.median) + (s.q1 !== undefined ? ', middle half from ' + fmt(s.q1) + ' to ' + fmt(s.q3) : '');
+    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': label });
+
+    svg.appendChild(svgEl('line', { x1: x(s.min), y1: 110, x2: x(s.max), y2: 110, stroke: '#999', 'stroke-width': 1 }));
+    if (s.n >= 2) {
+      var wy = 60;
+      svg.appendChild(svgEl('line', { x1: x(s.whiskerLo), y1: wy, x2: x(s.whiskerHi), y2: wy, stroke: '#222', 'stroke-width': 2 }));
+      svg.appendChild(svgEl('line', { x1: x(s.whiskerLo), y1: wy - 12, x2: x(s.whiskerLo), y2: wy + 12, stroke: '#222', 'stroke-width': 2 }));
+      svg.appendChild(svgEl('line', { x1: x(s.whiskerHi), y1: wy - 12, x2: x(s.whiskerHi), y2: wy + 12, stroke: '#222', 'stroke-width': 2 }));
+      svg.appendChild(svgEl('rect', { x: x(s.q1), y: wy - 15, width: Math.max(1, x(s.q3) - x(s.q1)), height: 30, fill: '#dde8f5', stroke: '#222', 'stroke-width': 2 }));
+      svg.appendChild(svgEl('line', { x1: x(s.median), y1: wy - 15, x2: x(s.median), y2: wy + 15, stroke: '#222', 'stroke-width': 3 }));
+    }
+
+    s.sorted.forEach(function (v) {
+      var isOut = s.outliers && s.outliers.indexOf(v) !== -1;
+      var c = svgEl('circle', { cx: x(v), cy: 110, r: 5,
+        fill: isOut ? '#fff' : '#245', stroke: isOut ? '#a40' : '#245', 'stroke-width': 2 });
+      var t = svgEl('title', {});
+      t.textContent = (isOut ? 'Outlier: ' : 'Value: ') + fmt(v);
+      c.appendChild(t);
+      svg.appendChild(c);
+    });
+
+    svg.appendChild(svgEl('text', { x: x(s.min), y: 135, 'text-anchor': 'middle', 'font-size': 13, fill: '#333' })).textContent = fmt(s.min);
+    if (s.max !== s.min) {
+      var tx = svgEl('text', { x: x(s.max), y: 135, 'text-anchor': 'middle', 'font-size': 13, fill: '#333' });
+      tx.textContent = fmt(s.max);
+      svg.appendChild(tx);
+    }
+    plot.appendChild(svg);
+    plot.appendChild(el('figcaption', null, 'Box: middle half of the values. Line in the box: median. Dots: each value; hollow dots are outliers.'));
+  }
+
+  function describe(s) {
+    if (s.n === 1) return 'With one number there is nothing to compare. Every measure equals that number, so the spread is zero.';
+    var parts = [];
+    var gap = Math.abs(s.mean - s.median);
+    if (s.range > 0 && gap > 0.1 * s.range) {
+      parts.push('The mean (' + fmt(s.mean) + ') and the median (' + fmt(s.median) + ') are far apart. That usually means a few values at one end are pulling the mean. Look at the plot and the outliers before you rely on the mean.');
+    } else {
+      parts.push('The mean (' + fmt(s.mean) + ') and the median (' + fmt(s.median) + ') are close, so the values are fairly evenly spread around the middle.');
+    }
+    if (s.outliers && s.outliers.length) {
+      parts.push(s.outliers.map(fmt).join(', ') + (s.outliers.length > 1 ? ' sit' : ' sits') + ' well outside the rest, and values like that pull the mean toward them. Check whether ' + (s.outliers.length > 1 ? 'they are' : 'it is') + ' a mistake or a real case before you decide which measure to trust.');
+    }
+    if (s.n < 4) {
+      parts.push('With fewer than 4 numbers, these measures can change a lot if you add or remove one value.');
+    }
+    return parts.join(' ');
+  }
+
+  function update() {
+    var p = parse(input.value);
+    var msgs = [];
+    if (p.values.length === 0 && p.bad.length === 0) {
+      status.textContent = 'Paste at least one number to see the summary.';
+      results.hidden = true;
+      return;
+    }
+    if (p.bad.length) {
+      msgs.push('Could not read: ' + p.bad.slice(0, 20).join(', ') + (p.bad.length > 20 ? ' and ' + (p.bad.length - 20) + ' more' : '') + '. Those were left out.');
+    }
+    if (p.values.length === 0) {
+      status.textContent = msgs.join(' ') + ' No numbers left to summarise.';
+      status.className = 'status bad';
+      results.hidden = true;
+      return;
+    }
+    var s = summarise(p.values);
+    status.className = 'status' + (p.bad.length ? ' bad' : '');
+    status.textContent = (msgs.join(' ') + ' ' + 'Summary for ' + s.n + ' number' + (s.n === 1 ? '' : 's') + '.').trim();
+    results.hidden = false;
+    renderTable(s);
+    drawPlot(s);
+    reading.textContent = describe(s);
+  }
+
+  update();
+}());
+</script>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
