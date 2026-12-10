@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Type a maths problem or a word like 'discount', 'slope' or 'find x' and get the matching explainer page. Works in your browser, nothing is sent anywhere.">
+<title>Find the right maths page</title>
+<style>
+body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}
+nav a{margin-right:1rem}
+input{font:inherit;width:100%;box-sizing:border-box;padding:.6rem;border:2px solid #555;border-radius:6px}
+input:focus{outline:3px solid #1a5fb4;outline-offset:1px}
+ul{list-style:none;padding:0}
+li{margin:.4rem 0;padding:.5rem .7rem;border-left:4px solid #1a5fb4;background:#f4f6fa}
+li a{font-weight:600;color:#0b3d91}
+li small{display:block;color:#595959}
+button{font:inherit;padding:.3rem .7rem;margin:.2rem .2rem 0 0;border:1px solid #555;border-radius:6px;background:#fff;cursor:pointer}
+#status{color:#444}
+</style>
+</head>
+<body>
+<nav><a href="./">Home</a><a href="topics.html">All topics</a><a href="glossary.html">Glossary</a></nav>
+<h1>Find the right maths page</h1>
+<p>Type what you are stuck on, in your own words: <em>discount</em>, <em>slope of a line</em>, <em>find x</em>, <em>how many degrees in a pentagon</em>.</p>
+<label for="q"><strong>What are you working on?</strong></label>
+<input id="q" type="search" autocomplete="off" placeholder="e.g. 20% off, nth term, area of a circle">
+<p>Or try: <span id="ex"></span></p>
+<p id="status" role="status" aria-live="polite"></p>
+<ul id="out"></ul>
+<p><small>Matches are by keyword against page titles and related words, computed in your browser. Nothing you type is stored or sent. Not finding it? Browse <a href="topics.html">all topics by subject</a>.</small></p>
+<script>
+(function(){
+var P=[["addition.html", "Binary addition by hand", "add binary sums carry 1+1"], ["algebraic-fractions.html", "Algebraic fractions", "simplify fraction x cancel numerator denominator algebra"], ["angles.html", "Angles", "degrees protractor acute obtuse reflex straight line vertically opposite"], ["area-and-perimeter.html", "Area and perimeter", "rectangle square length width around inside"], ["ascii.html", "ASCII table", "character code text letters"], ["averages.html", "Averages", "mean median mode range average typical"], ["base-conversion.html", "Converting between number bases", "binary decimal hex convert base"], ["bearings.html", "Bearings", "compass north three figure direction navigation"], ["binary.html", "Counting in binary", "bits 0 1 base 2 computer"], ["bitwise.html", "Bitwise AND, OR and XOR", "and or xor mask"], ["boolean.html", "Boolean logic: AND, OR and NOT", "logic true false gate"], ["bounds.html", "Upper and lower bounds", "error rounding limits accuracy maximum minimum"], ["box-plots.html", "Box plots and the interquartile range", "quartile iqr whisker spread"], ["bytes.html", "Bits, bytes and kilobytes", "kb mb gb storage memory file size"], ["charts.html", "Reading bar charts and tables", "bar chart table graph read data"], ["circle-theorems.html", "Circle theorems", "tangent chord semicircle"], ["circles.html", "Circles: circumference and area", "radius diameter circumference area pi"], ["collecting-like-terms.html", "Simplifying expressions by collecting like terms explained", "simplify algebra terms 3x + 2x"], ["completing-the-square.html", "Completing the square", "quadratic vertex turning point form"], ["compound-shapes.html", "Area of compound shapes", "l-shape irregular composite area"], ["cones-spheres.html", "Cones and spheres", "volume sphere cone"], ["congruent-shapes.html", "Congruent shapes", "identical sss sas"], ["conversion-graphs.html", "Conversion graphs", "convert currency miles km graph"], ["coordinates.html", "Coordinate grid", "x y axis plot points grid quadrant"], ["cumulative-frequency.html", "Cumulative frequency and the median class", "median quartiles running total curve"], ["decimals.html", "Decimals", "point tenths hundredths add subtract multiply"], ["density.html", "Density", "mass volume kg grams"], ["difference-of-two-squares.html", "Difference of two squares", "x squared minus a squared factorise"], ["divisibility.html", "Divisibility rules", "divisible test by 3 9 11 remainder"], ["double-brackets.html", "Double brackets (FOIL)", "expand (x+2)(x+3) binomial multiply brackets"], ["enlargement.html", "Enlargement and scale factors", "scale factor enlarge shrink centre"], ["equations.html", "Solving simple equations", "solve unknown x algebra balance"], ["estimation.html", "Estimating and checking answers", "estimate approximate round check"], ["expanding-brackets.html", "Expanding brackets and collecting like terms", "multiply out brackets algebra"], ["expected-frequency.html", "Expected frequency", "predict how many probability trials"], ["factor-trees.html", "Factor trees", "prime factorisation"], ["factorising.html", "Factorising by taking out a common factor", "common factor brackets algebra"], ["factors-and-multiples.html", "Factors and multiples", "divisors times table"], ["fractions-of-amounts.html", "Fractions of an amount", "three quarters of 40 part of a number"], ["fractions.html", "Fractions", "numerator denominator add subtract multiply divide equivalent simplify"], ["frequency-tables.html", "Frequency tables and the mean", "mean from table grouped data"], ["function-machines.html", "Function machines", "input output inverse"], ["gcd-lcm.html", "Greatest common divisor and least common multiple", "hcf highest common factor lowest common multiple gcf"], ["gradient.html", "Gradient of a straight line", "slope steepness rise run"], ["hex.html", "Counting in hexadecimal", "hexadecimal base 16 colour"], ["histograms.html", "Histograms", "frequency density class width"], ["index-laws.html", "Index laws", "powers exponents indices multiply add subtract"], ["inequalities.html", "Inequalities", "greater than less than number line solve inequality"], ["interest.html", "Simple and compound interest", "savings loan compound simple bank"], ["leap-years.html", "Leap years", "february 29 calendar"], ["loci.html", "Loci and constructions", "construct bisector compass"], ["long-division.html", "Long division", "divide remainder bus stop"], ["long-multiplication.html", "Long multiplication", "multiply column method"], ["map-scales.html", "Map scales", "scale 1:50000 distance map"], ["mental-maths.html", "Mental maths tricks", "quick calculate tricks head"], ["mixed-numbers.html", "Mixed numbers and improper fractions", "improper fraction top-heavy"], ["money.html", "Money and making change", "change coins price cost"], ["multiplication.html", "Multiplication table", "times tables"], ["negative-numbers.html", "Negative numbers", "minus subtract below zero"], ["nets-of-3d-shapes.html", "Nets of 3D shapes", "cube net fold unfold"], ["number-lines.html", "Number lines", "order numbers"], ["octal.html", "Counting in octal", "base 8"], ["odd-and-even.html", "Odd and even numbers", "parity"], ["order-of-operations.html", "Order of operations", "bidmas bodmas pemdas brackets calculate"], ["parallel-perpendicular.html", "Parallel and perpendicular lines", "lines right angle alternate corresponding"], ["percent.html", "Percentages", "percentage of per cent discount"], ["percentage-change.html", "Percentage increase and decrease", "increase decrease sale discount vat tax"], ["pi.html", "Pi", "3.14 circle"], ["pie-charts.html", "Pie charts", "sector angle degrees draw"], ["place-value.html", "Place value and rounding", "tens units hundreds digit"], ["polygons.html", "Polygon angles", "interior exterior angle pentagon hexagon sides"], ["powers.html", "Powers of two", "two squared exponent 2^n"], ["primes.html", "Prime numbers", "prime number factors"], ["prisms-cylinders.html", "Prisms and cylinders", "volume cylinder prism cross-section"], ["probability.html", "Probability basics", "chance likelihood dice coin odds"], ["proportion.html", "Direct and inverse proportion", "directly proportional inversely recipe scaling"], ["pythagoras.html", "The Pythagorean theorem", "pythagorean hypotenuse right-angled triangle a squared plus b squared"], ["quadratic-graphs.html", "Quadratic graphs", "parabola curve plot x squared"], ["quadratics.html", "Solving quadratic equations by factorising", "solve factorise x squared roots"], ["quiz.html", "Number-base practice quiz", ""], ["ratios.html", "Ratios", "share divide in ratio simplify"], ["rearranging-formulae.html", "Rearranging formulae", "change subject formula make x the subject"], ["reciprocals.html", "Reciprocals", "one over flip"], ["recurring-decimals.html", "Recurring decimals", "repeating 0.333 convert fraction"], ["reverse-percentages.html", "Reverse percentages", "original price before discount find the whole"], ["roman.html", "Roman numerals", "numerals xiv"], ["rounding.html", "Rounding", "nearest decimal places round up down"], ["sampling.html", "Sampling and bias", "survey bias random population"], ["scatter-graphs.html", "Scatter graphs and correlation", "correlation line of best fit"], ["scientific-notation.html", "Scientific notation", "standard form big small numbers 10 to the power"], ["sequences.html", "Number patterns and sequences", "nth term pattern arithmetic geometric next number"], ["shapes.html", "2D and 3D shapes", "2d 3d faces edges vertices"], ["shifts.html", "Bit shifts", "shift left right multiply binary"], ["significant-figures.html", "Significant figures", "sig figs round"], ["similar-shapes.html", "Similar shapes", "scale factor missing length"], ["simultaneous-equations.html", "Simultaneous equations", "two equations two unknowns elimination substitution"], ["sine-cosine-rule.html", "Sine rule and cosine rule", "trigonometry non right-angled triangle"], ["speed-distance-time.html", "Speed, distance and time", "average speed km/h mph journey"], ["square-cube.html", "Square and cube numbers", "squared cubed"], ["square-roots.html", "Square roots", "root sqrt"], ["stem-and-leaf.html", "Stem-and-leaf plots", "stem leaf plot"], ["straight-line-graphs.html", "Straight-line graphs", "y = mx + c linear equation line"], ["substitution.html", "Substitution", "plug in value evaluate formula"], ["subtraction.html", "Subtraction", ""], ["surds.html", "Surds", "root 2 irrational simplify rationalise"], ["surface-area.html", "Surface area of a cuboid", "cuboid net faces"], ["symmetry.html", "Symmetry", "reflection rotational line of symmetry"], ["tally.html", "Tally marks", "count marks five bar gate"], ["temperature.html", "Temperature scales", "celsius fahrenheit kelvin convert"], ["time-zones.html", "Time zones and time differences", "utc gmt hours difference"], ["time.html", "Time and clocks", "clock 24 hour am pm minutes"], ["transformations.html", "Transformations", "translation reflection rotation enlargement"], ["trapezium-area.html", "Area of a trapezium", "trapezoid parallel sides"], ["tree-diagrams.html", "Probability tree diagrams", "probability branches and or"], ["trial-and-improvement.html", "Trial and improvement", "guess iterate approximate solution"], ["triangle-area.html", "Triangle area", "base height half"], ["triangles.html", "Triangles: types and the angle sum", "angle sum isosceles equilateral scalene"], ["trigonometry.html", "Sine, cosine and tangent", "sin cos tan sohcahtoa angle"], ["two-way-tables.html", "Two-way tables", "table totals categories"], ["twos-complement.html", "Two's complement", "negative binary signed"], ["unit-price.html", "Unit prices and best buys", "best buy cheaper value cost per"], ["units.html", "Units and conversion", "convert metric cm m km kg litres"], ["vectors.html", "Vectors", "column vector magnitude"], ["venn.html", "Sets, union, intersection and complement", "diagram sets union intersection"], ["volume.html", "Volume and capacity", "cuboid litres capacity"], ["weekdays.html", "Day of the week", "day of week calendar date"], ["data-summary.html", "Paste-your-data summary tool", "paste numbers mean median quartile outlier calculator"], ["worksheet.html", "Printable maths worksheet generator", "practice questions print answers"]];
+var STOP={the:1,a:1,an:1,of:1,to:1,in:1,is:1,how:1,do:1,i:1,what:1,and:1,or:1,for:1,my:1,on:1,with:1,find:0,calculate:1,work:1,out:1,me:1,can:1,get:1};
+function norm(s){return s.toLowerCase().replace(/[^a-z0-9%+\-\/ ]/g,' ').replace(/%/g,' percent ').replace(/\s+/g,' ').trim();}
+function toks(s){return norm(s).split(' ').filter(function(w){return w&&!STOP[w];});}
+function stem(w){return w.length>4?w.replace(/(ing|es|s|ed)$/,''):w;}
+var idx=P.map(function(p){
+ return {h:p[0],t:p[1],k:p[2],tt:toks(p[1]).map(stem),kk:toks(p[2]).map(stem)};
+});
+function score(q){
+ var qs=toks(q).map(stem);if(!qs.length)return [];
+ var res=[];
+ idx.forEach(function(p){
+  var s=0;
+  qs.forEach(function(w){
+   var best=0;
+   p.tt.forEach(function(x){if(x===w)best=Math.max(best,5);else if(w.length>=3&&(x.indexOf(w)===0||w.indexOf(x)===0&&x.length>=4))best=Math.max(best,3);});
+   p.kk.forEach(function(x){if(x===w)best=Math.max(best,3);else if(w.length>=3&&(x.indexOf(w)===0||w.indexOf(x)===0&&x.length>=4))best=Math.max(best,2);});
+   s+=best;
+  });
+  if(s>0)res.push({p:p,s:s});
+ });
+ res.sort(function(a,b){return b.s-a.s||a.p.t.localeCompare(b.p.t);});
+ return res.slice(0,8);
+}
+var out=document.getElementById('out'),st=document.getElementById('status'),q=document.getElementById('q');
+function render(){
+ var v=q.value;out.textContent='';
+ if(!norm(v)){st.textContent='';return;}
+ var r=score(v);
+ if(!r.length){st.textContent='No match yet. Try a simpler word, or browse all topics.';return;}
+ st.textContent=r.length+' suggested page'+(r.length===1?'':'s')+':';
+ r.forEach(function(x){
+  var li=document.createElement('li'),a=document.createElement('a');
+  a.href=x.p.h;a.textContent=x.p.t;li.appendChild(a);
+  if(x.p.k){var s=document.createElement('small');s.textContent='Related: '+x.p.k.split(' ').slice(0,6).join(' ');li.appendChild(s);}
+  out.appendChild(li);
+ });
+}
+q.addEventListener('input',render);
+var ex=document.getElementById('ex');
+['discount','slope','find x','pentagon angles','average speed','mean median mode'].forEach(function(e){
+ var b=document.createElement('button');b.type='button';b.textContent=e;
+ b.addEventListener('click',function(){q.value=e;render();q.focus();});ex.appendChild(b);
+});
+})();
+</script>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body>
+</html>
