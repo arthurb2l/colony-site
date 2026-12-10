@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Enter your exam date, weekly study hours and topics, and get a day-by-day revision timetable you can print. Weaker topics get more sessions. Runs in your browser; nothing is stored."><title>Revision timetable planner</title><style>
+body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}nav a{margin-right:1rem}
+label{display:block;margin:.6rem 0 .2rem}input,textarea,button{font:inherit;padding:.3rem .5rem}
+input[type=number]{width:6rem}textarea{width:100%;max-width:520px;box-sizing:border-box}
+button{cursor:pointer;margin-top:.6rem;margin-right:.5rem}table{border-collapse:collapse;width:100%;margin-top:1rem}
+td,th{border:1px solid #ccc;padding:.25rem .6rem;text-align:left}td.num{text-align:right}
+.note{color:#555}.err{color:#b00020;font-weight:600}.rest td{color:#777;font-style:italic}
+@media print{nav,form,.note,.foot,#pr{display:none}body{margin:0}}
+</style></head><body>
+<nav><a href="index.html">Home</a><a href="find.html">Topic finder</a><a href="topics.html">Topics</a></nav>
+<h1>Revision timetable planner</h1>
+<p>Enter your exam date, how many hours you can revise each week, and your topics. Each topic gets a session in turn, with weaker topics getting more sessions. Every seventh day is a rest day, and the plan stops the day before the exam. Nothing you type is stored or sent anywhere.</p>
+<form id="f" novalidate>
+<label for="d">Exam date</label><input id="d" type="date">
+<label for="h">Hours of revision per week</label><input id="h" type="number" min="0.5" max="60" step="0.5" value="8">
+<label for="tp">Topics, one per line. Add <code>| 1</code>, <code>| 2</code> or <code>| 3</code> for how confident you feel (1 = least, 3 = most). No number means 2.</label>
+<textarea id="tp" rows="8">Algebra | 1
+Geometry | 2
+Probability | 3</textarea>
+<button type="submit">Make plan</button><button type="button" id="pr">Print plan</button>
+</form>
+<p id="err" class="err" role="alert"></p>
+<div id="res" aria-live="polite"></div>
+<h2>How the plan is made</h2>
+<ul>
+<li>Revision time is split over six study days a week. The seventh day is a rest.</li>
+<li>Topics are weighted by confidence: a 1 gets three shares, a 2 two shares and a 3 one share. Sessions follow those shares, so a weak topic is revisited more often.</li>
+<li>Plans are a guide. If you miss a day, move the sessions along rather than doubling up.</li>
+</ul>
+<p class="note">Learning the subjects themselves? Start with the <a href="find.html">topic finder</a>.</p>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function pad(n){return n<10?"0"+n:""+n}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function parse(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function topics(txt){
+  var out=[];
+  txt.split(/\r?\n/).forEach(function(line){
+    var m=line.split("|"),name=m[0].trim();
+    if(!name)return;
+    var c=parseInt((m[1]||"2").trim(),10);
+    if(!(c>=1&&c<=3))c=2;
+    out.push({name:name.slice(0,80),w:4-c});
+  });
+  return out;
+}
+function fail(msg){$("err").textContent=msg;$("res").textContent="";return null}
+function build(){
+  $("err").textContent="";
+  if(!$("d").value)return fail("Pick your exam date.");
+  var exam=parse($("d").value);
+  var hours=parseFloat($("h").value);
+  if(!(hours>0&&hours<=60))return fail("Hours per week must be between 0.5 and 60.");
+  var list=topics($("tp").value);
+  if(!list.length)return fail("Add at least one topic.");
+  if(list.length>30)return fail("Please use 30 topics or fewer.");
+  var today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+  var days=Math.round((exam-today)/86400000);
+  if(!(days>=1))return fail("The exam date must be at least tomorrow.");
+  if(days>730)return fail("Please pick a date within two years.");
+  var mins=Math.max(15,Math.round(hours*60/6/5)*5);
+  var sumW=list.reduce(function(a,t){return a+t.w},0);
+  var credit=list.map(function(){return 0});
+  var rows=[],counts=list.map(function(){return 0});
+  for(var k=0;k<days;k++){
+    var day=new Date(today.getFullYear(),today.getMonth(),today.getDate()+k);
+    var label=DAYS[day.getDay()]+" "+iso(day);
+    if(k%7===6){rows.push({date:label,topic:"Rest day",mins:0,rest:true});continue}
+    var best=0;
+    for(var i=0;i<list.length;i++){credit[i]+=list[i].w;if(credit[i]>credit[best])best=i}
+    credit[best]-=sumW;
+    counts[best]++;
+    rows.push({date:label,topic:list[best].name,mins:mins,rest:false});
+  }
+  return {rows:rows,counts:counts,list:list,mins:mins,days:days};
+}
+function show(p){
+  var res=$("res");res.textContent="";
+  var sessions=p.rows.filter(function(r){return !r.rest}).length;
+  var sum=document.createElement("p");
+  sum.textContent=sessions+" study sessions of about "+p.mins+" minutes over "+p.days+" days. Sessions per topic: "+p.list.map(function(t,i){return t.name+" "+p.counts[i]}).join(", ")+".";
+  res.appendChild(sum);
+  var table=document.createElement("table");
+  table.innerHTML="<thead><tr><th>Date</th><th>Topic</th><th>Minutes</th></tr></thead>";
+  var tb=document.createElement("tbody");
+  p.rows.forEach(function(r){
+    var tr=document.createElement("tr");if(r.rest)tr.className="rest";
+    [r.date,r.topic,r.rest?"":String(r.mins)].forEach(function(txt,j){
+      var td=document.createElement("td");td.textContent=txt;if(j===2)td.className="num";tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+  table.appendChild(tb);res.appendChild(table);
+}
+$("f").addEventListener("submit",function(e){
+  e.preventDefault();
+  var p=build();if(p)show(p);
+});
+$("pr").addEventListener("click",function(){
+  if(!$("res").firstChild){var p=build();if(p)show(p)}
+  window.print();
+});
+})();
+</script><div class="foot" style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
