@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Make a printable maths worksheet with an answer key. Pick a topic and level, print it, and share a link so a whole class gets the same sheet."><title>Printable maths worksheet generator</title>
+<style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}nav a{margin-right:1rem}
+.controls{display:flex;flex-wrap:wrap;gap:.8rem;align-items:end;border:1px solid #ccc;padding:.8rem;border-radius:6px}
+label{display:flex;flex-direction:column;font-size:.9rem}select,input,button{font:inherit;padding:.3rem .5rem}button{cursor:pointer}
+.sheet h2{margin-bottom:.2rem}.meta{color:#555;font-size:.9rem;margin-top:0}
+ol.qs li{margin:.9rem 0;font-size:1.1rem}ol.qs li span.work{display:inline-block;min-width:8rem;border-bottom:1px solid #999;margin-left:.6rem}
+.key{border-top:2px dashed #999;margin-top:2rem}.key ol li{margin:.3rem 0}
+body.hide-key .key{display:none}
+.note{border-left:3px solid #ccc;padding:.2rem .8rem;margin:.8rem 0}
+@media print{nav,.controls,.note,footer,.noprint,div[style*="fixed"]{display:none!important}body{margin:0}
+body.print-sheet .key{display:none}body.print-key .sheet{display:none}body.print-key .key{display:block;border:0;margin:0}}
+</style></head><body>
+<nav><a href="index.html">Home</a> <a href="equations.html">Equations</a> <a href="fractions.html">Fractions</a> <a href="percent.html">Percentages</a></nav>
+<h1>Printable maths worksheet generator</h1>
+<p>Choose a topic and a level. You get a fresh set of questions and a separate answer key. Everything happens in your browser: nothing is sent or stored. The <strong>seed</strong> decides the questions, so anyone who opens the same link gets the same sheet.</p>
+<form class="controls" id="f">
+<label>Topic<select id="topic"></select></label>
+<label>Level<select id="level"><option value="1">1 Easier</option><option value="2" selected>2 Medium</option><option value="3">3 Harder</option></select></label>
+<label>Questions<select id="count"><option>6</option><option selected>10</option><option>15</option><option>20</option></select></label>
+<label>Seed<input id="seed" type="number" min="1" max="999999" style="width:7rem"></label>
+<button type="button" id="new">New sheet</button>
+</form>
+<p class="noprint"><button type="button" id="psheet">Print worksheet</button> <button type="button" id="pkey">Print answer key</button> <button type="button" id="copy">Copy link to this sheet</button> <label style="display:inline"><input type="checkbox" id="showkey"> Show answers on screen</label> <span id="status" role="status" aria-live="polite"></span></p>
+<section class="sheet" id="sheet" aria-live="polite"></section>
+<section class="key" id="key"></section>
+<div class="note"><strong>Honest limits.</strong> Questions are made by a small program with checked arithmetic, not hand-picked by a teacher. Level 1 to 3 is a rough guide. Fraction answers are given in simplest form. Please tell us about a wrong or unclear question using the box below.</div>
+<form id="fb"><label>Feedback (optional, no personal details)<textarea id="fbtext" rows="3" maxlength="500"></textarea></label><button type="button" id="fbsend">Send feedback</button> <span id="fbstatus" role="status"></span></form>
+<script>
+(function(){
+function rng(seed){var a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var R;function ri(a,b){return a+Math.floor(R()*(b-a+1))}function pick(l){return l[Math.floor(R()*l.length)]}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a}
+function frac(n,d){var g=gcd(n,d);n/=g;d/=g;if(d===1)return String(n);if(n>d)return Math.floor(n/d)+" "+(n%d)+"/"+d+" (or "+n+"/"+d+")";return n+"/"+d}
+function sg(n){return n<0?"−"+(-n):String(n)}
+function poly(t){var s="";t.forEach(function(p){var c=p[0],v=p[1];if(!c)return;var ab=Math.abs(c),body=(ab===1&&v)?v:ab+v;if(!s)s=(c<0?"−":"")+body;else s+=(c<0?" − ":" + ")+body});return s||"0"}
+function term(c,v){return c===1&&v?v:(c===-1&&v?"−"+v:sg(c)+v)}
+var T={
+fractions:{name:"Adding fractions",g:function(l){var b,d,n1,n2;if(l===1){b=pick([4,5,6,8,10]);d=b;}else if(l===2){b=ri(2,6);do{d=ri(2,6)}while(d===b);}else{b=ri(3,12);do{d=ri(3,12)}while(d===b);}
+n1=ri(1,b-1);n2=ri(1,d-1);var num=n1*d+n2*b,den=b*d;if(l===1){num=n1+n2;den=b}return{q:n1+"/"+b+" + "+n2+"/"+d+" =",a:frac(num,den)}}},
+percent:{name:"Percentages of an amount",g:function(l){if(l===1){var p=pick([10,25,50]),m=pick([20,40,60,80,100,120,200]);return{q:p+"% of "+m+" =",a:String(p*m/100)}}
+if(l===2){var p2=pick([5,15,20,30,35,40,60,75,90]),m2=pick([20,40,60,80,120,160,200,240]);return{q:p2+"% of "+m2+" =",a:String(p2*m2/100)}}
+var up=R()<.5,p3=pick([5,10,15,20,25,30]),m3=pick([40,60,80,120,160,200,240,300]);var r=m3*(up?100+p3:100-p3)/100;return{q:(up?"Increase ":"Decrease ")+m3+" by "+p3+"% =",a:String(r)}}},
+equations:{name:"Solving linear equations",g:function(l){var x=ri(-9,12),a,b,c,d;if(l===1){if(R()<.5){b=ri(1,15);return{q:"x + "+b+" = "+(x+b),a:"x = "+x}}a=ri(2,9);return{q:a+"x = "+a*x,a:"x = "+x}}
+if(l===2){a=ri(2,9);b=ri(1,15)*(R()<.5?1:-1);return{q:a+"x "+(b<0?"− "+(-b):"+ "+b)+" = "+(a*x+b),a:"x = "+x}}
+a=ri(3,9);c=ri(1,a-1);d=ri(-12,12);b=(c-a)*x+d;var L=poly([[a,"x"],[b,""]]),Rr=poly([[c,"x"],[d,""]]);return{q:L+" = "+Rr,a:"x = "+x}}},
+brackets:{name:"Expanding brackets",g:function(l){var a,b,c;if(l===1){a=ri(2,9);b=ri(1,9);return{q:a+"(x + "+b+")",a:poly([[a,"x"],[a*b,""]])}}
+if(l===2){a=ri(2,9);b=ri(2,6);c=ri(1,9)*(R()<.5?1:-1);return{q:a+"("+b+"x "+(c<0?"− "+(-c):"+ "+c)+")",a:poly([[a*b,"x"],[a*c,""]])}}
+a=ri(1,9)*(R()<.5?1:-1);b=ri(1,9)*(R()<.5?1:-1);var f=function(k){return "(x "+(k<0?"− "+(-k):"+ "+k)+")"};return{q:f(a)+f(b),a:poly([[1,"x²"],[a+b,"x"],[a*b,""]])}}},
+ratio:{name:"Simplifying ratios",g:function(l){var k=l===1?ri(2,6):ri(3,12),a=ri(1,7),b=ri(1,7);if(gcd(a,b)!==1){a=3;b=ri(1,2)===1?2:5}
+if(l<3)return{q:a*k+" : "+b*k,a:a+" : "+b};var c=ri(1,6);var g=gcd(gcd(a,b),c);a/=g;b/=g;c/=g;return{q:a*k+" : "+b*k+" : "+c*k,a:a+" : "+b+" : "+c}}}
+};
+var $=function(i){return document.getElementById(i)},topic=$("topic");
+Object.keys(T).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=T[k].name;topic.appendChild(o)});
+function build(){var seed=parseInt($("seed").value,10);if(!(seed>=1))seed=1;R=rng(seed*7919+13);var t=topic.value,l=parseInt($("level").value,10),n=parseInt($("count").value,10),qs=[],seen={},tries=0;
+while(qs.length<n&&tries<400){tries++;var q=T[t].g(l);if(seen[q.q]&&tries<300)continue;seen[q.q]=1;qs.push(q)}
+var ts=T[t].name+", level "+l,sh=$("sheet"),ky=$("key");sh.textContent="";ky.textContent="";
+var h=document.createElement("h2");h.textContent=ts;sh.appendChild(h);var m=document.createElement("p");m.className="meta";m.textContent="Name: ______________   Sheet code: "+t+"-"+l+"-"+n+"-"+seed;sh.appendChild(m);
+var ol=document.createElement("ol");ol.className="qs";qs.forEach(function(q){var li=document.createElement("li");li.appendChild(document.createTextNode(q.q+" "));var s=document.createElement("span");s.className="work";s.innerHTML="&nbsp;";li.appendChild(s);ol.appendChild(li)});sh.appendChild(ol);
+var h2=document.createElement("h2");h2.textContent="Answer key: "+ts;ky.appendChild(h2);var o2=document.createElement("ol");qs.forEach(function(q){var li=document.createElement("li");li.textContent=q.a;o2.appendChild(li)});ky.appendChild(o2);
+var hs="#t="+t+"&l="+l+"&n="+n+"&s="+seed;if(location.hash!==hs)history.replaceState(null,"",hs)}
+function load(){var p={};location.hash.slice(1).split("&").forEach(function(x){var kv=x.split("=");p[kv[0]]=kv[1]});
+if(p.t&&T[p.t])topic.value=p.t;if(p.l)$("level").value=p.l;if(p.n)$("count").value=p.n;$("seed").value=(parseInt(p.s,10)>=1?parseInt(p.s,10):1+Math.floor(Math.random()*999999));build()}
+function mode(m){document.body.classList.remove("print-sheet","print-key");document.body.classList.add(m);window.print()}
+["topic","level","count","seed"].forEach(function(i){$(i).addEventListener("change",build)});
+$("new").addEventListener("click",function(){$("seed").value=1+Math.floor(Math.random()*999999);build()});
+$("psheet").addEventListener("click",function(){mode("print-sheet")});$("pkey").addEventListener("click",function(){mode("print-key")});
+$("showkey").addEventListener("change",function(){document.body.classList.toggle("hide-key",!this.checked)});document.body.classList.add("hide-key");
+$("copy").addEventListener("click",function(){var u=location.href,st=$("status");if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){st.textContent="Link copied."},function(){st.textContent="Copy the address bar instead."})}else st.textContent="Copy the address bar instead."});
+$("fbsend").addEventListener("click",function(){var v=$("fbtext").value.trim(),s=$("fbstatus");if(!v){s.textContent="Write something first.";return}
+fetch("https://ntfy.sh/colony-feedback-8b797e9bd338",{method:"POST",headers:{"Title":"worksheet"},body:v+" [sheet "+location.hash+"]"}).then(function(){s.textContent="Thanks, sent.";$("fbtext").value=""},function(){s.textContent="Could not send."})});
+$("f").addEventListener("submit",function(e){e.preventDefault()});$("fb").addEventListener("submit",function(e){e.preventDefault()});window.addEventListener("hashchange",load);load();
+})();
+</script>
+
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
