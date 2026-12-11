@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sunrise, sunset and day length for twelve cities on any date, calculated in your browser. Accurate to within a few minutes."><title>Sunrise and sunset times by city</title><style>
+body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}nav a{margin-right:1rem}
+label{margin-right:.4rem}select,input,button{font:inherit;padding:.3rem .5rem;margin:.4rem .5rem .4rem 0}
+table{border-collapse:collapse;width:100%;margin-top:1rem}td,th{border:1px solid #ccc;padding:.25rem .6rem;text-align:left}
+.note{color:#555}.big{font-size:1.4rem;font-weight:600}
+.foot{position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center}
+</style></head><body>
+<nav><a href="index.html">Home</a><a href="topics.html">Topics</a><a href="find.html">Topic finder</a></nav>
+<h1>Sunrise and sunset times by city</h1>
+<p>Pick a city and a date to see when the sun rises and sets there, and how long the day is. Times are shown in that city&rsquo;s own local time, including daylight saving where it applies.</p>
+<p class="note">Calculated in your browser. Nothing is sent anywhere, your location is not read, and nothing you choose is stored.</p>
+<form id="f" novalidate>
+<label for="c">City</label><select id="c"></select>
+<label for="d">Date</label><input id="d" type="date">
+</form>
+<div id="out" aria-live="polite"></div>
+<h2>All cities on this date</h2>
+<table><thead><tr><th>City</th><th>Sunrise</th><th>Sunset</th><th>Day length</th></tr></thead><tbody id="all"></tbody></table>
+<p class="note"><strong>Accuracy.</strong> These are calculated from a standard approximate formula for the sun&rsquo;s position, with the usual allowance for the sun&rsquo;s size and the bending of light by the air. Expect results within about two minutes of a published almanac for most places, and a little more further from the equator. Real conditions such as hills, weather and air pressure shift the visible moment. Use an official almanac where exact times matter.</p>
+<p class="note">Near the poles the sun may not rise or set at all on some dates; the page says so when that happens. Daylight-saving rules are taken from your browser&rsquo;s time zone data, so a very old or very distant date may show an unexpected offset.</p>
+<div class="foot">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div>
+<script>
+(function(){
+var CITIES=[
+["Tokyo",35.68,139.69,"Asia/Tokyo"],["London",51.51,-0.13,"Europe/London"],["New York",40.71,-74.01,"America/New_York"],
+["Los Angeles",34.05,-118.24,"America/Los_Angeles"],["Sydney",-33.87,151.21,"Australia/Sydney"],["Auckland",-36.85,174.76,"Pacific/Auckland"],
+["Cairo",30.04,31.24,"Africa/Cairo"],["Nairobi",-1.29,36.82,"Africa/Nairobi"],["Mumbai",19.08,72.88,"Asia/Kolkata"],
+["São Paulo",-23.55,-46.63,"America/Sao_Paulo"],["Reykjavík",64.15,-21.94,"Atlantic/Reykjavik"],["Tromsø",69.65,18.96,"Europe/Oslo"]];
+var R=Math.PI/180;
+function $(id){return document.getElementById(id)}
+function mod(a,n){return ((a%n)+n)%n}
+// Returns UT hours of event, or "never"/"always" (sun stays below/above the horizon)
+function ev(y,m,d,lat,lon,rise){
+  var n=Math.round((Date.UTC(y,m-1,d)-Date.UTC(y,0,0))/864e5);
+  var lh=lon/15,t=n+((rise?6:18)-lh)/24;
+  var M=0.9856*t-3.289;
+  var L=mod(M+1.916*Math.sin(M*R)+0.020*Math.sin(2*M*R)+282.634,360);
+  var RA=mod(Math.atan(0.91764*Math.tan(L*R))/R,360);
+  RA+=Math.floor(L/90)*90-Math.floor(RA/90)*90;RA/=15;
+  var sd=0.39782*Math.sin(L*R),cd=Math.cos(Math.asin(sd));
+  var ch=(Math.cos(90.833*R)-sd*Math.sin(lat*R))/(cd*Math.cos(lat*R));
+  if(ch>1)return "never";if(ch<-1)return "always";
+  var H=(rise?360-Math.acos(ch)/R:Math.acos(ch)/R)/15;
+  return mod(H+RA-0.06571*t-6.622-lh,24);
+}
+function parts(ms,tz){
+  var p={};new Intl.DateTimeFormat("en-GB",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"})
+   .formatToParts(new Date(ms)).forEach(function(x){p[x.type]=x.value});return p;
+}
+function localDay(ms,tz){var p=parts(ms,tz);return Date.UTC(+p.year,+p.month-1,+p.day)}
+function calc(c,y,m,d){
+  var target=Date.UTC(y,m-1,d),out={};
+  [true,false].forEach(function(rise){
+    var u=ev(y,m,d,c[1],c[2],rise);
+    if(typeof u==="string"){out[rise?"r":"s"]=u;return}
+    var ms=Date.UTC(y,m-1,d)+u*36e5;
+    for(var i=0;i<3;i++){var ld=localDay(ms,c[3]);if(ld<target)ms+=864e5;else if(ld>target)ms-=864e5;else break}
+    out[rise?"r":"s"]=ms;
+  });
+  return out;
+}
+function hm(ms,tz){var p=parts(ms,tz);return p.hour+":"+p.minute}
+function dur(a,b){var mins=Math.round((b-a)/6e4);return Math.floor(mins/60)+" h "+(mins%60)+" min"}
+function describe(c,r){
+  if(r.r==="always"||r.s==="always")return {rise:"Sun stays up all day",set:"",len:"24 h 0 min"};
+  if(r.r==="never"||r.s==="never")return {rise:"Sun stays below the horizon",set:"",len:"0 h 0 min"};
+  var len=r.s>r.r?dur(r.r,r.s):dur(r.r,r.s+864e5);
+  return {rise:hm(r.r,c[3]),set:hm(r.s,c[3]),len:len};
+}
+function update(){
+  var v=$("d").value.split("-");
+  if(v.length!==3||!v[0]){$("out").textContent="Choose a date to see times.";$("all").innerHTML="";return}
+  var y=+v[0],m=+v[1],d=+v[2];
+  var c=CITIES[+$("c").value],x=describe(c,calc(c,y,m,d)),o=$("out");
+  o.innerHTML="";
+  var h=document.createElement("p");h.className="big";
+  h.textContent=c[0]+": "+(x.set?"sunrise "+x.rise+", sunset "+x.set:x.rise);
+  var l=document.createElement("p");l.textContent="Day length: "+x.len+" (times in "+c[3].replace("_"," ")+" local time)";
+  o.appendChild(h);o.appendChild(l);
+  var tb=$("all");tb.innerHTML="";
+  CITIES.forEach(function(cc){
+    var z=describe(cc,calc(cc,y,m,d)),tr=document.createElement("tr");
+    [cc[0],z.set?z.rise:z.rise,z.set||"–",z.len].forEach(function(t){var td=document.createElement("td");td.textContent=t;tr.appendChild(td)});
+    tb.appendChild(tr);
+  });
+}
+CITIES.forEach(function(c,i){var o=document.createElement("option");o.value=i;o.textContent=c[0];$("c").appendChild(o)});
+var n=new Date();
+$("d").value=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2);
+$("c").addEventListener("change",update);$("d").addEventListener("input",update);
+update();
+window.sunCalc=calc;
+})();
+</script></body></html>
