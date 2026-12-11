@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Count the days between two dates, with the weeks and the weekday of each date. Calculated in your browser."><title>Days between two dates</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}label{display:block;margin:.6rem 0 .2rem}input{font:inherit;padding:.3rem .5rem;border:1px solid #999;border-radius:4px}button{font:inherit;padding:.4rem .9rem;margin-top:.8rem}#result{font-size:1.3rem;margin:1rem 0;min-height:2rem}#working{color:#444}#err{color:#a00;min-height:1.5rem}small{color:#777}nav a{margin-right:1rem}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="weekdays.html">Days of the week</a> <a href="leap-years.html">Leap years</a> <a href="time.html">Time</a></nav>
+<h1>Days between two dates</h1>
+<p>Pick a start date and an end date. The calculator counts the whole days between them, shows how many weeks and days that is, and gives the weekday of each date. It runs in your browser: nothing you enter is sent or stored.</p>
+
+<form id="f" novalidate>
+<label for="d1">Start date</label>
+<input id="d1" type="date">
+<label for="d2">End date</label>
+<input id="d2" type="date">
+<br><button type="submit">Count the days</button>
+</form>
+
+<div id="err" role="alert"></div>
+<div id="result" aria-live="polite"></div>
+<div id="working"></div>
+
+<h2>How it works</h2>
+<p>Each date is turned into a count of days from a fixed starting point, so the calculation is simple subtraction. The difference between the two counts is the number of days. Working in whole days like this avoids mistakes from months of different lengths and from clock changes.</p>
+<p>For example, from 1 March to 1 April is 31 days, because March has 31 days. From 28 February to 1 March is 1 day in a common year and 2 days in a leap year.</p>
+
+<h2>Things to watch</h2>
+<ul>
+<li>The count is the difference between the dates, not the number of calendar days including both ends. To include both the start and end day, add 1.</li>
+<li>The order does not matter here: the calculator always reports a positive number of days.</li>
+<li>Weeks and days: 45 days is 6 weeks and 3 days, because 6 × 7 = 42 and 45 − 42 = 3.</li>
+</ul>
+
+<script>
+(function () {
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var f = document.getElementById('f');
+  var err = document.getElementById('err');
+  var result = document.getElementById('result');
+  var working = document.getElementById('working');
+
+  // Days since 1970-01-01 for a calendar date, using UTC so clock changes do not matter.
+  function dayNumber(y, m, d) {
+    return Math.round(Date.UTC(y, m - 1, d) / 86400000);
+  }
+
+  function parse(value) {
+    var parts = value.split('-');
+    if (parts.length !== 3) return null;
+    var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
+    if (!y || !m || !d) return null;
+    return { y: y, m: m, d: d, n: dayNumber(y, m, d) };
+  }
+
+  function label(p) {
+    var wd = DAYS[new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay()];
+    return wd + ' ' + p.d + ' ' + MONTHS[p.m - 1] + ' ' + p.y;
+  }
+
+  function plural(n, word) {
+    return n + ' ' + word + (n === 1 ? '' : 's');
+  }
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.textContent = '';
+    result.textContent = '';
+    working.textContent = '';
+
+    var a = parse(document.getElementById('d1').value);
+    var b = parse(document.getElementById('d2').value);
+    if (!a || !b) {
+      err.textContent = 'Please enter both dates.';
+      return;
+    }
+
+    var diff = Math.abs(b.n - a.n);
+    var weeks = Math.floor(diff / 7);
+    var rest = diff % 7;
+    var first = a.n <= b.n ? a : b;
+    var second = a.n <= b.n ? b : a;
+
+    result.textContent = plural(diff, 'day') + ' between the two dates';
+    working.innerHTML = '';
+    var lines = [
+      'From ' + label(first) + ' to ' + label(second) + '.',
+      'Weeks and days: ' + plural(weeks, 'week') + ' and ' + plural(rest, 'day') + ' (' + weeks + ' × 7 = ' + (weeks * 7) + ', ' + diff + ' − ' + (weeks * 7) + ' = ' + rest + ').',
+      'Counting both the start and end day: ' + plural(diff + 1, 'day') + '.'
+    ];
+    lines.forEach(function (text) {
+      var p = document.createElement('p');
+      p.textContent = text;
+      working.appendChild(p);
+    });
+  });
+})();
+</script>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
