@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Find which day of the year a date is (for example the 157th day), and the date for any day number. Calculated in your browser."><title>Day of the year</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}label{display:block;margin:.6rem 0 .2rem}input{font:inherit;padding:.3rem .5rem;border:1px solid #999;border-radius:4px}button{font:inherit;padding:.4rem .9rem;margin-top:.8rem}#result{font-size:1.3rem;margin:1rem 0;min-height:2rem}#working{color:#444}#err{color:#a00;min-height:1.5rem}small{color:#777}nav a{margin-right:1rem}h2{margin-top:2rem}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="days-between.html">Days between dates</a> <a href="weekdays.html">Days of the week</a> <a href="leap-years.html">Leap years</a></nav>
+<h1>Day of the year</h1>
+<p>Every date falls on a day number between 1 and 365 (366 in a leap year). This page works both ways: pick a date to see which day of the year it is and how many days are left, or type a day number to see its date. It runs in your browser: nothing you enter is sent or stored.</p>
+
+<h2>From a date to a day number</h2>
+<form id="f1" novalidate>
+<label for="d">Date</label>
+<input id="d" type="date">
+<br><button type="submit">Find the day number</button>
+</form>
+
+<h2>From a day number to a date</h2>
+<form id="f2" novalidate>
+<label for="n">Day number (1 to 366)</label>
+<input id="n" type="number" min="1" max="366" step="1" inputmode="numeric">
+<label for="y">Year</label>
+<input id="y" type="number" min="1" max="9999" step="1" inputmode="numeric">
+<br><button type="submit">Find the date</button>
+</form>
+
+<div id="err" role="alert"></div>
+<div id="result" aria-live="polite"></div>
+<div id="working"></div>
+
+<h2>How it works</h2>
+<p>A year has 365 days, or 366 in a leap year (a year divisible by 4, except century years that are not divisible by 400). To find the day number of a date, add up the days in each month before it in that year, then add the day of the month. For 6 June in a common year: January 31 + February 28 + March 31 + April 30 + May 31 = 151, then 151 + 6 = 157. So 6 June is the 157th day.</p>
+<p>To go the other way, subtract the lengths of the months one at a time until the number left fits inside a month. The day number 157 in a common year is 157 − 151 = 6 days into June.</p>
+
+<h2>Things to watch</h2>
+<ul>
+<li>Day 1 is 1 January. The last day is 31 December, which is day 365 or day 366.</li>
+<li>Only 366 is valid in a leap year; day 366 does not exist in a common year.</li>
+<li>Days left counts the days after the date in the same year, so 31 December shows 0 days left.</li>
+</ul>
+
+<script>
+(function () {
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var MONTH_DAYS = [31,28,31,30,31,30,31,31,30,31,30,31];
+  var err = document.getElementById('err');
+  var result = document.getElementById('result');
+  var working = document.getElementById('working');
+
+  function isLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0; }
+  function yearLength(y) { return isLeap(y) ? 366 : 365; }
+
+  function show(msg, text, work) {
+    err.textContent = '';
+    result.textContent = text;
+    working.textContent = work;
+  }
+  function fail(msg) {
+    result.textContent = '';
+    working.textContent = '';
+    err.textContent = msg;
+  }
+
+  document.getElementById('f1').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = document.getElementById('d').value;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+    if (!m) { fail('Pick a date first.'); return; }
+    var y = +m[1], mo = +m[2], d = +m[3];
+    if (mo < 1 || mo > 12 || d < 1) { fail('That is not a real date.'); return; }
+    var len = isLeap(y) && mo === 2 ? 29 : MONTH_DAYS[mo - 1];
+    if (d > len) { fail('That is not a real date: ' + MONTHS[mo - 1] + ' ' + y + ' has ' + len + ' days.'); return; }
+    var before = 0;
+    for (var i = 0; i < mo - 1; i++) {
+      before += (i === 1 && isLeap(y)) ? 29 : MONTH_DAYS[i];
+    }
+    var day = before + d;
+    var left = yearLength(y) - day;
+    show(null,
+      'Day ' + day + ' of ' + y + ' (' + left + ' days left in the year)',
+      'Days before ' + MONTHS[mo - 1] + ' ' + y + ': ' + before + '. Add the day of the month, ' + d + ': ' + before + ' + ' + d + ' = ' + day + '.');
+  });
+
+  document.getElementById('f2').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = parseInt(document.getElementById('n').value, 10);
+    var y = parseInt(document.getElementById('y').value, 10);
+    if (!(y >= 1 && y <= 9999)) { fail('Enter a year between 1 and 9999.'); return; }
+    if (!(n >= 1 && n <= 366)) { fail('Enter a day number between 1 and 366.'); return; }
+    if (n > yearLength(y)) { fail(y + ' has only ' + yearLength(y) + ' days.'); return; }
+    var left = n;
+    var mo = 0;
+    while (mo < 12) {
+      var len = (mo === 1 && isLeap(y)) ? 29 : MONTH_DAYS[mo];
+      if (left <= len) break;
+      left -= len;
+      mo++;
+    }
+    var before = n - left;
+    show(null,
+      left + ' ' + MONTHS[mo] + ' ' + y + ' (day ' + n + ')',
+      'Day ' + n + ' minus the days before ' + MONTHS[mo] + ' (' + before + ') = ' + left + '.');
+  });
+})();
+</script>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
