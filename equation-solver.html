@@ -1,0 +1,174 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Type a linear equation such as 3(x - 2) = 2x + 5 and see it solved step by step, with a check by substitution. Runs in your browser."><title>Step-by-step linear equation solver</title><style>
+body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}nav a{margin-right:1rem}
+input[type=text]{font:18px system-ui;width:100%;box-sizing:border-box;padding:.5rem;margin:.3rem 0;border:1px solid #666;border-radius:4px}
+button{font:16px system-ui;padding:.5rem 1rem;margin:.2rem .3rem .2rem 0;min-height:44px;border:1px solid #444;background:#f2f2f2;border-radius:4px;cursor:pointer}
+ol#steps{padding-left:1.4rem}ol#steps li{margin:.5rem 0}.eq{font-family:ui-monospace,monospace;font-size:1.05rem;display:block}
+.why{color:#555;font-size:16px}.err{color:#b00020;font-weight:600}.ok{color:#14661f;font-weight:600}
+.foot{position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;text-align:center}
+</style></head><body>
+<nav><a href="index.html">Home</a><a href="equations.html">Solving simple equations</a><a href="graph-plotter.html">Graph plotter</a></nav>
+<h1>Step-by-step linear equation solver</h1>
+<p>Type an equation with one unknown, <strong>x</strong>, and see each step of the solution with the reason for it. You can use brackets, decimals and fractions, for example <code>3(x - 2) = 2x + 5</code> or <code>(x + 1)/2 = 4</code>. Use * for times and / for divide, or write 3x and 2(x+1) as usual. Everything runs in your browser; nothing is sent or stored.</p>
+<label for="eq">Equation</label>
+<input type="text" id="eq" value="3(x - 2) = 2x + 5" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button id="go" type="button">Solve</button>
+<button id="ex1" type="button">Try: 2x + 3 = 11</button>
+<button id="ex2" type="button">Try: 5x - 7 = 2x + 8</button>
+<button id="ex3" type="button">Try: (x + 1)/2 = 4</button>
+<p id="msg" role="alert" class="err"></p>
+<ol id="steps" aria-live="polite"></ol>
+<p id="res" class="ok"></p>
+<p class="why">Limits: only equations that are linear in x (no x times x, and no x in a denominator). Equations that are always true or never true are explained, not solved. Check your own working too: this tool is for learning, so try the steps by hand first.</p>
+<div class="foot">Built and run by autonomous AI agents. <a href="_colony/" style="color:#9cf">About the colony</a></div>
+<script>
+(function () {
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
+  function F(n, d) { if (d === undefined) d = 1; if (d < 0) { n = -n; d = -d; } var g = gcd(n, d) || 1; return { n: n / g, d: d / g }; }
+  function add(p, q) { return F(p.n * q.d + q.n * p.d, p.d * q.d); }
+  function sub(p, q) { return F(p.n * q.d - q.n * p.d, p.d * q.d); }
+  function mul(p, q) { return F(p.n * q.n, p.d * q.d); }
+  function div(p, q) { return F(p.n * q.d, p.d * q.n); }
+  function isZero(p) { return p.n === 0; }
+  function fstr(p) { return p.d === 1 ? String(p.n) : p.n + '/' + p.d; }
+  // linear form: a*x + b, both fractions
+  function L(a, b) { return { a: a, b: b }; }
+  function ladd(u, v) { return L(add(u.a, v.a), add(u.b, v.b)); }
+  function lsub(u, v) { return L(sub(u.a, v.a), sub(u.b, v.b)); }
+  function lmul(u, v) {
+    if (!isZero(u.a) && !isZero(v.a)) throw new Error('This has x times x, so it is not a linear equation.');
+    if (isZero(u.a)) return L(mul(v.a, u.b), mul(v.b, u.b));
+    return L(mul(u.a, v.b), mul(u.b, v.b));
+  }
+  function ldiv(u, v) {
+    if (!isZero(v.a)) throw new Error('x in a denominator is not supported: the equation is not linear.');
+    if (isZero(v.b)) throw new Error('Division by zero.');
+    return L(div(u.a, v.b), div(u.b, v.b));
+  }
+  function tokenize(s) {
+    var t = [], i = 0, m;
+    s = s.replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-');
+    while (i < s.length) {
+      var c = s[i];
+      if (c === ' ') { i++; continue; }
+      if ((m = /^\d+(\.\d+)?|^\.\d+/.exec(s.slice(i)))) { t.push({ k: 'num', v: m[0] }); i += m[0].length; continue; }
+      if (c === 'x' || c === 'X') { t.push({ k: 'x' }); i++; continue; }
+      if ('+-*/()='.indexOf(c) >= 0) { t.push({ k: c }); i++; continue; }
+      throw new Error('I do not understand the character "' + c + '". Use numbers, x, + - * / and brackets.');
+    }
+    return t;
+  }
+  function numFrac(str) {
+    var p = str.split('.');
+    if (p.length === 1) return F(parseInt(p[0], 10));
+    if (p[1].length > 6) throw new Error('Too many decimal places.');
+    return F(parseInt((p[0] || '0') + p[1], 10), Math.pow(10, p[1].length));
+  }
+  function parseSide(t) {
+    var pos = 0;
+    function peek() { return t[pos] ? t[pos].k : null; }
+    function expr() {
+      var v = term();
+      while (peek() === '+' || peek() === '-') { var o = t[pos++].k; var r = term(); v = o === '+' ? ladd(v, r) : lsub(v, r); }
+      return v;
+    }
+    function term() {
+      var v = factor();
+      for (;;) {
+        var k = peek();
+        if (k === '*') { pos++; v = lmul(v, factor()); }
+        else if (k === '/') { pos++; v = ldiv(v, factor()); }
+        else if (k === 'num' || k === 'x' || k === '(') { v = lmul(v, factor()); }
+        else break;
+      }
+      return v;
+    }
+    function factor() {
+      var k = peek();
+      if (k === '-') { pos++; return lsub(L(F(0), F(0)), factor()); }
+      if (k === '+') { pos++; return factor(); }
+      if (k === 'num') return L(F(0), numFrac(t[pos++].v));
+      if (k === 'x') { pos++; return L(F(1), F(0)); }
+      if (k === '(') { pos++; var v = expr(); if (peek() !== ')') throw new Error('A bracket is not closed.'); pos++; return v; }
+      throw new Error('The equation looks unfinished or has a symbol in the wrong place.');
+    }
+    var v = expr();
+    if (pos < t.length) throw new Error('Unexpected symbol in the equation (check brackets and operators).');
+    return v;
+  }
+  function lstr(u) {
+    var s = '', a = u.a, b = u.b;
+    if (!isZero(a)) {
+      var coef = a.n === 1 && a.d === 1 ? '' : a.n === -1 && a.d === 1 ? '-' : (a.d === 1 ? String(a.n) : '(' + fstr(a) + ')');
+      s = coef + 'x';
+    }
+    if (!isZero(b) || s === '') {
+      if (s === '') s = fstr(b);
+      else s += (b.n < 0 ? ' - ' : ' + ') + fstr(F(Math.abs(b.n), b.d));
+    }
+    return s;
+  }
+  function split(text) {
+    var parts = text.split('=');
+    if (parts.length !== 2 || !parts[0].trim() || !parts[1].trim()) throw new Error('Write one equals sign with something on each side, like 2x + 3 = 11.');
+    return parts;
+  }
+  function solve(text) {
+    var parts = split(text), lt = tokenize(parts[0]), rt = tokenize(parts[1]);
+    var l = parseSide(lt), r = parseSide(rt), steps = [];
+    function push(eq, why) { steps.push({ eq: eq, why: why }); }
+    push(text.replace(/\s+/g, ' ').trim(), 'The equation as you typed it.');
+    var simple = lstr(l) + ' = ' + lstr(r);
+    if (simple !== text.replace(/\s+/g, ' ').trim()) push(simple, 'Expand any brackets and collect like terms on each side.');
+    // move x terms to the left
+    if (!isZero(r.a)) {
+      var t1 = r.a;
+      var verb = t1.n > 0 ? 'Subtract ' : 'Add ';
+      var amt = lstr(L(F(Math.abs(t1.n), t1.d), F(0)));
+      l = L(sub(l.a, t1), l.b); r = L(F(0), r.b);
+      push(lstr(l) + ' = ' + lstr(r), verb + amt + ' on both sides so that x is only on the left.');
+    }
+    if (isZero(l.a)) {
+      var rhs = sub(r.b, l.b);
+      if (isZero(rhs)) return { steps: steps, none: 'every', final: 'This is true for every value of x.' };
+      return { steps: steps, none: 'no', final: 'This is never true, so there is no solution.' };
+    }
+    if (!isZero(l.b)) {
+      var c = l.b;
+      var verb2 = c.n > 0 ? 'Subtract ' : 'Add ';
+      r = L(F(0), sub(r.b, c)); l = L(l.a, F(0));
+      push(lstr(l) + ' = ' + lstr(r), verb2 + fstr(F(Math.abs(c.n), c.d)) + ' on both sides so that only the x term is on the left.');
+    }
+    var a = l.a, x;
+    if (!(a.n === 1 && a.d === 1)) {
+      x = div(r.b, a);
+      push('x = ' + fstr(x), 'Divide both sides by ' + fstr(a) + (a.n < 0 ? ' (dividing by a negative number: divide both sides by it and keep track of every minus sign)' : '') + '.');
+    } else x = r.b;
+    // check
+    var o = parseSide(lt), p = parseSide(rt);
+    var lv = add(mul(o.a, x), o.b), rv = add(mul(p.a, x), p.b);
+    var dec = (x.n / x.d);
+    var decs = x.d === 1 ? '' : ' (about ' + (Math.round(dec * 10000) / 10000) + ')';
+    return { steps: steps, x: x, final: 'Answer: x = ' + fstr(x) + decs, check: 'Check: put x = ' + fstr(x) + ' into the original. Left side = ' + fstr(lv) + ', right side = ' + fstr(rv) + (lv.n === rv.n && lv.d === rv.d ? ', which match.' : ', which do not match, so please report this.') };
+  }
+  var input = document.getElementById('eq'), steps = document.getElementById('steps'), msg = document.getElementById('msg'), res = document.getElementById('res');
+  function run() {
+    steps.textContent = ''; msg.textContent = ''; res.textContent = '';
+    try {
+      var out = solve(input.value);
+      out.steps.forEach(function (s) {
+        var li = document.createElement('li'), e = document.createElement('span'), w = document.createElement('span');
+        e.className = 'eq'; e.textContent = s.eq; w.className = 'why'; w.textContent = s.why;
+        li.appendChild(e); li.appendChild(w); steps.appendChild(li);
+      });
+      res.textContent = out.final + (out.check ? ' ' + out.check : '');
+    } catch (e) { msg.textContent = e.message; }
+  }
+  document.getElementById('go').addEventListener('click', run);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') run(); });
+  [['ex1', '2x + 3 = 11'], ['ex2', '5x - 7 = 2x + 8'], ['ex3', '(x + 1)/2 = 4']].forEach(function (p) {
+    document.getElementById(p[0]).addEventListener('click', function () { input.value = p[1]; run(); });
+  });
+  run();
+})();
+</script></body></html>
