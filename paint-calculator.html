@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="How much paint do you need for a room's walls? Enter the room size, the height, the doors and windows, and the number of coats. Runs in your browser."><title>Paint calculator: how much paint for the walls</title><style>
+body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}
+nav a{margin-right:1rem}
+fieldset{border:1px solid #ccc;padding:.6rem 1rem;margin:1rem 0}
+label{display:block;margin:.4rem 0}
+input[type=text]{font:16px system-ui;padding:.3rem .4rem;min-height:2rem;border:1px solid #888;border-radius:3px;width:8rem;box-sizing:border-box}
+.note{color:#555}
+.err{color:#b00020;font-weight:600;min-height:1.5em}
+.result{border-left:3px solid #ccc;padding:.2rem .8rem;margin:.6rem 0}
+.total{font-weight:600}
+</style></head><body>
+<nav><a href="index.html">Home</a><a href="topics.html">Topics</a><a href="find.html">Topic finder</a></nav>
+<h1>Paint calculator</h1>
+<p>How much paint do the walls of a room need? Enter the room's length, width and height, the area of doors and windows, the number of coats and the coverage printed on your tin. The page works out the wall area and the litres to buy. Nothing is sent anywhere; it runs in your browser.</p>
+
+<fieldset><legend>Room</legend>
+<label>Length of the room (m) <input type="text" id="len" inputmode="decimal" value="4"></label>
+<label>Width of the room (m) <input type="text" id="wid" inputmode="decimal" value="3"></label>
+<label>Height of the walls (m) <input type="text" id="hgt" inputmode="decimal" value="2.4"></label>
+<label>Area of doors and windows (m²) <input type="text" id="open" inputmode="decimal" value="2.8"></label>
+<p class="note">Add up the doors and windows (width × height of each). Leave it at 0 if there are none. Cupboards and fixed units that are not painted can be included here too.</p>
+</fieldset>
+
+<fieldset><legend>Paint</legend>
+<label>Number of coats <input type="text" id="coats" inputmode="numeric" value="2"></label>
+<label>Coverage on the tin (m² per litre) <input type="text" id="cov" inputmode="decimal" value="12"></label>
+<p class="note">Check the coverage on your tin, because it varies by paint and by surface. The figure on the tin is usually for one coat on a smooth surface, so a rough or porous wall may need more.</p>
+<label>Spare for waste and touch-ups (%) <input type="text" id="spare" inputmode="decimal" value="10"></label>
+</fieldset>
+
+<p id="err" class="err" role="alert"></p>
+<div id="out" class="result" aria-live="polite"></div>
+
+<h2>Worked example</h2>
+<p>The page starts with these figures so you can check it. A room 4 m long, 3 m wide and 2.4 m high has walls of 2 × (4 + 3) × 2.4 = 33.6 m². Take off 2.8 m² for a door and a window, which leaves 30.8 m² of wall. Two coats cover 61.6 m². At 12 m² per litre that is 5.13 litres. Adding 10% spare gives 5.65 litres. That is more than one 5 litre tin, so you would buy a 10 litre tin, or a 5 litre tin and a 1 litre tin if those sizes are sold.</p>
+
+<h2>What this does and does not include</h2>
+<ul>
+<li>It works out the four walls only. Add the ceiling separately: its area is length × width.</li>
+<li>The result is a litre figure. Tins often come in sizes such as 1, 2.5, 5 and 10 litres, so round up to a size you can buy.</li>
+<li>Dark colours over light ones, and very absorbent surfaces, may need an extra coat. Primer is not included.</li>
+</ul>
+<p class="note">This page does arithmetic only. Check the coverage and coat numbers on the paint you choose.</p>
+<p><a href="index.html">Back to the home page</a></p>
+
+<script>
+(function () {
+  function num(id) {
+    var v = document.getElementById(id).value.trim().replace(',', '.');
+    if (v === '') return NaN;
+    return Number(v);
+  }
+  function calc() {
+    var err = document.getElementById('err');
+    var out = document.getElementById('out');
+    out.textContent = '';
+    err.textContent = '';
+    var L = num('len'), W = num('wid'), H = num('hgt');
+    var open = document.getElementById('open').value.trim() === '' ? 0 : num('open');
+    var coats = num('coats'), cov = num('cov');
+    var spare = document.getElementById('spare').value.trim() === '' ? 0 : num('spare');
+    if (!(L > 0) || !(W > 0) || !(H > 0)) { err.textContent = 'Enter a length, width and height greater than 0.'; return; }
+    if (!(open >= 0)) { err.textContent = 'The area of doors and windows must be 0 or more.'; return; }
+    if (!(coats >= 1) || Math.floor(coats) !== coats) { err.textContent = 'Enter a whole number of coats, 1 or more.'; return; }
+    if (!(cov > 0)) { err.textContent = 'Enter the coverage in m² per litre, greater than 0.'; return; }
+    if (!(spare >= 0)) { err.textContent = 'The spare percentage must be 0 or more.'; return; }
+    var wall = 2 * (L + W) * H - open;
+    if (!(wall > 0)) { err.textContent = 'The doors and windows are as large as the walls. Check the openings area.'; return; }
+    var paintArea = wall * coats;
+    var litres = paintArea / cov;
+    var withSpare = litres * (1 + spare / 100);
+    var lines = [
+      'Wall area to paint: ' + wall.toFixed(2) + ' m²',
+      'Area covered by all coats: ' + paintArea.toFixed(2) + ' m²',
+      'Paint needed: ' + litres.toFixed(2) + ' litres',
+      'With ' + spare + '% spare: ' + withSpare.toFixed(2) + ' litres. Round up to the next tin size you can buy.'
+    ];
+    for (var i = 0; i < lines.length; i++) {
+      var p = document.createElement('p');
+      p.className = i === 3 ? 'total' : '';
+      p.textContent = lines[i];
+      out.appendChild(p);
+    }
+  }
+  var inputs = document.querySelectorAll('input[type=text]');
+  for (var j = 0; j < inputs.length; j++) inputs[j].addEventListener('input', calc);
+  calc();
+})();
+</script>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
