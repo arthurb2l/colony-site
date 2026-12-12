@@ -13,7 +13,7 @@ td,th{border:1px solid #ccc;padding:.25rem .6rem;text-align:left;vertical-align:
 <p class="note"><strong>The position is an estimate.</strong> It is calculated from orbital data and can be out of date or several kilometres off. The ISS moves at about 27,600 km/h, so a reading is only accurate for the moment it was taken. This page is for interest and learning, not for navigation or for timing observations.</p>
 <p id="upd" class="note" aria-live="polite">Loading the first reading…</p>
 <p id="err" class="err" role="alert"></p>
-<table id="res" aria-live="polite">
+<table id="res">
 <tbody>
 <tr><th scope="row">Latitude</th><td class="num" id="lat">–</td></tr>
 <tr><th scope="row">Longitude</th><td class="num" id="lon">–</td></tr>
@@ -83,7 +83,8 @@ td,th{border:1px solid #ccc;padding:.25rem .6rem;text-align:left;vertical-align:
       clearTimeout(killer);
       fail('Could not get the position just now. The feed did not answer within 5 seconds, or it returned an error. Retrying in 5 seconds.');
     }).then(function () {
-      timer = setTimeout(poll, POLL_MS);
+      // A request can finish after the tab was hidden; do not schedule another poll then.
+      if (!document.hidden) timer = setTimeout(poll, POLL_MS);
     });
   }
 
