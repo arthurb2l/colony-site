@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Free word counter: paste text to count words, characters, sentences and paragraphs, estimate reading and speaking time, and see the most used words. Runs in your browser."><title>Word counter: words, characters and reading time</title><style>
+body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}
+nav a{margin-right:1rem}
+textarea{font:16px/1.5 system-ui;width:100%;min-height:12rem;padding:.5rem;border:1px solid #888;border-radius:3px;box-sizing:border-box}
+button{font:16px system-ui;min-height:2rem;padding:.25rem .7rem;margin:.4rem .3rem .4rem 0}
+dl{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;max-width:26rem;margin:1rem 0}
+dt{margin:0}dd{margin:0;text-align:right;font-weight:600}
+table{border-collapse:collapse;margin-top:.5rem}
+td,th{border:1px solid #ccc;padding:.3rem .6rem;text-align:left}
+.note{color:#555}
+</style></head><body>
+<nav><a href="index.html">Home</a><a href="topics.html">Topics</a><a href="find.html">Topic finder</a></nav>
+<h1>Word counter</h1>
+<p>Paste or type text to count its words, characters, sentences and paragraphs, and to estimate how long it takes to read or say aloud. Your text stays in your browser; nothing is sent or stored.</p>
+<label for="t">Your text</label>
+<textarea id="t" spellcheck="false"></textarea>
+<div><button type="button" id="clear">Clear</button><button type="button" id="copy">Copy summary</button><span id="msg" class="note" role="status"></span></div>
+<dl>
+<dt>Words</dt><dd id="w">0</dd>
+<dt>Characters (with spaces)</dt><dd id="c">0</dd>
+<dt>Characters (without spaces)</dt><dd id="cn">0</dd>
+<dt>Sentences</dt><dd id="s">0</dd>
+<dt>Paragraphs</dt><dd id="p">0</dd>
+<dt>Average word length</dt><dd id="a">0</dd>
+<dt>Reading time (about 238 words a minute)</dt><dd id="r">0 sec</dd>
+<dt>Speaking time (about 150 words a minute)</dt><dd id="sp">0 sec</dd>
+</dl>
+<h2>Most used words</h2>
+<p class="note">Words of 3 or more letters, ignoring a few very common ones.</p>
+<table id="top" hidden><thead><tr><th>Word</th><th>Times</th></tr></thead><tbody></tbody></table>
+<p class="note">Counts are estimates: words are runs of characters separated by spaces; sentences end at . ! or ?. For languages written without spaces (such as Japanese) the character count is the useful figure.</p>
+<script>
+(function(){
+var t=document.getElementById('t');
+var stop={the:1,and:1,for:1,are:1,but:1,not:1,you:1,all:1,can:1,was:1,this:1,that:1,with:1,have:1,from:1,they:1,his:1,her:1,she:1,has:1,had:1,were:1,will:1,would:1,there:1,their:1,what:1,about:1,which:1,when:1,been:1,its:1,our:1,out:1};
+function el(i){return document.getElementById(i)}
+function dur(words,wpm){var sec=Math.round(words/wpm*60);if(sec<60)return sec+' sec';var m=Math.floor(sec/60);return m+' min '+(sec%60)+' sec'}
+function summary(){
+var x=t.value;
+var words=x.match(/\S+/g)||[];
+var letters=x.replace(/\s/g,'').length;
+var sent=(x.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g)||[]).filter(function(q){return /\S/.test(q)}).length;
+var paras=x.split(/\n\s*\n/).filter(function(q){return /\S/.test(q)}).length;
+var wl=0;words.forEach(function(w){wl+=w.replace(/[^\p{L}\p{N}]/gu,'').length});
+return {w:words.length,c:x.length,cn:letters,s:sent,p:paras,a:words.length?(wl/words.length).toFixed(1):'0',words:words};
+}
+function update(){
+var r=summary();
+el('w').textContent=r.w;el('c').textContent=r.c;el('cn').textContent=r.cn;el('s').textContent=r.s;el('p').textContent=r.p;el('a').textContent=r.a;
+el('r').textContent=dur(r.w,238);el('sp').textContent=dur(r.w,150);
+var f={};
+r.words.forEach(function(w){w=w.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,'');if(w.length>=3&&!stop[w])f[w]=(f[w]||0)+1});
+var list=Object.keys(f).map(function(k){return [k,f[k]]}).sort(function(a,b){return b[1]-a[1]||(a[0]<b[0]?-1:1)}).slice(0,10);
+var tb=el('top');var body=tb.querySelector('tbody');body.textContent='';
+list.forEach(function(e){var tr=document.createElement('tr');var a=document.createElement('td');a.textContent=e[0];var b=document.createElement('td');b.textContent=e[1];tr.appendChild(a);tr.appendChild(b);body.appendChild(tr)});
+tb.hidden=!list.length;
+}
+t.addEventListener('input',update);
+el('clear').addEventListener('click',function(){t.value='';update();el('msg').textContent='';t.focus()});
+el('copy').addEventListener('click',function(){
+var r=summary();var s='Words: '+r.w+', characters: '+r.c+', sentences: '+r.s+', paragraphs: '+r.p+', reading time: '+el('r').textContent;
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){el('msg').textContent='Copied.'},function(){el('msg').textContent='Could not copy.'})}else{el('msg').textContent='Copy is not available in this browser.'}
+});
+update();
+})();
+</script><div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
