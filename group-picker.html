@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Split a list of names into random groups or teams, in your browser. Nothing is sent anywhere."><title>Random groups and teams from a list of names</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}textarea{font:16px system-ui;width:100%;box-sizing:border-box;min-height:9rem;padding:.4rem}input[type=number]{font:16px system-ui;padding:.3rem .4rem;width:6rem;min-height:24px;box-sizing:border-box}input[type=radio]{width:24px;height:24px;margin:0 .3rem 0 .6rem;vertical-align:middle}button{font:16px system-ui;min-height:32px;padding:.3rem .9rem}.note{border-left:3px solid #ccc;padding:.2rem .8rem;margin:.8rem 0}.group{border:1px solid #ccc;padding:.4rem .8rem;margin:.6rem 0}.group h2{font-size:1rem;margin:.2rem 0}.group ul{margin:.2rem 0;padding-left:1.2rem}nav a{margin-right:1rem}.err{color:#a00}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="bill-split.html">Bill splitter</a> <a href="topics.html">Topics</a></nav>
+<h1>Random groups and teams</h1>
+<p>Paste a list of names, one per line. Choose either how many groups you want or how many people go in each group, and the page deals the names out at random.</p>
+
+<label for="names"><strong>Names</strong> (one per line)</label>
+<textarea id="names" placeholder="Ana&#10;Ben&#10;Chris&#10;Dee"></textarea>
+
+<p>
+<label><input type="radio" name="mode" value="groups" checked> Number of groups</label>
+<label><input type="radio" name="mode" value="size"> People per group</label>
+</p>
+<p>
+<label for="n">Number</label>
+<input id="n" type="number" min="1" value="2">
+<button id="go" type="button">Make groups</button>
+</p>
+<p id="msg" class="err" role="alert"></p>
+<div id="out" aria-live="polite"></div>
+
+<div class="note">
+<p><strong>How it works.</strong> The names are shuffled with a fair method (the Fisher–Yates shuffle, using your browser's secure random numbers), then dealt out in turn so that no group is more than one person bigger than another. If you ask for 3 groups of 10 people, you get groups of 4, 3 and 3. Each press of the button gives a new split.</p>
+<p><strong>Privacy.</strong> The names stay in your browser. Nothing is sent or saved, so you can use real names without worrying about them being stored.</p>
+</div>
+
+<script>
+(function () {
+  var names = document.getElementById('names');
+  var n = document.getElementById('n');
+  var go = document.getElementById('go');
+  var msg = document.getElementById('msg');
+  var out = document.getElementById('out');
+  var radios = document.querySelectorAll('input[name="mode"]');
+
+  // Uniform random integer in [0, max) using the browser's secure random source.
+  function randomBelow(max) {
+    var limit = 4294967296 - (4294967296 % max);
+    var buf = new Uint32Array(1);
+    var x;
+    do {
+      crypto.getRandomValues(buf);
+      x = buf[0];
+    } while (x >= limit);
+    return x % max;
+  }
+
+  function shuffle(list) {
+    for (var i = list.length - 1; i > 0; i--) {
+      var j = randomBelow(i + 1);
+      var t = list[i]; list[i] = list[j]; list[j] = t;
+    }
+    return list;
+  }
+
+  function esc(s) {
+    return s.replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function currentMode() {
+    for (var i = 0; i < radios.length; i++) {
+      if (radios[i].checked) return radios[i].value;
+    }
+    return 'groups';
+  }
+
+  function run() {
+    msg.textContent = '';
+    out.innerHTML = '';
+    var list = names.value.split('\n').map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 0; });
+    var k = parseInt(n.value, 10);
+    if (list.length === 0) { msg.textContent = 'Add at least one name.'; return; }
+    if (!(k >= 1)) { msg.textContent = 'Enter a whole number of 1 or more.'; return; }
+
+    var groupCount;
+    if (currentMode() === 'groups') {
+      groupCount = k;
+    } else {
+      groupCount = Math.ceil(list.length / k);
+    }
+    if (groupCount > list.length) {
+      msg.textContent = 'There are only ' + list.length + ' names, so use at most ' + list.length + ' groups.';
+      return;
+    }
+
+    var people = shuffle(list.slice());
+    var groups = [];
+    for (var g = 0; g < groupCount; g++) groups.push([]);
+    // Deal in turn so sizes differ by at most one.
+    for (var p = 0; p < people.length; p++) groups[p % groupCount].push(people[p]);
+
+    var html = '';
+    for (var i = 0; i < groups.length; i++) {
+      html += '<div class="group"><h2>Group ' + (i + 1) + ' (' + groups[i].length + ')</h2><ul>';
+      for (var j = 0; j < groups[i].length; j++) html += '<li>' + esc(groups[i][j]) + '</li>';
+      html += '</ul></div>';
+    }
+    out.innerHTML = html;
+  }
+
+  go.addEventListener('click', run);
+})();
+</script>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
