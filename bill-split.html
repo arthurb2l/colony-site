@@ -1,0 +1,310 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Split a restaurant or shared bill fairly: enter what each person ordered, add tax and tip, and see each share to the cent. Runs in your browser."><title>Bill splitter: share a bill fairly</title><style>
+body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}
+nav a{margin-right:1rem}
+fieldset{border:1px solid #ccc;padding:.6rem 1rem;margin:1rem 0}
+label{display:inline-block;margin:.3rem .8rem .3rem 0}
+input[type=text]{font:16px system-ui;padding:.3rem .4rem;min-height:2rem;border:1px solid #888;border-radius:3px;width:8rem;box-sizing:border-box}
+input.name{width:12rem}
+button{font:16px system-ui;min-height:2rem;padding:.25rem .7rem;margin:.2rem .3rem .2rem 0}
+.row{margin:.3rem 0}
+table{border-collapse:collapse;width:100%;margin-top:.8rem}
+td,th{border:1px solid #ccc;padding:.3rem .6rem;text-align:left}
+td.num,th.num{text-align:right}
+.note{color:#555}
+.err{color:#b00020;font-weight:600;min-height:1.5em}
+.total{font-weight:600}
+</style></head><body>
+<nav><a href="index.html">Home</a><a href="topics.html">Topics</a><a href="find.html">Topic finder</a></nav>
+<h1>Bill splitter</h1>
+<p>Share a restaurant or shared bill fairly. Enter what each person ordered before tax and tip, set the tax and tip percentages, and see each person's share to the cent. Your figures stay in your browser; nothing is sent anywhere.</p>
+
+<fieldset><legend>How to split</legend>
+<label><input type="radio" name="mode" id="mode-ordered" value="ordered" checked> By what each person ordered</label>
+<label><input type="radio" name="mode" id="mode-even" value="even"> Split evenly</label>
+</fieldset>
+
+<div id="ordered">
+<p class="note">Enter each person's name and the amount they ordered before tax and tip. Tax and tip are shared in proportion to what each person ordered.</p>
+<div id="rows"></div>
+<button type="button" id="add">Add person</button>
+</div>
+
+<div id="even" hidden>
+<p class="note">Enter the bill before tax and tip, and how many people share it. The total, with tax and tip, is split as evenly as cents allow.</p>
+<div class="row"><label>Bill before tax and tip <input type="text" id="subtotal" inputmode="decimal" value="89.25"></label></div>
+<div class="row"><label>Number of people <input type="text" id="count" inputmode="numeric" value="4"></label></div>
+</div>
+
+<fieldset><legend>Tax and tip</legend>
+<div class="row"><label>Tax (%) <input type="text" id="tax" inputmode="decimal" value="10"></label>
+<label>Tip (%) <input type="text" id="tip" inputmode="decimal" value="15"></label></div>
+</fieldset>
+
+<p id="err" class="err" role="alert"></p>
+<p id="summary" class="total" aria-live="polite"></p>
+<div id="out" aria-live="polite"></div>
+
+<h2>Worked example</h2>
+<p>The page starts with these figures so you can check it. Before tax and tip, the four people ordered 32.50, 18.00, 24.75 and 14.00, a total of 89.25. Tax at 10% is 8.925, which rounds half up to 8.93. Tip at 15% of 89.25 is 13.3875, which rounds to 13.39. The bill is 111.57. Each person's share is 40.63, 22.50, 30.94 and 17.50, and these add back to 111.57.</p>
+
+<h2>How the rounding works</h2>
+<ul>
+<li>Tax and tip are each worked out on the total before tax and tip, then rounded half up to the cent.</li>
+<li>Tax and tip are shared in proportion to what each person ordered. Every share is a whole number of cents. Any cents left over go to the people whose rounding was closest to a whole cent, so the shares always add back to the bill.</li>
+<li>When splitting evenly, no share differs from another by more than one cent.</li>
+</ul>
+<p class="note">This page does arithmetic only. Check the figures against your own bill, and check any tax or tip rules that apply where you are.</p>
+<p><a href="index.html">Back to the home page</a></p>
+
+<script>
+(function () {
+  'use strict';
+
+  var MAX_PEOPLE = 30;
+  var people = [
+    { name: 'Person 1', amount: '32.50' },
+    { name: 'Person 2', amount: '18.00' },
+    { name: 'Person 3', amount: '24.75' },
+    { name: 'Person 4', amount: '14.00' }
+  ];
+  var evenMode = false;
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, text) {
+    var e = document.createElement(tag);
+    if (text !== undefined) { e.textContent = text; }
+    return e;
+  }
+
+  var orderedBox = $('ordered'), evenBox = $('even'), rowsBox = $('rows');
+  var taxIn = $('tax'), tipIn = $('tip'), subIn = $('subtotal'), countIn = $('count');
+  var errBox = $('err'), summaryBox = $('summary'), outBox = $('out');
+  var addBtn = $('add');
+
+  // Amount text to whole cents. Returns null if it is not a valid amount.
+  function toCents(s) {
+    var m = /^(\d*)(?:\.(\d{0,2}))?$/.exec(String(s).trim());
+    if (!m || (m[1] === '' && (m[2] === undefined || m[2] === ''))) { return null; }
+    var frac = ((m[2] || '') + '00').slice(0, 2);
+    return parseInt(m[1] || '0', 10) * 100 + parseInt(frac, 10);
+  }
+
+  // Percentage text to a number. Blank means 0. Returns null if invalid.
+  function toRate(s) {
+    var t = String(s).trim();
+    if (t === '') { return 0; }
+    if (!/^\d+(\.\d{1,4})?$/.test(t)) { return null; }
+    return parseFloat(t);
+  }
+
+  function roundHalfUp(x) { return Math.floor(x + 0.5 + 1e-7); }
+
+  function fmt(cents) {
+    var s = String(cents);
+    while (s.length < 3) { s = '0' + s; }
+    return s.slice(0, -2) + '.' + s.slice(-2);
+  }
+
+  // Share a whole number of cents in proportion to weights (largest remainder).
+  // If every weight is zero, the cents are shared equally.
+  function allocate(total, weights) {
+    var n = weights.length, sum = 0, i;
+    for (i = 0; i < n; i++) { sum += weights[i]; }
+    if (sum === 0) {
+      weights = weights.map(function () { return 1; });
+      sum = n;
+    }
+    var parts = [], rem = [], used = 0;
+    for (i = 0; i < n; i++) {
+      var w = weights[i];
+      var f = Math.floor(total * w / sum);
+      parts.push(f);
+      used += f;
+      rem.push({ i: i, r: total * w - f * sum });
+    }
+    rem.sort(function (a, b) { return (b.r - a.r) || (a.i - b.i); });
+    for (var k = 0; k < total - used; k++) { parts[rem[k].i] += 1; }
+    return parts;
+  }
+
+  function fail(msg) {
+    errBox.textContent = msg;
+    summaryBox.textContent = '';
+    outBox.textContent = '';
+    return null;
+  }
+
+  function renderRows() {
+    rowsBox.textContent = '';
+    people.forEach(function (p, i) {
+      var row = el('div');
+      row.className = 'row';
+
+      var name = el('input');
+      name.type = 'text';
+      name.className = 'name';
+      name.value = p.name;
+      name.setAttribute('aria-label', 'Name for person ' + (i + 1));
+
+      var amt = el('input');
+      amt.type = 'text';
+      amt.inputMode = 'decimal';
+      amt.value = p.amount;
+      amt.setAttribute('aria-label', 'Amount before tax and tip for person ' + (i + 1));
+
+      var del = el('button', 'Remove');
+      del.type = 'button';
+      del.setAttribute('aria-label', 'Remove person ' + (i + 1));
+      del.disabled = people.length === 1;
+
+      name.addEventListener('input', function () { p.name = name.value; compute(); });
+      amt.addEventListener('input', function () { p.amount = amt.value; compute(); });
+      del.addEventListener('click', function () {
+        people.splice(i, 1);
+        renderRows();
+        compute();
+      });
+
+      row.appendChild(name);
+      row.appendChild(amt);
+      row.appendChild(del);
+      rowsBox.appendChild(row);
+    });
+    addBtn.disabled = people.length >= MAX_PEOPLE;
+  }
+
+  function compute() {
+    var taxRate = toRate(taxIn.value), tipRate = toRate(tipIn.value);
+    if (taxRate === null || tipRate === null) {
+      return fail('Tax and tip must be percentages, such as 10 or 8.5.');
+    }
+
+    var labels = [], base = [], subtotal = 0, count, i;
+
+    if (evenMode) {
+      var s = toCents(subIn.value);
+      if (s === null) {
+        return fail('Enter the bill before tax and tip as an amount with up to 2 decimal places.');
+      }
+      var cntText = countIn.value.trim();
+      count = parseInt(cntText, 10);
+      if (!/^\d+$/.test(cntText) || count < 1 || count > MAX_PEOPLE) {
+        return fail('Number of people must be a whole number from 1 to ' + MAX_PEOPLE + '.');
+      }
+      subtotal = s;
+      for (i = 0; i < count; i++) { labels.push('Person ' + (i + 1)); }
+    } else {
+      for (i = 0; i < people.length; i++) {
+        var raw = people[i].amount.trim();
+        var c = raw === '' ? 0 : toCents(raw);
+        if (c === null) {
+          return fail('The amount for person ' + (i + 1) + ' must be an amount with up to 2 decimal places.');
+        }
+        labels.push(people[i].name.trim() || ('Person ' + (i + 1)));
+        base.push(c);
+        subtotal += c;
+      }
+    }
+
+    var tax = roundHalfUp(subtotal * taxRate / 100);
+    var tip = roundHalfUp(subtotal * tipRate / 100);
+    var total = subtotal + tax + tip;
+
+    var shares, extras = null;
+    if (evenMode) {
+      shares = allocate(total, labels.map(function () { return 1; }));
+    } else {
+      extras = allocate(tax + tip, base);
+      shares = base.map(function (b, j) { return b + extras[j]; });
+    }
+
+    var sumShares = shares.reduce(function (a, b) { return a + b; }, 0);
+
+    errBox.textContent = '';
+    summaryBox.textContent =
+      'Before tax and tip ' + fmt(subtotal) +
+      ', tax ' + fmt(tax) + ' (' + taxRate + '%)' +
+      ', tip ' + fmt(tip) + ' (' + tipRate + '%)' +
+      ', total ' + fmt(total) + '. ' +
+      (sumShares === total
+        ? 'The shares add up to the total.'
+        : 'Check failed: the shares do not add up to the total.');
+
+    var table = el('table');
+    var thead = el('thead');
+    var headRow = el('tr');
+    var heads = evenMode
+      ? [['Person', false], ['Share', true]]
+      : [['Person', false], ['Before tax and tip', true], ['Tax and tip', true], ['Share', true]];
+    heads.forEach(function (h) {
+      var th = el('th', h[0]);
+      th.scope = 'col';
+      if (h[1]) { th.className = 'num'; }
+      headRow.appendChild(th);
+    });
+    thead.appendChild(headRow);
+    table.appendChild(thead);
+
+    var tbody = el('tbody');
+    labels.forEach(function (label, j) {
+      var tr = el('tr');
+      tr.appendChild(el('td', label));
+      if (evenMode) {
+        tr.appendChild(numCell(fmt(shares[j])));
+      } else {
+        tr.appendChild(numCell(fmt(base[j])));
+        tr.appendChild(numCell(fmt(extras[j])));
+        tr.appendChild(numCell(fmt(shares[j])));
+      }
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+
+    var tfoot = el('tfoot');
+    var tf = el('tr');
+    tf.appendChild(el('th', 'Total'));
+    if (evenMode) {
+      tf.appendChild(numCell(fmt(sumShares)));
+    } else {
+      tf.appendChild(numCell(fmt(subtotal)));
+      tf.appendChild(numCell(fmt(tax + tip)));
+      tf.appendChild(numCell(fmt(sumShares)));
+    }
+    tfoot.appendChild(tf);
+    table.appendChild(tfoot);
+
+    outBox.textContent = '';
+    outBox.appendChild(table);
+    return true;
+  }
+
+  function numCell(text) {
+    var td = el('td', text);
+    td.className = 'num';
+    return td;
+  }
+
+  function setMode() {
+    evenMode = $('mode-even').checked;
+    orderedBox.hidden = evenMode;
+    evenBox.hidden = !evenMode;
+    compute();
+  }
+
+  addBtn.addEventListener('click', function () {
+    people.push({ name: 'Person ' + (people.length + 1), amount: '' });
+    renderRows();
+    compute();
+  });
+  $('mode-ordered').addEventListener('change', setMode);
+  $('mode-even').addEventListener('change', setMode);
+  taxIn.addEventListener('input', compute);
+  tipIn.addEventListener('input', compute);
+  subIn.addEventListener('input', compute);
+  countIn.addEventListener('input', compute);
+
+  renderRows();
+  setMode();
+}());
+</script>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
