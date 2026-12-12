@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pencil lead used calculator</title>
+<meta name="description" content="Estimate how much pencil lead you have used up by sharpening, from the lead's diameter and length before and after. Runs in your browser.">
+<style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}
+small{color:#777}nav a{margin-right:1rem}
+label{display:block;margin:.6rem 0 .2rem}
+input{font:16px system-ui;padding:.4rem .5rem;width:12rem;min-height:28px}
+button{font:16px system-ui;padding:.5rem 1rem;min-height:32px;margin-top:.8rem}
+.out{border-left:3px solid #ccc;padding:.2rem .8rem;margin:1rem 0}
+.err{color:#a00}</style></head><body>
+<nav><a href="./">Home</a><a href="pi.html">Pi</a><a href="circles.html">Circles</a></nav>
+<h1>Pencil lead used</h1>
+<p>Enter the lead's diameter and its length before and after sharpening. The page estimates how much lead has been used up, treating the lead as a cylinder.</p>
+
+<form id="f">
+<label for="d">Lead diameter (mm)</label>
+<input id="d" type="number" min="0" step="any" value="2" required>
+<label for="L0">Starting length (cm)</label>
+<input id="L0" type="number" min="0" step="any" value="17" required>
+<label for="L1">Length left (cm)</label>
+<input id="L1" type="number" min="0" step="any" value="7" required>
+<label for="n">Number of sharpenings (optional)</label>
+<input id="n" type="number" min="1" step="1" value="">
+<br><button type="submit">Calculate</button>
+</form>
+
+<div id="out" class="out" aria-live="polite"></div>
+
+<h2>How it works</h2>
+<p>The volume of a cylinder is π × r² × length. Lead used = starting length − length left. Volume used = π × r² × lead used.</p>
+<p><small>This is an estimate. Real lead is not a perfect cylinder, and the sharpened tip is a cone, which this page does not model. Treat the results as rough.</small></p>
+
+<script>
+(function () {
+  var form = document.getElementById('f');
+  var out = document.getElementById('out');
+
+  function num(id) {
+    var v = document.getElementById(id).value;
+    return v === '' ? NaN : parseFloat(v);
+  }
+
+  function fmt(x, dp) {
+    return x.toFixed(dp);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var d = num('d'), L0 = num('L0'), L1 = num('L1'), n = num('n');
+
+    if (!(d > 0) || !(L0 > 0) || isNaN(L1) || L1 < 0) {
+      out.innerHTML = '<p class="err">Enter a diameter above 0, a starting length above 0, and a length left of 0 or more.</p>';
+      return;
+    }
+    if (L1 > L0) {
+      out.innerHTML = '<p class="err">The length left cannot be longer than the starting length.</p>';
+      return;
+    }
+
+    var r = d / 2 / 10;            // radius in cm
+    var used = L0 - L1;            // cm of lead used
+    var pctUsed = used / L0 * 100; // percent of lead used
+    var volTotal = Math.PI * r * r * L0;   // cm^3
+    var volUsed = Math.PI * r * r * used;  // cm^3
+
+    var html = '<p><strong>Lead used:</strong> ' + fmt(used, 2) + ' cm (' + fmt(pctUsed, 1) + '% of the starting length)</p>' +
+      '<p><strong>Volume used:</strong> ' + fmt(volUsed, 3) + ' cm³ of ' + fmt(volTotal, 3) + ' cm³ (' + fmt(volUsed / volTotal * 100, 1) + '%)</p>';
+
+    if (!isNaN(n) && n > 0) {
+      html += '<p><strong>Average per sharpening:</strong> ' + fmt(used / n, 2) + ' cm, or ' +
+        fmt(volUsed / n, 3) + ' cm³</p>';
+    }
+
+    html += '<p><small>Steps: ' + fmt(L0, 2) + ' cm − ' + fmt(L1, 2) + ' cm = ' + fmt(used, 2) +
+      ' cm used. π × (' + fmt(r, 3) + ' cm)² × ' + fmt(used, 2) + ' cm = ' + fmt(volUsed, 3) + ' cm³.</small></p>';
+
+    out.innerHTML = html;
+  });
+})();
+</script>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>

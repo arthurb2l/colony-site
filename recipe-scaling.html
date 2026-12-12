@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="How to scale a recipe up or down to a different number of servings, with a calculator you can use on your phone."><title>Scaling a recipe to more or fewer servings</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:.3rem .6rem;text-align:left}.note{border-left:3px solid #ccc;padding:.2rem .8rem;margin:.8rem 0}nav a{margin-right:1rem}input{font:16px system-ui;padding:.3rem .4rem;width:6rem;min-height:24px;box-sizing:border-box}button{font:16px system-ui;min-height:32px;padding:.3rem .9rem}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="ratios.html">Ratios</a> <a href="proportion.html">Proportion</a> <a href="fractions-of-amounts.html">Fractions of amounts</a> <a href="units.html">Units</a> <a href="glossary.html">Glossary</a></nav>
+<h1>Scaling a recipe to more or fewer servings</h1>
+<p>A recipe is written for a set number of servings. If you want to cook for more people, or fewer, every ingredient has to change by the same <strong>scale factor</strong>. This is a direct use of <a href="ratios.html">ratios</a> and <a href="proportion.html">proportion</a>.</p>
+<p style="font-size:1.2rem"><strong>scale factor = new servings ÷ original servings</strong></p>
+<p style="font-size:1.2rem"><strong>new amount = original amount × scale factor</strong></p>
+
+<h2>Step by step</h2>
+<ol>
+<li>Divide the number of servings you want by the number the recipe makes. This is the scale factor.</li>
+<li>Multiply each ingredient by the scale factor.</li>
+<li>Check the answers make sense. A factor above 1 makes more; below 1 makes less.</li>
+</ol>
+
+<h2>Worked example 1: making more</h2>
+<p>A pancake recipe makes 4 servings and uses 200 g of flour and 2 eggs. You need to feed 10 people.</p>
+<ul>
+<li>Scale factor: 10 ÷ 4 = 2.5</li>
+<li>Flour: 200 g × 2.5 = 500 g</li>
+<li>Eggs: 2 × 2.5 = 5 eggs</li>
+</ul>
+
+<h2>Worked example 2: making less</h2>
+<p>A soup recipe makes 6 servings and uses 750 ml of stock. You want 2 servings.</p>
+<ul>
+<li>Scale factor: 2 ÷ 6 = 1/3 (about 0.333)</li>
+<li>Stock: 750 ml × 1/3 = 250 ml</li>
+</ul>
+
+<h2>Things to watch</h2>
+<div class="note">
+<ul>
+<li><strong>Eggs and whole items</strong> cannot be split neatly. Round to the nearest whole egg: 2 eggs × 1.5 = 3 eggs, and 2 eggs × 0.4 = 0.8 is best rounded to 1.</li>
+<li><strong>Small amounts</strong> such as spices or salt often do not scale in a straight line. Add them a little at a time and taste as you go.</li>
+<li><strong>Cooking time and tin size</strong> do not always scale. A bigger batch in the same tin needs more time, and a double-size cake may need a bigger tin instead.</li>
+<li><strong>Unit conversions</strong> are easiest if you convert everything to grams or millilitres first. See <a href="units.html">units and conversion</a>.</li>
+</ul>
+</div>
+
+<h2>Calculator</h2>
+<p>Type the servings the recipe makes and the servings you want, then the amount of each ingredient as written in the recipe. Press <strong>Scale</strong> to see the new amounts. Everything stays on your device.</p>
+<p><label>Recipe makes <input id="from" type="number" min="0.1" step="any" value="4"> servings</label>
+<label>I want <input id="to" type="number" min="0.1" step="any" value="10"> servings</label></p>
+<p>Scale factor: <strong id="factor">2.5</strong></p>
+<table>
+<thead><tr><th>Ingredient</th><th>Recipe amount</th><th>Your amount</th></tr></thead>
+<tbody id="rows">
+<tr><td><input type="text" value="Flour (g)" aria-label="Ingredient name" style="width:9rem"></td><td><input type="number" min="0" step="any" value="200" aria-label="Flour amount in recipe"></td><td class="out">500</td></tr>
+<tr><td><input type="text" value="Milk (ml)" aria-label="Ingredient name" style="width:9rem"></td><td><input type="number" min="0" step="any" value="300" aria-label="Milk amount in recipe"></td><td class="out">750</td></tr>
+<tr><td><input type="text" value="Eggs" aria-label="Ingredient name" style="width:9rem"></td><td><input type="number" min="0" step="any" value="2" aria-label="Egg count in recipe"></td><td class="out">5</td></tr>
+</tbody>
+</table>
+<p><button id="scale" type="button">Scale</button> <button id="add" type="button">Add a row</button></p>
+
+<h2>Check your answer</h2>
+<p>Scale a recipe down and back up again. You should return to the original amount, which is a quick way to check your multiplication and division.</p>
+<p><a href="ratios.html">Ratios</a> and <a href="fractions-of-amounts.html">fractions of amounts</a> explain the same idea in other forms.</p>
+
+<script>
+(function () {
+  var from = document.getElementById('from');
+  var to = document.getElementById('to');
+  var factorEl = document.getElementById('factor');
+  var rows = document.getElementById('rows');
+  function num(el) { var v = parseFloat(el.value); return isFinite(v) ? v : NaN; }
+  function fmt(x) {
+    if (!isFinite(x)) return '?';
+    return String(Math.round(x * 100) / 100);
+  }
+  function scale() {
+    var a = num(from), b = num(to);
+    var f = (a > 0 && b > 0) ? b / a : NaN;
+    factorEl.textContent = fmt(f);
+    var trs = rows.getElementsByTagName('tr');
+    for (var i = 0; i < trs.length; i++) {
+      var inputs = trs[i].getElementsByTagName('input');
+      var amt = parseFloat(inputs[1].value);
+      trs[i].getElementsByClassName('out')[0].textContent =
+        (isFinite(f) && isFinite(amt)) ? fmt(amt * f) : '?';
+    }
+  }
+  document.getElementById('scale').addEventListener('click', scale);
+  document.getElementById('add').addEventListener('click', function () {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td><input type="text" value="" aria-label="Ingredient name" style="width:9rem"></td>' +
+      '<td><input type="number" min="0" step="any" value="" aria-label="Amount in recipe"></td>' +
+      '<td class="out">?</td>';
+    rows.appendChild(tr);
+  });
+  from.addEventListener('input', scale);
+  to.addEventListener('input', scale);
+  rows.addEventListener('input', scale);
+  scale();
+})();
+</script>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
