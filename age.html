@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Age calculator: exact years, months and days between a birth date and another date, with every subtraction step shown. Runs in your browser."><title>Age calculator: years, months and days, with the working</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}label{display:block;margin:.6rem 0 .2rem}input{font:inherit;padding:.3rem .5rem;border:1px solid #999;border-radius:4px;min-height:28px}button{font:inherit;padding:.4rem .9rem;margin-top:.8rem}#result{font-size:1.3rem;margin:1rem 0;min-height:2rem}#working{color:#444}#err{color:#a00;min-height:1.5rem}nav a{margin-right:1rem}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="days-between.html">Days between dates</a> <a href="leap-years.html">Leap years</a> <a href="weekdays.html">Days of the week</a></nav>
+<h1>Age calculator</h1>
+<p>Enter a birth date and a date to count to (it starts as today). The page gives the age in whole years, months and days, the total number of days, and shows each subtraction step. It runs in your browser: nothing you enter is sent or stored.</p>
+
+<form id="f" novalidate>
+<label for="d1">Birth date</label>
+<input id="d1" type="date">
+<label for="d2">Count to this date</label>
+<input id="d2" type="date">
+<br><button type="submit">Work out the age</button>
+</form>
+
+<div id="err" role="alert"></div>
+<div id="result" aria-live="polite"></div>
+<div id="working"></div>
+
+<h2>How it works</h2>
+<p>Subtract the birth date from the later date in three columns: years, months, days. Start with days. If the day of the later date is smaller than the birth day, borrow the length of the month before the later date's month, and take one off the months. Then do months the same way, borrowing 12 from the years if needed.</p>
+<p>Example: from 20 November 2010 to 5 March 2026. Days: 5 − 20 is negative, so borrow February 2026 (28 days): 5 + 28 − 20 = 13, and months drop by one. Months: 3 − 1 − 11 = −9, so borrow 12: 3 + 12 − 1 − 11 = 3, and years drop by one. Years: 2026 − 1 − 2010 = 15. The age is 15 years, 3 months, 13 days.</p>
+
+<h2>Things to watch</h2>
+<ul>
+<li>People born on 29 February have no birthday in common years. This page counts from the dates as typed, so the month and day borrowing above decides the result.</li>
+<li>Different calculators borrow slightly differently at month ends, so a result can differ by a day or so from another tool. The total number of days is exact.</li>
+<li>Birth dates in the future are refused, because the age would be negative.</li>
+</ul>
+
+<script>
+(function () {
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var f = document.getElementById('f');
+  var err = document.getElementById('err');
+  var result = document.getElementById('result');
+  var working = document.getElementById('working');
+
+  function pad(n, w) { var s = String(n); while (s.length < w) s = '0' + s; return s; }
+  function dim(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+  function dayNumber(y, m, d) { return Math.round(Date.UTC(y, m - 1, d) / 86400000); }
+  function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+
+  // Returns a date object, or null if it is missing or impossible (e.g. 31 February).
+  function parse(value) {
+    var parts = value.split('-');
+    if (parts.length !== 3) return null;
+    var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
+    if (!y || !m || !d || m < 1 || m > 12 || d < 1 || d > dim(y, m)) return null;
+    return { y: y, m: m, d: d, n: dayNumber(y, m, d) };
+  }
+  function label(p) { return p.d + ' ' + MONTHS[p.m - 1] + ' ' + p.y; }
+
+  var today = new Date();
+  document.getElementById('d2').value = pad(today.getFullYear(), 4) + '-' + pad(today.getMonth() + 1, 2) + '-' + pad(today.getDate(), 2);
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.textContent = '';
+    result.textContent = '';
+    working.textContent = '';
+    var a = parse(document.getElementById('d1').value);
+    var b = parse(document.getElementById('d2').value);
+    if (!a || !b) { err.textContent = 'Please enter two real dates (for example, there is no 31 February).'; return; }
+    if (a.n > b.n) { err.textContent = 'The birth date is after the date to count to. Please check the order.'; return; }
+
+    var years = b.y - a.y, months = b.m - a.m, days = b.d - a.d;
+    var lines = ['Start: ' + b.y + ' − ' + a.y + ' = ' + years + ' years, ' + b.m + ' − ' + a.m + ' = ' + months + ' months, ' + b.d + ' − ' + a.d + ' = ' + days + ' days.'];
+    if (days < 0) {
+      var pm = b.m === 1 ? 12 : b.m - 1, py = b.m === 1 ? b.y - 1 : b.y;
+      var len = dim(py, pm);
+      lines.push('Days are negative, so borrow ' + MONTHS[pm - 1] + ' ' + py + ' (' + len + ' days): ' + days + ' + ' + len + ' = ' + (days + len) + ' days, and months go down by 1.');
+      days += len; months -= 1;
+    }
+    if (months < 0) {
+      lines.push('Months are negative, so borrow a year: ' + months + ' + 12 = ' + (months + 12) + ' months, and years go down by 1.');
+      months += 12; years -= 1;
+    }
+    var total = b.n - a.n;
+    result.textContent = plural(years, 'year') + ', ' + plural(months, 'month') + ', ' + plural(days, 'day');
+    lines.push('From ' + label(a) + ' to ' + label(b) + ' the age is ' + plural(years, 'year') + ', ' + plural(months, 'month') + ' and ' + plural(days, 'day') + '.');
+    lines.push('Total: ' + total + ' days (about ' + Math.floor(total / 7) + ' weeks).');
+    lines.forEach(function (t) { var p = document.createElement('p'); p.textContent = t; working.appendChild(p); });
+  });
+})();
+</script>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
