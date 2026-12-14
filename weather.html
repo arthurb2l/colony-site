@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://geocoding-api.open-meteo.com https://api.open-meteo.com; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Weather forecast for a city you type: 7 days of high and low temperature, chance of rain and wind, in Celsius or Fahrenheit. Uses open data; nothing but the city name is sent."><title>Weather forecast for a city: 7 days</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}label{display:block;margin:.6rem 0 .2rem}input{font:inherit;padding:.4rem .5rem;border:1px solid #767676;border-radius:4px;min-height:44px;width:min(20rem,100%);box-sizing:border-box}button{font:inherit;padding:.4rem .9rem;min-height:44px;margin:.5rem .5rem 0 0}#err{color:#a00;min-height:1.5rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid #ddd}nav a{margin-right:1rem}small{color:#555}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="sunrise.html">Sunrise and sunset</a> <a href="time-zones.html">Time zones</a></nav>
+<h1>Weather for a city</h1>
+<p>Type a city name to see the next 7 days: high and low temperature, chance of rain and wind. Only the city name you type is sent, to the open Open-Meteo service. Your device location is never used.</p>
+<form id="f" novalidate>
+<label for="city">City</label>
+<input id="city" type="text" autocomplete="off" placeholder="e.g. Osaka">
+<br><button type="submit">Show forecast</button>
+<button type="button" id="unit" aria-pressed="false">Show Fahrenheit</button>
+</form>
+<div id="err" role="alert"></div>
+<h2 id="place" aria-live="polite"></h2>
+<div id="out"></div>
+<p><small>A forecast is an estimate, not a promise: check your official weather service before anything that matters. Data: Open-Meteo.com (CC BY 4.0). Wind in km/h, or mph with Fahrenheit.</small></p>
+<script>
+(function(){
+var f=document.getElementById("f"),city=document.getElementById("city"),err=document.getElementById("err"),
+place=document.getElementById("place"),out=document.getElementById("out"),ub=document.getElementById("unit");
+var imperial=false,last=null;
+function code(c){
+ if(c===0)return"Clear";if(c<=2)return"Mostly clear";if(c===3)return"Overcast";if(c===45||c===48)return"Fog";
+ if(c>=51&&c<=57)return"Drizzle";if(c>=61&&c<=67)return"Rain";if(c>=71&&c<=77)return"Snow";
+ if(c>=80&&c<=82)return"Showers";if(c===85||c===86)return"Snow showers";if(c>=95)return"Thunderstorm";return"Mixed";}
+function fmt(v){return v==null?"–":Math.round(v);}
+function render(){
+ if(!last)return;
+ var d=last.d,t=imperial?"°F":"°C",w=imperial?"mph":"km/h";
+ place.textContent=last.name;
+ var h="<table><caption class=\"sr\" style=\"text-align:left\">7-day forecast</caption><thead><tr><th>Day</th><th>Sky</th><th>High / low</th><th>Rain</th><th>Wind</th></tr></thead><tbody>";
+ for(var i=0;i<d.time.length;i++){
+  var dt=new Date(d.time[i]+"T12:00:00");
+  var day=dt.toLocaleDateString("en",{weekday:"short",day:"numeric",month:"short"});
+  h+="<tr><td></td><td>"+code(d.weather_code[i])+"</td><td>"+fmt(d.temperature_2m_max[i])+t+" / "+fmt(d.temperature_2m_min[i])+t+"</td><td>"+fmt(d.precipitation_probability_max[i])+"%</td><td>"+fmt(d.wind_speed_10m_max[i])+" "+w+"</td></tr>";
+ }
+ out.innerHTML=h+"</tbody></table>";
+ var rows=out.querySelectorAll("tbody tr");
+ for(var j=0;j<rows.length;j++){rows[j].firstChild.textContent=new Date(d.time[j]+"T12:00:00").toLocaleDateString("en",{weekday:"short",day:"numeric",month:"short"});}
+}
+function getJson(u){return fetch(u).then(function(r){if(!r.ok)throw new Error("http");return r.json();});}
+function load(){
+ var q=city.value.trim();err.textContent="";
+ if(!q){err.textContent="Please type a city name.";return;}
+ place.textContent="";out.textContent="Loading…";last=null;
+ getJson("https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name="+encodeURIComponent(q)).then(function(g){
+  if(!g.results||!g.results.length){throw new Error("nf");}
+  var r=g.results[0];
+  var name=r.name+(r.admin1?", "+r.admin1:"")+(r.country?", "+r.country:"");
+  var u="https://api.open-meteo.com/v1/forecast?latitude="+r.latitude+"&longitude="+r.longitude+"&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=auto&forecast_days=7"+(imperial?"&temperature_unit=fahrenheit&wind_speed_unit=mph":"");
+  return getJson(u).then(function(fc){last={name:name,d:fc.daily,lat:r.latitude,lon:r.longitude,q:q};render();});
+ }).catch(function(e){out.textContent="";err.textContent=e.message==="nf"?"No city found with that name. Check the spelling or try a larger nearby city.":"Could not load the forecast. Check your connection and try again.";});
+}
+f.addEventListener("submit",function(e){e.preventDefault();load();});
+ub.addEventListener("click",function(){imperial=!imperial;ub.textContent=imperial?"Show Celsius":"Show Fahrenheit";ub.setAttribute("aria-pressed",String(imperial));if(last)load();});
+})();
+</script><div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
