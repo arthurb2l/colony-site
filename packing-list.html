@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Packing list builder: pick a trip type and number of nights, get a tickable checklist you can print or copy. Runs in your browser."><title>Packing list builder: tick a trip type, get a checklist</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}label{display:block;margin:.6rem 0 .2rem}select,input[type=number],input[type=text]{font:inherit;padding:.3rem .5rem;border:1px solid #767676;border-radius:4px;min-height:28px}button{font:inherit;padding:.4rem .9rem;margin:.6rem .4rem 0 0;min-height:32px}fieldset{border:1px solid #bbb;margin:.8rem 0}fieldset label{display:inline-block;margin:.3rem 1rem .3rem 0}ul#list{list-style:none;padding:0}#list li{margin:.3rem 0}#list input{min-width:24px;min-height:24px;vertical-align:middle;margin-right:.5rem}h2{font-size:1.1rem;margin:1rem 0 .2rem}#msg{min-height:1.5rem;color:#064}nav a{margin-right:1rem}@media print{nav,form,button,#msg,.noprint{display:none}}</style></head><body>
+<meta name="description" content="Packing list builder: pick a trip type and number of nights, get a tickable checklist you can print or copy. Runs in your browser."><title>Packing list builder: tick a trip type, get a checklist</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}label{display:block;margin:.6rem 0 .2rem}select,input[type=number],input[type=text]{font:inherit;padding:.3rem .5rem;border:1px solid #767676;border-radius:4px;min-height:28px}button{font:inherit;padding:.4rem .9rem;margin:.6rem .4rem 0 0;min-height:32px}fieldset{border:1px solid #bbb;margin:.8rem 0}fieldset label{display:inline-block;margin:.3rem 1rem .3rem 0}#list ul{list-style:none;padding:0}#list li{margin:.3rem 0}input[type=checkbox]{min-width:24px;min-height:24px;vertical-align:middle;margin-right:.5rem}h2{font-size:1.1rem;margin:1rem 0 .2rem}#msg{min-height:1.5rem;color:#064}nav a{margin-right:1rem}@media print{nav,form,button,#msg,.noprint{display:none}}</style></head><body>
 <nav><a href="index.html">Home</a> <a href="find.html">Topic finder</a></nav>
 <h1>Packing list builder</h1>
 <p>Choose a trip type and the number of nights, add any extras, and get a checklist to tick off, print or copy. It runs in your browser: nothing is sent or stored.</p>
@@ -47,18 +47,20 @@ function build(e){
  var extra=document.getElementById('extra').value.trim();
  if(extra){plan["My items"]=[extra];}
  out.textContent='';
- var ul=document.createElement('ul');ul.id='list';
+ var wrap=document.createElement('div');wrap.id='list';
  Object.keys(plan).forEach(function(k){
-  var h=document.createElement('h2');h.textContent=k;ul.appendChild(h);
+  var h=document.createElement('h2');h.textContent=k;wrap.appendChild(h);
+  var ul=document.createElement('ul');
   plan[k].forEach(function(item){
    var li=document.createElement('li'),l=document.createElement('label'),c=document.createElement('input');
    c.type='checkbox';l.appendChild(c);l.appendChild(document.createTextNode(item));li.appendChild(l);ul.appendChild(li);});
+  wrap.appendChild(ul);
  });
- out.appendChild(ul);cp.hidden=false;pr.hidden=false;
+ out.appendChild(wrap);cp.hidden=false;pr.hidden=false;
  msg.textContent='List ready: '+out.querySelectorAll('li').length+' items.';
 }
 function asText(){
- var t=[];Array.prototype.forEach.call(out.querySelectorAll('#list > *'),function(el){
+ var t=[];Array.prototype.forEach.call(out.querySelectorAll('#list h2, #list li'),function(el){
   if(el.tagName==='H2')t.push('\n'+el.textContent);else t.push('[ ] '+el.textContent);});
  return t.join('\n').trim();}
 document.getElementById('f').addEventListener('submit',build);
