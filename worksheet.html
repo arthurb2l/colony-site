@@ -48,7 +48,9 @@ brackets:{name:"Expanding brackets",g:function(l){var a,b,c;if(l===1){a=ri(2,9);
 if(l===2){a=ri(2,9);b=ri(2,6);c=ri(1,9)*(R()<.5?1:-1);return{q:a+"("+b+"x "+(c<0?"− "+(-c):"+ "+c)+")",a:poly([[a*b,"x"],[a*c,""]])}}
 a=ri(1,9)*(R()<.5?1:-1);b=ri(1,9)*(R()<.5?1:-1);var f=function(k){return "(x "+(k<0?"− "+(-k):"+ "+k)+")"};return{q:f(a)+f(b),a:poly([[1,"x²"],[a+b,"x"],[a*b,""]])}}},
 ratio:{name:"Simplifying ratios",g:function(l){var k=l===1?ri(2,6):ri(3,12),a=ri(1,7),b=ri(1,7);if(gcd(a,b)!==1){a=3;b=ri(1,2)===1?2:5}
-if(l<3)return{q:a*k+" : "+b*k,a:a+" : "+b};var c=ri(1,6);var g=gcd(gcd(a,b),c);a/=g;b/=g;c/=g;return{q:a*k+" : "+b*k+" : "+c*k,a:a+" : "+b+" : "+c}}}
+if(l<3)return{q:a*k+" : "+b*k,a:a+" : "+b};var c=ri(1,6);var g=gcd(gcd(a,b),c);a/=g;b/=g;c/=g;return{q:a*k+" : "+b*k+" : "+c*k,a:a+" : "+b+" : "+c}}},
+factor:{name:"Factorising quadratics",g:function(l){var p,q;if(l===1){p=ri(1,9);q=ri(1,9)}else{p=ri(1,9)*(R()<.5?1:-1);q=ri(1,9)*(R()<.5?1:-1)}var f=function(k){return "(x "+(k<0?"− "+(-k):"+ "+k)+")"};return{q:poly([[1,"x²"],[p+q,"x"],[p*q,""]]),a:f(p)+f(q)}}},
+simul:{name:"Simultaneous equations",g:function(l){var m=l===3?12:9,x=ri(-m,m),y=ri(-m,m);return{q:"x + y = "+(x+y)+" and x − y = "+(x-y),a:"x = "+x+", y = "+y}}}
 };
 var $=function(i){return document.getElementById(i)},topic=$("topic");
 Object.keys(T).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=T[k].name;topic.appendChild(o)});
