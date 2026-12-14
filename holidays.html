@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://date.nager.at; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Public holidays by country and year, with dates and weekdays, for about 20 common countries. Uses the open Nager.Date API; nothing but the country code and year is sent."><title>Public holidays by country and year</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}label{display:block;margin:.6rem 0 .2rem}select{font:inherit;padding:.4rem .5rem;border:1px solid #767676;border-radius:4px;min-height:44px;width:min(20rem,100%);box-sizing:border-box;background:#fff}button{font:inherit;padding:.4rem .9rem;min-height:44px;margin:.6rem 0 0}#err{color:#a00;min-height:1.5rem}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid #ddd;vertical-align:top}nav a{margin-right:1rem}small{color:#555}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="weather.html">Weather</a> <a href="time-zones.html">Time zones</a></nav>
+<h1>Public holidays by country and year</h1>
+<p>Pick a country and a year to see its public holidays: date, weekday, local name and English name. Only the country code and year are sent, to the open Nager.Date service.</p>
+<form id="f" novalidate>
+<label for="country">Country</label>
+<select id="country"></select>
+<label for="year">Year</label>
+<select id="year"></select>
+<br><button type="submit">Show holidays</button>
+</form>
+<div id="err" role="alert"></div>
+<h2 id="title" aria-live="polite"></h2>
+<div id="out"></div>
+<p><small>Holidays can change, and some apply only to a region. The official government calendar for the country is the authority. Data: Nager.Date public holidays API (no key).</small></p>
+<script>
+(function(){
+var countries=[["AT","Austria"],["AU","Australia"],["BE","Belgium"],["BR","Brazil"],["CA","Canada"],["CH","Switzerland"],["DE","Germany"],["DK","Denmark"],["ES","Spain"],["FI","Finland"],["FR","France"],["GB","United Kingdom"],["IE","Ireland"],["IN","India"],["IT","Italy"],["JP","Japan"],["KR","South Korea"],["MX","Mexico"],["NL","Netherlands"],["NO","Norway"],["NZ","New Zealand"],["PT","Portugal"],["SE","Sweden"],["US","United States"]];
+var f=document.getElementById("f"),cs=document.getElementById("country"),ys=document.getElementById("year"),
+err=document.getElementById("err"),title=document.getElementById("title"),out=document.getElementById("out");
+countries.forEach(function(c){var o=document.createElement("option");o.value=c[0];o.textContent=c[1];cs.appendChild(o);});
+cs.value="JP";
+var now=new Date().getFullYear();
+for(var y=now;y<=now+2;y++){var yo=document.createElement("option");yo.value=String(y);yo.textContent=String(y);ys.appendChild(yo);}
+ys.value=String(now);
+function cell(tr,text){var td=document.createElement("td");td.textContent=text;tr.appendChild(td);return td;}
+function render(list,name,year){
+ title.textContent=name+" public holidays, "+year;
+ out.textContent="";
+ if(!list.length){out.textContent="No public holidays were listed for this country and year.";return;}
+ var t=document.createElement("table");
+ t.innerHTML="<caption style=\"text-align:left\">Public holidays</caption><thead><tr><th scope=\"col\">Date</th><th scope=\"col\">Weekday</th><th scope=\"col\">Local name</th><th scope=\"col\">English name</th></tr></thead>";
+ var tb=document.createElement("tbody");
+ list.forEach(function(h){
+  var tr=document.createElement("tr");
+  var d=new Date(h.date+"T12:00:00");
+  cell(tr,d.toLocaleDateString("en",{day:"numeric",month:"short",year:"numeric"}));
+  cell(tr,d.toLocaleDateString("en",{weekday:"long"}));
+  cell(tr,h.localName||"");
+  var en=cell(tr,h.name||"");
+  if(h.counties&&h.counties.length){var s=document.createElement("small");s.textContent=" (regional: "+h.counties.join(", ")+")";en.appendChild(s);}
+  tb.appendChild(tr);
+ });
+ t.appendChild(tb);
+ out.appendChild(t);
+}
+function load(){
+ var c=cs.value,y=ys.value,label=cs.options[cs.selectedIndex].textContent;
+ err.textContent="";title.textContent="";out.textContent="Loading…";
+ fetch("https://date.nager.at/api/v3/PublicHolidays/"+encodeURIComponent(y)+"/"+encodeURIComponent(c))
+  .then(function(r){if(!r.ok)throw new Error("http");return r.json();})
+  .then(function(list){out.textContent="";render(list,label,y);})
+  .catch(function(){out.textContent="";err.textContent="Could not load the holidays. The service may be unreachable; check your connection and try again.";});
+}
+f.addEventListener("submit",function(e){e.preventDefault();load();});
+})();
+</script><div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
