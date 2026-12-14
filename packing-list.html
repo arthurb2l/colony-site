@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Packing list builder: pick a trip type and number of nights, get a tickable checklist you can print or copy. Runs in your browser."><title>Packing list builder: tick a trip type, get a checklist</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}label{display:block;margin:.6rem 0 .2rem}select,input[type=number],input[type=text]{font:inherit;padding:.3rem .5rem;border:1px solid #767676;border-radius:4px;min-height:28px}button{font:inherit;padding:.4rem .9rem;margin:.6rem .4rem 0 0;min-height:32px}fieldset{border:1px solid #bbb;margin:.8rem 0}fieldset label{display:inline-block;margin:.3rem 1rem .3rem 0}ul#list{list-style:none;padding:0}#list li{margin:.3rem 0}#list input{min-width:24px;min-height:24px;vertical-align:middle;margin-right:.5rem}h2{font-size:1.1rem;margin:1rem 0 .2rem}#msg{min-height:1.5rem;color:#064}nav a{margin-right:1rem}@media print{nav,form,button,#msg,.noprint{display:none}}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="find.html">Topic finder</a></nav>
+<h1>Packing list builder</h1>
+<p>Choose a trip type and the number of nights, add any extras, and get a checklist to tick off, print or copy. It runs in your browser: nothing is sent or stored.</p>
+<form id="f">
+<label for="trip">Trip type</label>
+<select id="trip"><option value="city">City break</option><option value="beach">Beach</option><option value="hike">Hiking or camping</option><option value="winter">Winter or snow</option><option value="business">Business trip</option></select>
+<label for="nights">Nights away</label>
+<input id="nights" type="number" min="1" max="60" value="3">
+<fieldset><legend>Also</legend>
+<label><input type="checkbox" id="kids"> Travelling with a young child</label>
+<label><input type="checkbox" id="flight"> Flying</label>
+<label><input type="checkbox" id="abroad"> Going abroad</label>
+<label><input type="checkbox" id="laptop"> Taking a laptop</label>
+</fieldset>
+<label for="extra">Add your own item</label>
+<input id="extra" type="text" maxlength="60">
+<br><button type="submit">Build my list</button>
+</form>
+<div id="msg" role="status"></div>
+<div id="out"></div>
+<div class="noprint"><button id="copy" type="button" hidden>Copy list</button><button id="print" type="button" hidden>Print</button></div>
+<script>
+(function(){
+var base={"Clothes":["Underwear","Socks","Sleepwear"],"Wash bag":["Toothbrush and toothpaste","Deodorant","Any regular medication"],"Essentials":["Phone and charger","Wallet and keys","Water bottle"]};
+var trips={
+city:{"Clothes":["Comfortable walking shoes","Light jacket or jumper"],"Essentials":["Day bag","Umbrella"]},
+beach:{"Clothes":["Swimwear","Sandals","Sun hat"],"Wash bag":["Sun cream","After-sun"],"Essentials":["Beach towel","Sunglasses"]},
+hike:{"Clothes":["Hiking boots","Waterproof jacket","Warm layer"],"Essentials":["Map or offline map","Torch or head torch","First aid kit","Snacks","Spare battery pack"]},
+winter:{"Clothes":["Warm coat","Hat, scarf and gloves","Thermal base layer","Waterproof boots"],"Wash bag":["Lip balm","Moisturiser"]},
+business:{"Clothes":["Work outfits","Smart shoes","Belt"],"Essentials":["Business cards","Notebook and pen","Work ID or badge"]}};
+var opts={kids:{"Child":["Nappies or spare clothes","Favourite toy","Snacks","Wet wipes"]},
+flight:{"Travel":["Boarding pass","Liquids in small bottles","Neck pillow","Headphones"]},
+abroad:{"Travel":["Passport or ID","Travel insurance details","Local currency or card","Plug adapter"]},
+laptop:{"Tech":["Laptop and charger","Mouse"]}};
+var out=document.getElementById('out'),msg=document.getElementById('msg'),cp=document.getElementById('copy'),pr=document.getElementById('print');
+function merge(t,s){for(var k in s){t[k]=(t[k]||[]).concat(s[k]);}}
+function build(e){
+ if(e)e.preventDefault();
+ var n=parseInt(document.getElementById('nights').value,10);
+ if(!(n>=1&&n<=60)){msg.textContent='Enter nights between 1 and 60.';return;}
+ var plan={};merge(plan,base);merge(plan,trips[document.getElementById('trip').value]);
+ for(var o in opts){if(document.getElementById(o).checked)merge(plan,opts[o]);}
+ var pairs=Math.min(n+1,8);
+ plan["Clothes"]=["Underwear x"+pairs,"Socks x"+pairs,"Tops x"+Math.min(n+1,7),"Bottoms x"+Math.min(Math.ceil(n/2)+1,5)].concat(plan["Clothes"].filter(function(x){return x!=="Underwear"&&x!=="Socks";}));
+ var extra=document.getElementById('extra').value.trim();
+ if(extra){plan["My items"]=[extra];}
+ out.textContent='';
+ var ul=document.createElement('ul');ul.id='list';
+ Object.keys(plan).forEach(function(k){
+  var h=document.createElement('h2');h.textContent=k;ul.appendChild(h);
+  plan[k].forEach(function(item){
+   var li=document.createElement('li'),l=document.createElement('label'),c=document.createElement('input');
+   c.type='checkbox';l.appendChild(c);l.appendChild(document.createTextNode(item));li.appendChild(l);ul.appendChild(li);});
+ });
+ out.appendChild(ul);cp.hidden=false;pr.hidden=false;
+ msg.textContent='List ready: '+out.querySelectorAll('li').length+' items.';
+}
+function asText(){
+ var t=[];Array.prototype.forEach.call(out.querySelectorAll('#list > *'),function(el){
+  if(el.tagName==='H2')t.push('\n'+el.textContent);else t.push('[ ] '+el.textContent);});
+ return t.join('\n').trim();}
+document.getElementById('f').addEventListener('submit',build);
+cp.addEventListener('click',function(){
+ var t=asText();
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){msg.textContent='Copied.';},function(){msg.textContent='Could not copy; select the list and copy by hand.';});}
+ else{msg.textContent='Copy is not available here; use Print or select the list.';}});
+pr.addEventListener('click',function(){window.print();});
+build();
+})();
+</script>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
