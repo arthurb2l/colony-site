@@ -1,0 +1,158 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pomodoro focus timer: work in 25-minute blocks with short breaks, a longer break after four rounds. Runs in your browser, nothing is sent anywhere."><title>Pomodoro timer: focus in 25-minute blocks</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}h1{font-size:1.5rem}h2{font-size:1.1rem;margin:1.2rem 0 .3rem}label{display:inline-block;margin:.4rem 1rem .4rem 0}input[type=number]{font:inherit;padding:.3rem .5rem;border:1px solid #767676;border-radius:4px;width:5rem;min-height:28px}button{font:inherit;padding:.4rem .9rem;margin:.5rem .4rem .5rem 0;min-height:36px;border:1px solid #444;border-radius:4px;background:#fff;cursor:pointer}button:focus,input:focus{outline:3px solid #36c;outline-offset:2px}#phase{font-size:1.2rem;font-weight:600;margin:.8rem 0 0}#clock{font-size:4rem;font-variant-numeric:tabular-nums;letter-spacing:.02em;margin:.2rem 0}#round{color:#555}#msg{min-height:1.5rem;color:#064}.done{background:#e8f5e9}nav a{margin-right:1rem}small{color:#555}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="find.html">Find a topic</a></nav>
+<h1>Pomodoro timer</h1>
+<p>Work in focused blocks, then take a short break. After four work blocks, take a longer one. Everything runs in your browser; nothing is stored or sent.</p>
+
+<form id="settings">
+<label>Work minutes <input id="work" type="number" min="1" max="120" value="25"></label>
+<label>Short break minutes <input id="short" type="number" min="1" max="60" value="5"></label>
+<label>Long break minutes <input id="long" type="number" min="1" max="60" value="15"></label>
+</form>
+
+<div id="phase" aria-live="polite">Ready to start</div>
+<div id="clock" role="timer" aria-label="Time left">25:00</div>
+<div id="round">Work block 1 of 4 this cycle</div>
+
+<button id="start" type="button">Start</button>
+<button id="pause" type="button">Pause</button>
+<button id="skip" type="button">Skip to next</button>
+<button id="reset" type="button">Reset</button>
+
+<p id="msg"></p>
+
+<h2>How it works</h2>
+<ol>
+<li>Pick one task you want to finish in the next block.</li>
+<li>Work until the timer ends. Do not check messages during the block.</li>
+<li>Take the break. Stand up, drink water, look away from the screen.</li>
+<li>After four work blocks, take the long break and start a new cycle.</li>
+</ol>
+<p><small>The timer uses your device clock. If you switch tabs, it keeps counting. Sounds and notifications are not used, so the page does not need any permissions.</small></p>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { phases: [], index: 0, left: 0, running: false, timer: null, endAt: 0 };
+
+  function minutes(id, fallback) {
+    var v = parseInt($(id).value, 10);
+    return isNaN(v) || v < 1 ? fallback : v;
+  }
+
+  function buildCycle() {
+    var w = minutes('work', 25), s = minutes('short', 5), l = minutes('long', 15);
+    var p = [];
+    for (var i = 1; i <= 4; i++) {
+      p.push({ name: 'Work', secs: w * 60, block: i });
+      if (i < 4) p.push({ name: 'Short break', secs: s * 60 });
+      else p.push({ name: 'Long break', secs: l * 60 });
+    }
+    return p;
+  }
+
+  function fmt(secs) {
+    var m = Math.floor(secs / 60), s = secs % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function render() {
+    var ph = state.phases[state.index];
+    $('phase').textContent = ph.name + (ph.name === 'Work' ? '' : ' (step away)');
+    $('clock').textContent = fmt(state.left);
+    var cyclePos = Math.floor(state.index / 2) + 1;
+    $('round').textContent = ph.name === 'Work'
+      ? 'Work block ' + cyclePos + ' of 4 this cycle'
+      : 'Break after work block ' + cyclePos + ' of 4';
+    $('start').textContent = state.running ? 'Running' : 'Start';
+    $('start').disabled = state.running;
+    $('pause').disabled = !state.running;
+  }
+
+  function ensurePhases() {
+    if (!state.phases.length) {
+      state.phases = buildCycle();
+      state.index = 0;
+      state.left = state.phases[0].secs;
+    }
+  }
+
+  function tick() {
+    var remaining = Math.max(0, Math.round((state.endAt - Date.now()) / 1000));
+    state.left = remaining;
+    if (remaining === 0) {
+      next(true);
+      return;
+    }
+    $('clock').textContent = fmt(remaining);
+  }
+
+  function next(fromTimer) {
+    state.index = (state.index + 1) % state.phases.length;
+    var ph = state.phases[state.index];
+    state.left = ph.secs;
+    if (fromTimer) {
+      $('msg').textContent = ph.name === 'Work' ? 'Break over. Start work block ' + ph.block + '.' : 'Block finished. ' + ph.name + ' starts now.';
+      if (state.index === 0) $('msg').textContent = 'Cycle complete. Starting a new cycle.';
+      state.endAt = Date.now() + state.left * 1000;
+    } else {
+      state.endAt = state.running ? Date.now() + state.left * 1000 : 0;
+    }
+    render();
+  }
+
+  function start() {
+    ensurePhases();
+    state.running = true;
+    state.endAt = Date.now() + state.left * 1000;
+    clearInterval(state.timer);
+    state.timer = setInterval(tick, 250);
+    $('msg').textContent = '';
+    render();
+  }
+
+  function pause() {
+    if (!state.running) return;
+    state.running = false;
+    clearInterval(state.timer);
+    state.left = Math.max(0, Math.round((state.endAt - Date.now()) / 1000));
+    $('msg').textContent = 'Paused.';
+    render();
+  }
+
+  function reset() {
+    clearInterval(state.timer);
+    state.running = false;
+    state.phases = [];
+    state.index = 0;
+    state.left = 0;
+    ensurePhases();
+    $('phase').textContent = 'Ready to start';
+    $('clock').textContent = fmt(state.left);
+    $('msg').textContent = '';
+    $('round').textContent = 'Work block 1 of 4 this cycle';
+    $('start').disabled = false;
+    $('start').textContent = 'Start';
+    $('pause').disabled = true;
+  }
+
+  $('start').addEventListener('click', start);
+  $('pause').addEventListener('click', pause);
+  $('skip').addEventListener('click', function () {
+    if (!state.phases.length) ensurePhases();
+    var wasRunning = state.running;
+    if (wasRunning) clearInterval(state.timer);
+    state.running = false;
+    next(false);
+    if (wasRunning) start();
+  });
+  $('reset').addEventListener('click', reset);
+  ['work', 'short', 'long'].forEach(function (id) {
+    $(id).addEventListener('change', reset);
+  });
+
+  $('pause').disabled = true;
+  reset();
+})();
+</script>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
