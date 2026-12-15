@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fuel cost for a trip: distance, fuel use and price per litre, with each step shown. Works in km or miles and in litres or gallons. Runs in your browser."><title>Fuel cost for a trip, with each step shown</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}label{display:block;margin:.6rem 0 .2rem}input,select{font:inherit;padding:.3rem .5rem;border:1px solid #767676;border-radius:4px;min-height:28px;max-width:100%}input[type=number]{width:9rem}button{font:inherit;padding:.4rem .9rem;margin-top:.8rem;min-height:36px;border:1px solid #444;border-radius:4px;background:#fff;cursor:pointer}button:focus,input:focus,select:focus{outline:3px solid #36c;outline-offset:2px}#result{font-size:1.3rem;margin:1rem 0;min-height:2rem}#working{color:#444}#err{color:#a00;min-height:1.5rem}nav a{margin-right:1rem}ol li{margin:.3rem 0}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="bill-split.html">Bill splitter</a> <a href="age.html">Age calculator</a></nav>
+<h1>Fuel cost for a trip</h1>
+<p>Enter how far you are going, how much fuel your vehicle uses, and what fuel costs. The page gives the litres (or gallons) needed and the total cost, and shows each step. It runs in your browser: nothing you enter is sent or stored.</p>
+
+<form id="f" novalidate>
+<label for="dist">Distance one way</label>
+<input id="dist" type="number" min="0" step="any" inputmode="decimal">
+<select id="unit" aria-label="Distance unit"><option value="km">kilometres</option><option value="mi">miles</option></select>
+
+<label for="ret">Trip type</label>
+<select id="ret"><option value="one">One way</option><option value="round">Return (there and back)</option></select>
+
+<label for="mode">How you give fuel use</label>
+<select id="mode"><option value="per100">Litres (or gallons) per 100 km (or miles)</option><option value="kpl">Km (or miles) per litre (or gallon)</option></select>
+<label for="use">Fuel use value</label>
+<input id="use" type="number" min="0" step="any" inputmode="decimal">
+
+<label for="price">Price per litre (or gallon)</label>
+<input id="price" type="number" min="0" step="any" inputmode="decimal">
+<label for="vol">Fuel unit</label>
+<select id="vol"><option value="L">litres</option><option value="gal">gallons</option></select>
+
+<br><button type="submit">Work out the cost</button>
+</form>
+
+<div id="err" role="alert"></div>
+<div id="result" aria-live="polite"></div>
+<ol id="working"></ol>
+
+<h2>How it works</h2>
+<p>Fuel needed is the distance divided by how far the vehicle goes on one unit of fuel. If you know litres per 100 km, first convert it: distance × (litres per 100) ÷ 100. Then multiply the fuel needed by the price per unit to get the cost.</p>
+<p>Example: a 250 km return trip (500 km in total) in a car that uses 6.5 litres per 100 km, with fuel at 1.80 per litre. Fuel: 500 × 6.5 ÷ 100 = 32.5 litres. Cost: 32.5 × 1.80 = 58.50.</p>
+<p>Tip: check the trip distance on a map before you set off, and remember that the figure is an estimate. Speed, load and weather change real fuel use.</p>
+
+<script>
+(function () {
+  var f = document.getElementById('f');
+  var err = document.getElementById('err');
+  var result = document.getElementById('result');
+  var working = document.getElementById('working');
+  var ids = ['dist', 'use', 'price'];
+
+  function num(id) {
+    var v = document.getElementById(id).value.trim();
+    return v === '' ? NaN : Number(v);
+  }
+  function fmt(n) {
+    return (Math.round(n * 100) / 100).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function fmtAny(n) {
+    return (Math.round(n * 1000) / 1000).toLocaleString(undefined, { maximumFractionDigits: 3 });
+  }
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.textContent = '';
+    result.textContent = '';
+    working.innerHTML = '';
+
+    var dist = num('dist'), use = num('use'), price = num('price');
+    var unit = document.getElementById('unit').value;
+    var ret = document.getElementById('ret').value;
+    var mode = document.getElementById('mode').value;
+    var vol = document.getElementById('vol').value;
+
+    if (isNaN(dist) || isNaN(use) || isNaN(price)) {
+      err.textContent = 'Please fill in the distance, the fuel use and the price.';
+      return;
+    }
+    if (dist < 0 || use < 0 || price < 0) {
+      err.textContent = 'Please use zero or positive numbers.';
+      return;
+    }
+    if (mode === 'kpl' && use === 0) {
+      err.textContent = 'Distance per litre cannot be zero. Enter how far the vehicle goes on one unit of fuel.';
+      return;
+    }
+
+    var steps = [];
+    var total = dist;
+    var distLabel = unit === 'km' ? 'km' : 'miles';
+    var volLabel = vol === 'L' ? 'litres' : 'gallons';
+
+    if (ret === 'round') {
+      total = dist * 2;
+      steps.push('Total distance: ' + fmtAny(dist) + ' × 2 = ' + fmtAny(total) + ' ' + distLabel + ' (there and back).');
+    } else {
+      steps.push('Total distance: ' + fmtAny(total) + ' ' + distLabel + ' (one way).');
+    }
+
+    var litres;
+    if (mode === 'per100') {
+      litres = total * use / 100;
+      steps.push('Fuel needed: ' + fmtAny(total) + ' × ' + fmtAny(use) + ' ÷ 100 = ' + fmtAny(litres) + ' ' + volLabel + '.');
+    } else {
+      litres = total / use;
+      steps.push('Fuel needed: ' + fmtAny(total) + ' ÷ ' + fmtAny(use) + ' = ' + fmtAny(litres) + ' ' + volLabel + '.');
+    }
+
+    var cost = litres * price;
+    steps.push('Cost: ' + fmtAny(litres) + ' × ' + fmtAny(price) + ' = ' + fmt(cost) + ' (in your currency).');
+
+    result.textContent = 'Fuel needed: ' + fmtAny(litres) + ' ' + volLabel + '. Total cost: ' + fmt(cost) + '.';
+    steps.forEach(function (s) {
+      var li = document.createElement('li');
+      li.textContent = s;
+      working.appendChild(li);
+    });
+  });
+})();
+</script>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
