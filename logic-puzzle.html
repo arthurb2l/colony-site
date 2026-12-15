@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A boolean logic puzzle game. Each level shows a target truth table. Choose inputs and AND, OR or XOR gates until your circuit matches every row."><title>Logic gate puzzle: match the truth table</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}nav a{margin-right:1rem}table{border-collapse:collapse;margin:.6rem 0}td,th{border:1px solid #767676;padding:.3rem .7rem;text-align:center}th{background:#f0f0f0}select,button{font:16px system-ui;min-height:44px;padding:.2rem .5rem;margin:.2rem}.ok{background:#d6f5d6}.bad{background:#fbdada}#expr{margin:1rem 0}#msg{font-weight:bold;min-height:1.5em}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="boolean.html">Boolean logic</a> <a href="bitwise.html">Bitwise</a></nav>
+<h1>Logic gate puzzle</h1>
+<p>Each level shows a <strong>target</strong> column of 1s and 0s. Build the circuit below so its <strong>yours</strong> column matches the target on every row. Rows turn green when they match. New to this? Read <a href="boolean.html">boolean logic</a> first. XOR is true when exactly one input is true.</p>
+<p>Level <span id="lvl"></span> of <span id="total"></span>: <span id="goal"></span></p>
+<div id="expr" aria-label="Circuit"></div>
+<div id="tbl"></div>
+<p id="msg" role="status"></p>
+<button id="next" hidden>Next level</button> <button id="reset">Reset choices</button>
+<script>
+(function(){
+var G={AND:function(a,b){return a&b},OR:function(a,b){return a|b},XOR:function(a,b){return a^b}};
+var L=[
+{v:['A','B'],goal:'Output is 1 only when both A and B are 1.',t:function(a,b){return a&b}},
+{v:['A','B'],goal:'Output is 1 when A or B or both are 1.',t:function(a,b){return a|b}},
+{v:['A','B'],goal:'Output is 1 when exactly one of A and B is 1.',t:function(a,b){return a^b}},
+{v:['A','B'],goal:'Output is 1 only when A is 1 and B is 0.',t:function(a,b){return a&(1-b)}},
+{v:['A','B'],goal:'Output is 1 when A and B are the same.',t:function(a,b){return 1-(a^b)}},
+{v:['A','B','C'],goal:'Output is 1 when C is 1, or when A and B are both 1.',t:function(a,b,c){return c|(a&b)}},
+{v:['A','B','C'],goal:'Output is 1 when C is 1 and at least one of A or B is 1.',t:function(a,b,c){return c&(a|b)}},
+{v:['A','B','C'],goal:'Output is 1 when A, B, C contain an odd number of 1s (a parity check).',t:function(a,b,c){return (a+b+c)%2}}
+];
+var cur=0,sel;
+var $=function(i){return document.getElementById(i)};
+function opts(vars){var o=[];vars.forEach(function(x){o.push(x);o.push('NOT '+x)});return o}
+function val(name,env){return name.indexOf('NOT ')===0?1-env[name.slice(4)]:env[name]}
+function mk(opts,id,label){var s=document.createElement('select');s.id=id;s.setAttribute('aria-label',label);opts.forEach(function(o){var e=document.createElement('option');e.textContent=o;s.appendChild(e)});s.addEventListener('change',draw);return s}
+function build(){
+var lv=L[cur],ex=$('expr');ex.innerHTML='';
+var o=opts(lv.v),g=Object.keys(G);
+ex.appendChild(document.createTextNode('( '));
+ex.appendChild(mk(o,'x','first input'));
+ex.appendChild(mk(g,'g1','first gate'));
+ex.appendChild(mk(o,'y','second input'));
+ex.appendChild(document.createTextNode(' ) '));
+ex.appendChild(mk(g,'g2','second gate'));
+ex.appendChild(mk(o,'z','third input'));
+$('lvl').textContent=cur+1;$('total').textContent=L.length;$('goal').textContent=lv.goal;
+$('next').hidden=true;$('msg').textContent='';draw();
+}
+function draw(){
+var lv=L[cur],n=lv.v.length,rows=1<<n,all=true,h='<table><tr>';
+lv.v.forEach(function(x){h+='<th>'+x+'</th>'});h+='<th>target</th><th>yours</th><th></th></tr>';
+for(var r=0;r<rows;r++){
+var env={},args=[];
+for(var i=0;i<n;i++){var b=(r>>(n-1-i))&1;env[lv.v[i]]=b;args.push(b)}
+var want=lv.t.apply(null,args);
+var got=G[$('g2').value](G[$('g1').value](val($('x').value,env),val($('y').value,env)),val($('z').value,env));
+var ok=want===got;if(!ok)all=false;
+h+='<tr class="'+(ok?'ok':'bad')+'">';args.forEach(function(a){h+='<td>'+a+'</td>'});
+h+='<td>'+want+'</td><td>'+got+'</td><td>'+(ok?'match':'differs')+'</td></tr>';
+}
+$('tbl').innerHTML=h+'</table>';
+if(all){$('msg').textContent=cur+1<L.length?'Solved. Every row matches.':'Solved the last level. Well done.';$('next').hidden=cur+1>=L.length}
+else{$('msg').textContent='Not yet: '+document.querySelectorAll('#tbl tr.bad').length+' row(s) differ.';$('next').hidden=true}
+}
+$('next').addEventListener('click',function(){cur++;build()});
+$('reset').addEventListener('click',build);
+build();
+})();
+</script>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
