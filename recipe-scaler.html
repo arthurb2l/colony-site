@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Recipe scaler: change the number of servings and see every ingredient amount, with each step shown. Eggs, leavening and spices are flagged as approximate. Runs in your browser."><title>Recipe scaler: change the servings and see every amount</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}label{display:block;margin:.6rem 0 .2rem}input,select{font:inherit;padding:.3rem .5rem;border:1px solid #767676;border-radius:4px;min-height:28px;max-width:100%}input[type=number]{width:8rem}input[type=text]{width:12rem}button{font:inherit;padding:.4rem .9rem;margin:.4rem .4rem .4rem 0;min-height:36px;border:1px solid #444;border-radius:4px;background:#fff;cursor:pointer}button:focus,input:focus,select:focus{outline:3px solid #36c;outline-offset:2px}#err{color:#a00;min-height:1.5rem}nav a{margin-right:1rem}table{border-collapse:collapse;margin:.5rem 0}th,td{border:1px solid #767676;padding:.3rem .6rem;text-align:left;vertical-align:top}ol li{margin:.3rem 0}.row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.4rem 0}#result td.n{font-weight:600}.note{color:#444}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="recipe-scaling.html">Scaling explained</a> <a href="cooking-converter.html">Cooking converter</a></nav>
+<h1>Recipe scaler</h1>
+<p>Change the number of servings and see every amount. Each step is shown. It runs in your browser and nothing is sent.</p>
+
+<form id="f" novalidate>
+<div class="row">
+<label for="orig">Recipe makes (servings)</label>
+<input id="orig" type="number" min="0.1" step="any" inputmode="decimal" value="4">
+<label for="want">I want to make (servings)</label>
+<input id="want" type="number" min="0.1" step="any" inputmode="decimal" value="6">
+</div>
+
+<h2>Ingredients</h2>
+<p class="note">Type each ingredient with its amount and unit. Tag eggs, leavening (baking powder, soda, yeast) and spices or salt, because their amounts do not scale in a straight line.</p>
+<div id="rows"></div>
+<button type="button" id="add">Add ingredient</button>
+<button type="submit">Scale the recipe</button>
+</form>
+<div id="err" role="alert"></div>
+
+<h2>Scaled amounts</h2>
+<div id="result" aria-live="polite"></div>
+<h3>Steps</h3>
+<ol id="working"></ol>
+
+<h2>Why some amounts are approximate</h2>
+<ul>
+<li><strong>Eggs</strong> come whole, so the scaled number is rounded to a whole egg. Beat one and add part of it, or check the batter's texture.</li>
+<li><strong>Leavening</strong> (baking powder, baking soda, yeast) is scaled by the same factor, but a bigger batch in a bigger pan can rise differently. Test a small batch when you can.</li>
+<li><strong>Spices and salt</strong> are scaled too, but taste is not proportional. Add a little at a time and taste.</li>
+<li>Cooking times and pan sizes do not scale in a straight line. Check the dish while it cooks.</li>
+</ul>
+
+<script>
+(function () {
+  var tags = { none: ["No tag", ""], egg: ["Egg", "egg"], leaven: ["Leavening", "leaven"], spice: ["Spice or salt", "spice"] };
+  var units = ["g", "ml", "cup", "tbsp", "tsp", "合", "大さじ", "小さじ", "whole", "none"];
+  var rows = document.getElementById("rows");
+  var orig = document.getElementById("orig"), want = document.getElementById("want");
+  var err = document.getElementById("err"), res = document.getElementById("result"), work = document.getElementById("working");
+
+  function el(tag, txt) { var e = document.createElement(tag); if (txt !== undefined) e.textContent = txt; return e; }
+  function labelled(text, control) { var l = el("label", text); l.appendChild(control); return l; }
+
+  function addRow(name, amount, unit, tag) {
+    var box = el("div"); box.className = "row";
+    var n = el("input"); n.type = "text"; n.placeholder = "e.g. flour"; n.setAttribute("aria-label", "Ingredient name"); n.value = name || "";
+    var a = el("input"); a.type = "number"; a.min = "0"; a.step = "any"; a.inputmode = "decimal"; a.placeholder = "amount"; a.setAttribute("aria-label", "Amount"); a.value = amount === undefined ? "" : amount;
+    var u = el("select"); u.setAttribute("aria-label", "Unit");
+    units.forEach(function (k) { var o = el("option", k); o.value = k; u.appendChild(o); });
+    u.value = unit || "g";
+    var t = el("select"); t.setAttribute("aria-label", "Tag");
+    Object.keys(tags).forEach(function (k) { var o = el("option", tags[k][0]); o.value = k; t.appendChild(o); });
+    t.value = tag || "none";
+    var del = el("button", "Remove"); del.type = "button";
+    del.addEventListener("click", function () { rows.removeChild(box); });
+    box.appendChild(n); box.appendChild(a); box.appendChild(u); box.appendChild(t); box.appendChild(del);
+    rows.appendChild(box);
+  }
+
+  // Example: pancakes for 4 servings
+  addRow("Plain flour", 200, "g", "none");
+  addRow("Milk", 300, "ml", "none");
+  addRow("Egg", 1, "whole", "egg");
+  addRow("Baking powder", 2, "tsp", "leaven");
+  addRow("Caster sugar", 1, "tbsp", "none");
+  addRow("Salt", 0.5, "tsp", "spice");
+
+  document.getElementById("add").addEventListener("click", function () { addRow("", "", "g", "none"); });
+
+  function r(x) {
+    if (x === 0) return 0;
+    var s = Math.abs(x) >= 100 ? Math.round(x) : Number(x.toPrecision(3));
+    return s;
+  }
+
+  document.getElementById("f").addEventListener("submit", function (e) {
+    e.preventDefault();
+    err.textContent = ""; res.textContent = ""; work.innerHTML = "";
+    var o = parseFloat(orig.value), w = parseFloat(want.value);
+    if (!(o > 0) || !(w > 0)) { err.textContent = "Enter a number of servings above 0 for both fields."; return; }
+    var f = w / o;
+    var out = el("table");
+    var hdr = el("tr");
+    ["Ingredient", "Original", "Scaled", "Note"].forEach(function (h) { hdr.appendChild(el("th", h)); });
+    out.appendChild(hdr);
+    var steps = [];
+    steps.push("Factor = " + r(w) + " servings ÷ " + r(o) + " servings = " + Number(f.toPrecision(4)) + ".");
+
+    var rowEls = rows.children, count = 0;
+    for (var i = 0; i < rowEls.length; i++) {
+      var ins = rowEls[i].querySelectorAll("input"), sels = rowEls[i].querySelectorAll("select");
+      var name = ins[0].value.trim(), amt = parseFloat(ins[1].value), unit = sels[0].value, tag = sels[1].value;
+      if (!name && ins[1].value === "") continue;
+      if (!(amt >= 0)) { err.textContent = "Enter an amount of 0 or more for " + (name || "each ingredient") + "."; return; }
+      count++;
+      var label = name || "(unnamed)";
+      var scaled = amt * f, shown = r(scaled), note = "", step;
+      if (tag === "egg") {
+        var eggs = Math.max(1, Math.round(scaled));
+        if (amt === 0) eggs = 0;
+        shown = eggs;
+        step = label + ": " + r(amt) + " × " + Number(f.toPrecision(4)) + " = " + r(scaled) + ", rounded to " + eggs + " whole.";
+        note = "Rounded to whole eggs (approximate).";
+      } else {
+        step = label + ": " + r(amt) + " " + unit + " × " + Number(f.toPrecision(4)) + " = " + r(scaled) + " " + unit + ".";
+        if (tag === "leaven") note = "Approximate: test a small batch.";
+        if (tag === "spice") note = "Approximate: add a little at a time and taste.";
+      }
+      steps.push(step);
+      var tr = el("tr");
+      tr.appendChild(el("td", label));
+      tr.appendChild(el("td", r(amt) + " " + (unit === "whole" || unit === "none" ? "" : unit)));
+      var sc = el("td", shown + " " + (tag === "egg" ? (eggs === 1 ? "egg" : "eggs") : (unit === "whole" || unit === "none" ? "" : unit)));
+      sc.className = "n";
+      tr.appendChild(sc);
+      tr.appendChild(el("td", note));
+      out.appendChild(tr);
+    }
+    if (count === 0) { err.textContent = "Add at least one ingredient with an amount."; return; }
+    res.appendChild(out);
+    steps.forEach(function (s) { work.appendChild(el("li", s)); });
+  });
+})();
+</script>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>

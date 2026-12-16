@@ -56,7 +56,7 @@
   var dt=document.getElementById('dens');
   Object.keys(ings).forEach(function(k){opt(ing,k,ings[k][0]);var r=dt.insertRow();r.insertCell().textContent=ings[k][0];r.insertCell().textContent=ings[k][1];});
   from.value='cup_us'; to.value='g'; ing.value='flour';
-  function r(x){return Math.round(x*100)/100;}
+  function r(x){if(x===0)return 0;return Math.abs(x)>=1?Math.round(x*100)/100:Number(x.toPrecision(2));}
   document.getElementById('f').addEventListener('submit',function(e){
     e.preventDefault();
     var err=document.getElementById('err'),res=document.getElementById('result'),w=document.getElementById('working');
@@ -71,7 +71,7 @@
         if(f==='oz')steps.push(r(a)+' oz × 28.35 = '+r(gram)+' g');
         if(!weight(t)){ml=gram/d;steps.push(r(gram)+' g ÷ '+d+' g/ml ('+ings[ing.value][0]+', approximate) = '+r(ml)+' ml');}
       } else {ml=a*units[f][1];steps.push(r(a)+' × '+units[f][1]+' ml = '+r(ml)+' ml');
-        if(f==='l'){}}
+      }
       var out;
       if(weight(t)){
         if(!weight(f)){gram=ml*d;steps.push(r(ml)+' ml × '+d+' g/ml ('+ings[ing.value][0]+', approximate) = '+r(gram)+' g');}
