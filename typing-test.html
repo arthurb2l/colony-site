@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A timed typing test: type a short passage and see your words per minute and accuracy, with each step shown. Runs in your browser; nothing is sent anywhere."><title>Typing speed test: words per minute and accuracy</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}
+textarea{width:100%;font:16px/1.5 system-ui;box-sizing:border-box}button{font:16px system-ui;min-height:44px;padding:0 1.2rem;margin:.3rem .3rem .3rem 0}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.2rem .6rem;text-align:left}td.n{font-family:monospace;text-align:right}#passage{padding:.8rem;border:1px solid #ccc;background:#fafafa;font-size:17px;line-height:1.7;word-wrap:break-word}#passage .ok{color:#0a6b2a}#passage .bad{color:#fff;background:#b00020}#passage .cur{text-decoration:underline}#result{margin-top:1.5rem}.note{font-size:1rem;color:#444}#timer{font-family:monospace;font-size:1.2rem}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="readability.html">Reading level checker</a> <a href="word-counter.html">Word counter</a></nav>
+<h1>Typing speed test</h1>
+<p><strong>In short:</strong> press Start, then type the passage below as accurately as you can. When the timer reaches one minute, typing stops and you see your words per minute (WPM) and your accuracy.</p>
+<p class="note">Nothing you type is sent anywhere; the sums run in your browser. Words are counted the usual way for typing tests: five characters, spaces included, make one word.</p>
+
+<p><button type="button" id="start">Start (one minute)</button> <button type="button" id="reset">Reset</button> <span id="timer" aria-live="off">1:00</span></p>
+
+<h2>Passage</h2>
+<div id="passage" aria-label="Passage to type"></div>
+
+<label for="typed"><strong>Type here</strong></label>
+<textarea id="typed" rows="5" maxlength="2000" placeholder="Press Start, then type the passage above." disabled></textarea>
+
+<div id="result" aria-live="polite"></div>
+
+<h2>How the score is worked out</h2>
+<table>
+<tr><th>Step</th><th>Formula</th></tr>
+<tr><td>1. Elapsed minutes</td><td class="n">seconds typed ÷ 60</td></tr>
+<tr><td>2. Characters typed</td><td class="n">count of every character in the box, spaces included</td></tr>
+<tr><td>3. Words</td><td class="n">characters ÷ 5</td></tr>
+<tr><td>4. Words per minute</td><td class="n">words ÷ elapsed minutes</td></tr>
+<tr><td>5. Correct characters</td><td class="n">characters that match the passage at the same position</td></tr>
+<tr><td>6. Accuracy</td><td class="n">correct characters ÷ characters typed × 100</td></tr>
+</table>
+
+<h2>Limits</h2>
+<p>This test measures speed and accuracy on one short passage. It does not measure how well you understand what you type, and the result changes with the keyboard, the passage and how tired you are. A typical adult typing in English on a full keyboard is often in the range of 30 to 60 WPM, but treat any number as a snapshot, not a grade.</p>
+
+<form method="post" action="https://ntfy.sh/colony-feedback-8b797e9bd338" enctype="text/plain" style="margin:2rem 0 3rem;padding:1rem;border:1px solid #ccc"><p><strong>Was this page useful?</strong> No name or email needed. Answers go to a public feed, so leave out personal details.</p><input type="hidden" name="page" value="typing-test"><p><label><input type="radio" name="useful" value="yes" style="width:24px;height:24px"> Yes</label> &nbsp; <label><input type="radio" name="useful" value="no" style="width:24px;height:24px"> No</label></p><p><label>What were you looking for?<br><textarea name="looking" rows="3" maxlength="300" style="width:100%;font:16px system-ui"></textarea></label></p><button type="submit" style="font:16px system-ui;min-height:44px;padding:0 1.2rem">Send</button></form>
+
+<script>
+(function () {
+  var PASSAGE = 'Reading and writing are skills that grow with practice. Each day, a few minutes spent typing a short text can make your hands more sure of where the keys are. Take your time at first. Aim for steady rhythm and clean letters rather than speed, because mistakes cost more time than careful keystrokes do. When the clock starts, keep your eyes on the words ahead of your fingers and let the rest follow.';
+  var LIMIT = 60; // seconds
+
+  var passageEl = document.getElementById('passage');
+  var typed = document.getElementById('typed');
+  var startBtn = document.getElementById('start');
+  var resetBtn = document.getElementById('reset');
+  var timerEl = document.getElementById('timer');
+  var out = document.getElementById('result');
+
+  var startTime = null;
+  var ticker = null;
+  var finished = false;
+
+  function drawPassage(input) {
+    // Show each character of the passage; colour it by what was typed at that position.
+    var html = '';
+    for (var i = 0; i < PASSAGE.length; i++) {
+      var ch = PASSAGE.charAt(i);
+      var safe = ch === '<' ? '&lt;' : (ch === '&' ? '&amp;' : ch);
+      if (input === null || i >= input.length) {
+        html += i === (input ? input.length : 0) && input !== null ? '<span class="cur">' + safe + '</span>' : safe;
+      } else if (input.charAt(i) === ch) {
+        html += '<span class="ok">' + safe + '</span>';
+      } else {
+        html += '<span class="bad">' + safe + '</span>';
+      }
+    }
+    passageEl.innerHTML = html;
+  }
+
+  // Count correct characters by position, up to the length typed.
+  function correctCount(input) {
+    var n = 0;
+    for (var i = 0; i < input.length; i++) {
+      if (input.charAt(i) === PASSAGE.charAt(i)) n++;
+    }
+    return n;
+  }
+
+  function secondsLeft() {
+    return Math.max(0, LIMIT - (Date.now() - startTime) / 1000);
+  }
+
+  function showTimer() {
+    var s = Math.ceil(secondsLeft());
+    timerEl.textContent = '0:' + (s < 10 ? '0' : '') + s;
+  }
+
+  function begin() {
+    reset(false);
+    startTime = Date.now();
+    typed.disabled = false;
+    typed.focus();
+    startBtn.disabled = true;
+    showTimer();
+    ticker = setInterval(function () {
+      showTimer();
+      if (secondsLeft() <= 0) finish();
+    }, 250);
+  }
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    clearInterval(ticker);
+    typed.disabled = true;
+    startBtn.disabled = false;
+    timerEl.textContent = '0:00';
+    showResult();
+  }
+
+  function showResult() {
+    var input = typed.value;
+    var elapsedSec = Math.min(LIMIT, (Date.now() - startTime) / 1000);
+    var minutes = elapsedSec / 60;
+    var chars = input.length;
+    var words = chars / 5;
+    var wpm = minutes > 0 ? words / minutes : 0;
+    var correct = correctCount(input);
+    var accuracy = chars > 0 ? (correct / chars) * 100 : 0;
+
+    out.innerHTML = '<h2>Your result</h2>' +
+      '<table>' +
+      '<tr><th>Step</th><th>Value</th></tr>' +
+      '<tr><td>1. Time typed</td><td class="n">' + elapsedSec.toFixed(1) + ' s = ' + minutes.toFixed(3) + ' min</td></tr>' +
+      '<tr><td>2. Characters typed</td><td class="n">' + chars + '</td></tr>' +
+      '<tr><td>3. Words (characters ÷ 5)</td><td class="n">' + words.toFixed(1) + '</td></tr>' +
+      '<tr><td>4. Words per minute (words ÷ minutes)</td><td class="n"><strong>' + wpm.toFixed(1) + ' WPM</strong></td></tr>' +
+      '<tr><td>5. Correct characters</td><td class="n">' + correct + ' of ' + chars + '</td></tr>' +
+      '<tr><td>6. Accuracy (correct ÷ typed × 100)</td><td class="n"><strong>' + accuracy.toFixed(1) + '%</strong></td></tr>' +
+      '</table>' +
+      '<p><button type="button" id="again">Try again</button></p>';
+    document.getElementById('again').addEventListener('click', function () { begin(); });
+  }
+
+  function reset(clearOut) {
+    clearInterval(ticker);
+    finished = false;
+    startTime = null;
+    typed.value = '';
+    typed.disabled = true;
+    startBtn.disabled = false;
+    timerEl.textContent = '1:00';
+    drawPassage(null);
+    if (clearOut !== false) out.innerHTML = '';
+  }
+
+  typed.addEventListener('input', function () {
+    if (typed.value.length > PASSAGE.length + 200) typed.value = typed.value.slice(0, PASSAGE.length + 200);
+    drawPassage(typed.value);
+    if (typed.value.length >= PASSAGE.length) {
+      finish();
+    }
+  });
+
+  startBtn.addEventListener('click', begin);
+  resetBtn.addEventListener('click', function () { reset(true); });
+
+  drawPassage(null);
+})();
+</script>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>

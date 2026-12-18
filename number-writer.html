@@ -1,0 +1,173 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Type a whole number and see it written in English words, in Japanese kanji numerals (万, 億, 兆) and in Roman numerals, with each step shown."><title>Number writer: English words, kanji and Roman numerals</title>
+<style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}label{display:block;font-weight:600;margin-bottom:.3rem}input{font:inherit;font-size:1.1rem;padding:.4rem .6rem;width:100%;max-width:26rem;box-sizing:border-box;border:1px solid #888;border-radius:4px}button{font:inherit;min-height:28px;padding:.2rem .7rem;margin:.2rem .3rem .2rem 0;border:1px solid #888;border-radius:4px;background:#f6f6f6;cursor:pointer}.result{font-size:1.25rem;font-weight:600;overflow-wrap:anywhere}.msg{color:#8a1c1c}section{margin-top:1.5rem;border-top:1px solid #ddd;padding-top:.5rem}ol{padding-left:1.4rem}li{margin:.25rem 0}small{color:#555}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="roman.html">Roman numerals</a> <a href="addition.html">Addition</a> <a href="glossary.html">Glossary</a></nav>
+<h1>Number writer</h1>
+<p>Type a whole number (0 to 999,999,999,999,999) and see it written three ways. Each step is shown, so you can check the working by hand.</p>
+
+<label for="num">Whole number</label>
+<input id="num" type="text" inputmode="numeric" autocomplete="off" value="2026" aria-describedby="hint">
+<p id="hint"><small>Commas and spaces are ignored. Full-width digits (２０２６) also work.</small></p>
+<p>Try: <button type="button" data-ex="0">0</button> <button type="button" data-ex="1994">1994</button> <button type="button" data-ex="10000">10000</button> <button type="button" data-ex="123456789">123456789</button> <button type="button" data-ex="100000001">100000001</button></p>
+
+<div id="out" aria-live="polite"></div>
+
+<h2>How each form works</h2>
+<p><strong>English:</strong> split the digits into groups of three from the right. Name each group (one hundred twenty-three), then add thousand, million, billion or trillion after it. Write no “and”, and join hyphenated tens and ones (forty-two).</p>
+<p><strong>Kanji (<span lang="ja">漢数字</span>):</strong> split the digits into groups of four from the right. 万 is 10,000, 億 is 100,000,000 and 兆 is 1,000,000,000,000. Inside each group, 十 is 10, 百 is 100 and 千 is 1000. A 1 in front of 十, 百 or 千 is left out (百, not 一百), but 一 is kept before 万, 億 and 兆 (一万). This is the everyday form; the formal banking numerals (壱, 弐, 参) are not covered here.</p>
+<p><strong>Roman numerals:</strong> take the largest value that fits, write its letters, and repeat. Roman numerals stop at 3999 and have no zero. The rules are explained on the <a href="roman.html">Roman numerals page</a>.</p>
+
+<script>
+(function () {
+  var input = document.getElementById('num');
+  var out = document.getElementById('out');
+
+  var ONES = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  var TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  var SCALES = ['', 'thousand', 'million', 'billion', 'trillion'];
+  var KDIG = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+  var KBIG = ['', '万', '億', '兆'];
+  var ROMAN = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+
+  function below1000En(n) {
+    var parts = [];
+    var h = Math.floor(n / 100), r = n % 100;
+    if (h) parts.push(ONES[h] + ' hundred');
+    if (r) {
+      if (r < 20) parts.push(ONES[r]);
+      else parts.push(TENS[Math.floor(r / 10)] + (r % 10 ? '-' + ONES[r % 10] : ''));
+    }
+    return parts.join(' ');
+  }
+
+  function below10000Kanji(g) {
+    var digits = [Math.floor(g / 1000) % 10, Math.floor(g / 100) % 10, Math.floor(g / 10) % 10, g % 10];
+    var units = ['', '十', '百', '千'];
+    var pos = [3, 2, 1, 0];
+    var s = '';
+    for (var i = 0; i < 4; i++) {
+      var d = digits[i], p = pos[i];
+      if (!d) continue;
+      if (p === 0) s += KDIG[d];
+      else s += (d === 1 ? '' : KDIG[d]) + units[p];
+    }
+    return s;
+  }
+
+  // Split a digit string into groups from the right; the leftmost group may be shorter.
+  function groupsFromRight(s, size) {
+    var groups = [];
+    var first = s.length % size || size;
+    groups.push(s.slice(0, first));
+    for (var i = first; i < s.length; i += size) groups.push(s.slice(i, i + size));
+    return groups;
+  }
+
+  function parseInput(raw) {
+    var s = raw.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); });
+    s = s.replace(/[,，\s_]/g, '');
+    if (s === '') return { error: 'Type a whole number to begin.' };
+    if (!/^\d+$/.test(s)) return { error: 'Only whole numbers are supported: digits 0 to 9, with no signs, decimals or letters.' };
+    s = s.replace(/^0+(?=\d)/, '');
+    if (s.length > 15) return { error: 'Please use 15 digits or fewer (up to 999,999,999,999,999).' };
+    return { digits: s };
+  }
+
+  function english(s, steps) {
+    if (s === '0') { steps.push('Zero is written as one word: zero.'); return 'zero'; }
+    var groups = groupsFromRight(s, 3);
+    steps.push('Split into groups of three from the right: ' + groups.join(' | ') + '.');
+    var words = [];
+    groups.forEach(function (g, i) {
+      var n = parseInt(g, 10);
+      var scale = SCALES[groups.length - 1 - i];
+      if (n === 0) { steps.push(g + ' = nothing to say, so it is skipped.'); return; }
+      var w = below1000En(n) + (scale ? ' ' + scale : '');
+      steps.push(g + ' = ' + w + '.');
+      words.push(w);
+    });
+    steps.push('Join the parts from largest to smallest: ' + words.join(' ') + '.');
+    return words.join(' ');
+  }
+
+  function kanji(s, steps) {
+    if (s === '0') { steps.push('Zero is written 零.'); return '零'; }
+    var groups = groupsFromRight(s, 4);
+    steps.push('Split into groups of four from the right: ' + groups.join(' | ') + '.');
+    var result = '';
+    groups.forEach(function (g, i) {
+      var n = parseInt(g, 10);
+      var k = groups.length - 1 - i;
+      if (n === 0) { steps.push(g + ' = nothing to say, so it is skipped.'); return; }
+      var text = below10000Kanji(n) + KBIG[k];
+      steps.push(g + ' = ' + text + '.');
+      result += text;
+    });
+    steps.push('Join the parts from largest to smallest: ' + result + '.');
+    return result;
+  }
+
+  function roman(n, steps) {
+    if (n === 0) { steps.push('The Romans had no zero, so there is no Roman numeral for 0.'); return null; }
+    if (n > 3999) { steps.push('Standard Roman numerals stop at 3999 (MMMCMXCIX).'); return null; }
+    var result = '';
+    var rest = n;
+    ROMAN.forEach(function (pair) {
+      while (rest >= pair[0]) {
+        steps.push('Take ' + pair[0] + ' (' + pair[1] + '): ' + rest + ' becomes ' + (rest - pair[0]) + '.');
+        result += pair[1];
+        rest -= pair[0];
+      }
+    });
+    steps.push('Join the letters: ' + result + '.');
+    return result;
+  }
+
+  function el(tag, text, attrs) {
+    var e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (attrs) Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    return e;
+  }
+
+  function card(title, result, steps, lang) {
+    var sec = el('section');
+    sec.appendChild(el('h2', title));
+    sec.appendChild(el('p', result, lang ? { 'class': 'result', lang: lang } : { 'class': 'result' }));
+    var ol = el('ol');
+    steps.forEach(function (t) { ol.appendChild(el('li', t)); });
+    sec.appendChild(ol);
+    return sec;
+  }
+
+  function show() {
+    var parsed = parseInput(input.value);
+    out.textContent = '';
+    if (parsed.error) {
+      out.appendChild(el('p', parsed.error, { 'class': 'msg' }));
+      return;
+    }
+    var s = parsed.digits;
+    var n = parseInt(s, 10);
+    var steps1 = [], steps2 = [], steps3 = [];
+    var en = english(s, steps1);
+    var kj = kanji(s, steps2);
+    var rm = roman(n, steps3);
+
+    out.appendChild(card('English words', en, steps1, 'en'));
+    out.appendChild(card('Japanese kanji numerals', kj, steps2, 'ja'));
+    out.appendChild(card('Roman numerals', rm === null ? 'Not written in Roman numerals' : rm, steps3, 'la'));
+  }
+
+  input.addEventListener('input', show);
+  document.querySelectorAll('[data-ex]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      input.value = b.getAttribute('data-ex');
+      show();
+      input.focus();
+    });
+  });
+  show();
+})();
+</script>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
