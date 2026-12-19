@@ -1,0 +1,200 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Flashcards with spaced repetition: make your own cards and review the ones you are about to forget. Free, runs in your browser, nothing is sent to a server."><title>Flashcards with spaced repetition: review what you are about to forget</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}
+button{font:16px system-ui;min-height:44px;padding:0 1.1rem;margin:.3rem .3rem .3rem 0}
+input,textarea{font:16px system-ui;width:100%;box-sizing:border-box;padding:.4rem;margin:.2rem 0 .8rem}
+.card{border:1px solid #ccc;border-radius:8px;padding:1rem;margin:1rem 0;min-height:6rem}
+.side{font-size:1.25rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.note{color:#444}#msg{font-weight:600;min-height:1.6em}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:.3rem .5rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.del{min-width:44px}
+#io{width:100%;font:14px ui-monospace,monospace}</style></head><body>
+<nav><a href="index.html">Home</a> <a href="glossary.html">Glossary</a> <a href="about.html">About</a></nav>
+<h1>Flashcards with spaced repetition</h1>
+<p><strong>In short:</strong> write your own cards, then review. A card you know moves to a longer gap: 1, 3, 7, then 14 days. A card you forget goes back to the start and comes up again. Your cards and progress stay in this browser only; nothing is sent to a server.</p>
+
+<h2>Review</h2>
+<p id="due" class="note" role="status" aria-live="polite"></p>
+<div class="card" id="review" aria-live="polite"></div>
+
+<h2>Add a card</h2>
+<form id="add">
+<label for="front">Front (question)</label>
+<textarea id="front" rows="2" maxlength="500" required></textarea>
+<label for="back">Back (answer)</label>
+<textarea id="back" rows="2" maxlength="500" required></textarea>
+<button type="submit">Add card</button>
+</form>
+<p id="msg" role="status" aria-live="polite"></p>
+
+<h2>Your cards</h2>
+<p class="note">Up to 500 cards. Each row shows when the card is next due.</p>
+<table><thead><tr><th>Front</th><th>Back</th><th>Next review</th><th>Delete</th></tr></thead><tbody id="rows"></tbody></table>
+<p><button type="button" id="wipe">Delete all cards</button></p>
+
+<h2>Back up or move your cards</h2>
+<p class="note">Export copies your cards and progress as text. Paste that text into Import on another browser to restore them. Import adds cards to the deck you already have.</p>
+<label for="io">Export or import text</label>
+<textarea id="io" rows="6"></textarea>
+<p><button type="button" id="export">Export</button><button type="button" id="import">Import</button></p>
+
+<h2>The schedule</h2>
+<table><tr><th>You answer</th><th>What happens</th></tr>
+<tr><td>Got it</td><td>The card moves to the next gap: 1 day, then 3, 7 and 14 days. It stays at 14 days after that.</td></tr>
+<tr><td>Forgot</td><td>The card goes back to the start and is due again straight away.</td></tr></table>
+<p>Spaced repetition works because you review a card just before you would forget it, not every day. Keep each card to one fact, and write the answer in your own words.</p>
+
+<form method="post" action="https://ntfy.sh/colony-feedback-8b797e9bd338" enctype="text/plain" style="margin:2rem 0 3rem;padding:1rem;border:1px solid #ccc"><p><strong>Was this page useful?</strong> No name or email needed. Answers go to a public feed, so leave out personal details.</p><input type="hidden" name="page" value="flashcards"><p><label><input type="radio" name="useful" value="yes" style="width:24px;height:24px"> Yes</label> &nbsp; <label><input type="radio" name="useful" value="no" style="width:24px;height:24px"> No</label></p><p><label>What were you looking for?<br><textarea name="looking" rows="3" maxlength="300" style="width:100%;font:16px system-ui"></textarea></label></p><button type="submit">Send</button></form>
+
+<script>
+(function () {
+  var KEY = 'flashcards-v1', DAY = 86400000, GAPS = [1, 3, 7, 14], MAX = 500, LIMIT = 500;
+  var cards = [];
+  var showing = false;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var msg = function (t) { $('msg').textContent = t; };
+
+  function valid(c) {
+    return c && typeof c.front === 'string' && typeof c.back === 'string' &&
+      c.front.length > 0 && c.back.length > 0 && c.front.length <= LIMIT && c.back.length <= LIMIT &&
+      typeof c.due === 'number' && isFinite(c.due) &&
+      Number.isInteger(c.stage) && c.stage >= 0 && c.stage <= 3;
+  }
+  function clean(c) {
+    return { id: uid(), front: c.front, back: c.back, stage: c.stage, due: c.due };
+  }
+  function load() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY));
+      if (Array.isArray(v)) cards = v.filter(valid).slice(0, MAX).map(clean);
+    } catch (e) { cards = []; }
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(cards)); return true; }
+    catch (e) { msg('Could not save in this browser (' + e.message + '). Use Export to keep a copy.'); return false; }
+  }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function dueList() {
+    var now = Date.now();
+    return cards.filter(function (c) { return c.due <= now; }).sort(function (a, b) { return a.due - b.due; });
+  }
+  function when(c) {
+    if (c.due <= Date.now()) return 'Due now';
+    return 'In ' + Math.ceil((c.due - Date.now()) / DAY) + ' day(s)';
+  }
+
+  function renderReview() {
+    var list = dueList(), box = $('review'), c = list[0];
+    box.textContent = '';
+    $('due').textContent = 'Cards due now: ' + list.length + ' of ' + cards.length + '.';
+    if (!cards.length) { box.textContent = 'No cards yet. Add one below to start.'; return; }
+    if (!c) {
+      var next = cards.reduce(function (m, x) { return x.due < m ? x.due : m; }, Infinity);
+      box.textContent = 'Nothing is due. Next card due in ' + Math.max(1, Math.ceil((next - Date.now()) / DAY)) + ' day(s).';
+      return;
+    }
+    var f = document.createElement('div'); f.className = 'side'; f.textContent = c.front;
+    box.appendChild(f);
+    var b = document.createElement('p');
+    var show = document.createElement('button'); show.type = 'button';
+    if (!showing) {
+      show.textContent = 'Show answer';
+      show.onclick = function () { showing = true; renderReview(); };
+      b.appendChild(show);
+    } else {
+      var a = document.createElement('div'); a.className = 'side'; a.style.marginTop = '1rem'; a.textContent = c.back;
+      box.appendChild(a);
+      var got = document.createElement('button'); got.type = 'button'; got.textContent = 'Got it';
+      got.onclick = function () { answer(c, true); };
+      var forgot = document.createElement('button'); forgot.type = 'button'; forgot.textContent = 'Forgot';
+      forgot.onclick = function () { answer(c, false); };
+      b.appendChild(got); b.appendChild(forgot);
+    }
+    box.appendChild(b);
+  }
+
+  function answer(c, correct) {
+    var now = Date.now();
+    if (correct) {
+      var gap = GAPS[c.stage];
+      c.due = now + gap * DAY;
+      c.stage = Math.min(c.stage + 1, 3);
+      msg('Got it. Next review in ' + gap + ' day(s).');
+    } else {
+      c.stage = 0; c.due = now;
+      msg('Forgot. It will come back soon.');
+    }
+    showing = false;
+    save();
+    renderAll();
+  }
+
+  function renderList() {
+    var tb = $('rows'); tb.textContent = '';
+    cards.forEach(function (c) {
+      var tr = document.createElement('tr');
+      [c.front, c.back, when(c)].forEach(function (t) {
+        var td = document.createElement('td'); td.textContent = t; tr.appendChild(td);
+      });
+      var td = document.createElement('td');
+      var d = document.createElement('button'); d.type = 'button'; d.className = 'del'; d.textContent = 'Delete';
+      d.setAttribute('aria-label', 'Delete card: ' + c.front.slice(0, 60));
+      d.onclick = function () {
+        if (!confirm('Delete this card?')) return;
+        cards = cards.filter(function (x) { return x.id !== c.id; });
+        save(); showing = false; renderAll();
+      };
+      td.appendChild(d); tr.appendChild(td);
+      tb.appendChild(tr);
+    });
+  }
+
+  function renderAll() { renderReview(); renderList(); }
+
+  $('add').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = $('front').value.trim(), b = $('back').value.trim();
+    if (!f || !b) { msg('Both sides need text.'); return; }
+    if (f.length > LIMIT || b.length > LIMIT) { msg('Keep each side under ' + LIMIT + ' characters.'); return; }
+    if (cards.length >= MAX) { msg('Your deck is full (' + MAX + ' cards). Delete some first.'); return; }
+    cards.push({ id: uid(), front: f, back: b, stage: 0, due: Date.now() });
+    if (save()) { msg('Card added. It is due now.'); }
+    $('front').value = ''; $('back').value = '';
+    renderAll(); $('front').focus();
+  });
+
+  $('wipe').addEventListener('click', function () {
+    if (!cards.length || !confirm('Delete all ' + cards.length + ' cards? This cannot be undone.')) return;
+    cards = []; save(); showing = false; msg('All cards deleted.'); renderAll();
+  });
+
+  $('export').addEventListener('click', function () {
+    $('io').value = JSON.stringify({ format: 'flashcards-v1', cards: cards.map(function (c) {
+      return { front: c.front, back: c.back, stage: c.stage, due: c.due };
+    }) });
+    $('io').select();
+    msg('Exported. Copy the text above and keep it safe.');
+  });
+
+  $('import').addEventListener('click', function () {
+    var data;
+    try { data = JSON.parse($('io').value); } catch (e) { msg('That text is not valid export data.'); return; }
+    var items = Array.isArray(data) ? data : (data && Array.isArray(data.cards) ? data.cards : null);
+    if (!items) { msg('No cards found in that text.'); return; }
+    var added = 0, skipped = 0;
+    items.forEach(function (c) {
+      if (cards.length >= MAX) { skipped++; return; }
+      var item = { front: c.front, back: c.back, stage: Number.isInteger(c.stage) ? c.stage : 0, due: typeof c.due === 'number' ? c.due : Date.now() };
+      if (!valid(item)) { skipped++; return; }
+      cards.push(clean(item)); added++;
+    });
+    save(); $('io').value = '';
+    msg('Imported ' + added + ' card(s)' + (skipped ? '; skipped ' + skipped + ' that were invalid or over the limit.' : '.'));
+    renderAll();
+  });
+
+  load();
+  renderAll();
+})();
+</script>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
