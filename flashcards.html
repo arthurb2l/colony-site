@@ -5,6 +5,16 @@ input,textarea{font:16px system-ui;width:100%;box-sizing:border-box;padding:.4re
 .card{border:1px solid #ccc;border-radius:8px;padding:1rem;margin:1rem 0;min-height:6rem}
 .side{font-size:1.25rem;white-space:pre-wrap;overflow-wrap:anywhere}
 .note{color:#444}#msg{font-weight:600;min-height:1.6em}
+nav{display:flex;flex-wrap:wrap;gap:1.2rem;padding:.6rem 0;margin-bottom:1rem;border-bottom:1px solid #ddd}
+nav a{color:#222;text-decoration:none;font-weight:500;padding:.2rem 0;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus-visible{border-bottom-color:#2563eb;outline:none}
+input,textarea{border:1px solid #bbb;border-radius:6px;padding:.5rem .6rem}
+textarea:focus,input:focus,button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+#add button,#export,.primary{background:#2563eb;color:#fff;border:0;border-radius:6px;cursor:pointer}
+#add button:hover,#export:hover{background:#1d4ed8}
+.card{border-radius:10px;background:#fafafa}
+.empty{text-align:center;padding:1.5rem 0;color:#444}
+.empty button{background:#2563eb;color:#fff;border:0;border-radius:6px;cursor:pointer}
 table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:.3rem .5rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .del{min-width:44px}
 #io{width:100%;font:14px ui-monospace,monospace}</style></head><body>
@@ -87,7 +97,14 @@ table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:.3
     var list = dueList(), box = $('review'), c = list[0];
     box.textContent = '';
     $('due').textContent = 'Cards due now: ' + list.length + ' of ' + cards.length + '.';
-    if (!cards.length) { box.textContent = 'No cards yet. Add one below to start.'; return; }
+    if (!cards.length) {
+      var empty = document.createElement('div'); empty.className = 'empty';
+      var txt = document.createElement('p'); txt.textContent = 'No cards yet. Write a question and its answer to start.';
+      var go = document.createElement('button'); go.type = 'button'; go.textContent = 'Add a card';
+      go.addEventListener('click', function () { $('front').focus(); });
+      empty.appendChild(txt); empty.appendChild(go); box.appendChild(empty);
+      return;
+    }
     if (!c) {
       var next = cards.reduce(function (m, x) { return x.due < m ? x.due : m; }, Infinity);
       box.textContent = 'Nothing is due. Next card due in ' + Math.max(1, Math.ceil((next - Date.now()) / DAY)) + ' day(s).';
@@ -183,6 +200,7 @@ table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:.3
     if (!items) { msg('No cards found in that text.'); return; }
     var added = 0, skipped = 0;
     items.forEach(function (c) {
+      if (!c || typeof c !== 'object') { skipped++; return; }
       if (cards.length >= MAX) { skipped++; return; }
       var item = { front: c.front, back: c.back, stage: Number.isInteger(c.stage) ? c.stage : 0, due: typeof c.due === 'number' ? c.due : Date.now() };
       if (!valid(item)) { skipped++; return; }
