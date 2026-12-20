@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="A live wave tank you can change: send waves through one to five slits and watch the interference pattern form. The measured pattern is drawn next to the prediction from Huygens' wavelets."><title>Double-slit wave lab: watch interference form, live</title><meta name="theme-color" content="#0b1020"><link rel="stylesheet" href="lib/slits.css"></head><body>
-<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a href="index.html">Home</a><a href="slits.html" aria-current="page">Slit lab</a><a href="earth-drum.html">Earth drum</a><a href="beam-relay.html">Beam relay</a><a href="golden-ratio.html">Golden ratio</a></div></nav>
+<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a class="home" href="index.html">Home</a><a href="slits.html" aria-current="page">Slit lab</a><a href="earth-drum.html">Earth drum</a><a href="beam-relay.html">Beam relay</a><a href="golden-ratio.html">Golden ratio</a></div></nav>
 <main>
 <header class="hero">
 <p class="kicker">Wave lab · live simulation</p>
@@ -15,7 +15,7 @@
 <div class="tankbox"><canvas id="tank" role="img" aria-label="Live simulation: waves from the left pass through slits in a wall and spread out toward a dashed screen line on the right"></canvas></div>
 <div class="profbox"><canvas id="prof" role="img" aria-label="Energy arriving along the screen line: measured (blue fill) and predicted (orange line), lined up with the tank"></canvas></div>
 </div>
-<div class="key"><span><i class="k-meas"></i>measured on the dashed line</span><span><i class="k-pred"></i>predicted</span></div>
+<div class="key"><span><i class="k-meas"></i>measured on the dashed line</span><span><i class="k-pred"></i>predicted</span><span class="kunits">Lengths in grid cells · tank 300 × 200</span></div>
 </div>
 
 <div class="panel">
@@ -27,7 +27,7 @@
 <label class="sl">Slit width <output id="widthv"></output><input type="range" id="width" min="2" max="40" value="8"></label>
 <label class="sl" id="gapbox">Slit separation <output id="gapv"></output><input type="range" id="gap" min="16" max="60" value="36"></label>
 <div class="grp">
-<p class="lbl" id="view-l">Show</p>
+<p class="lbl vlbl" id="view-l">Show</p>
 <div class="seg two" role="group" aria-labelledby="view-l"><button data-view="waves" aria-pressed="true">Waves</button><button data-view="bright" aria-pressed="false">Brightness</button></div>
 </div>
 <div class="row"><button id="pause" aria-pressed="false">Pause</button><button id="restart">Restart</button></div>
