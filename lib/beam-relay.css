@@ -7,7 +7,7 @@ a{color:var(--blue)}
 .brand{font-weight:800;letter-spacing:.02em;color:var(--txt);text-decoration:none;display:flex;align-items:center;gap:.5rem}
 .brand i{width:12px;height:12px;border-radius:50%;background:var(--beam);box-shadow:0 0 12px 3px var(--beam)}
 .top nav{display:flex;flex-wrap:wrap;gap:.4rem}
-@media(max-width:600px){.top nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.top nav a{flex:none;padding:.2rem .6rem;font-size:15px;min-height:32px}}
+@media(max-width:600px){.top nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:1.5rem}.top nav a{flex:none;padding:.2rem .6rem;font-size:15px;min-height:32px}}
 .top nav a{color:var(--txt);background:var(--panel);text-decoration:none;padding:.35rem .8rem;border:1px solid var(--line);border-radius:99px;min-height:36px;display:inline-flex;align-items:center}
 .top nav a:hover{color:var(--txt);border-color:var(--mute)}
 h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.05;margin:.6rem 0 .5rem;background:linear-gradient(90deg,#fff,#ff8a8a 55%,#ffd54a);-webkit-background-clip:text;background-clip:text;color:#fff;-webkit-text-fill-color:transparent}
