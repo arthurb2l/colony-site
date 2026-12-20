@@ -1,110 +1,39 @@
-<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Beam relay: a free mirror puzzle. Place mirrors so the light beam reaches the target, and learn the law of reflection (angle in equals angle out). Ten levels, runs in your browser."><title>Beam relay: a mirror puzzle that teaches reflection</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}
-button{font:16px system-ui;min-height:44px;padding:0 1.1rem;margin:.3rem .3rem .3rem 0}svg{width:100%;max-width:490px;height:auto;display:block;background:#10151f;border-radius:6px;touch-action:manipulation}.cell{fill:#1b2333;stroke:#3a4660;stroke-width:1;cursor:pointer}.cell:focus{stroke:#ffd54a;stroke-width:3;outline:none}.wall{fill:#6b7280}.fix{stroke:#cfd8e6;stroke-width:5;stroke-linecap:round}.mir{stroke:#ffd54a;stroke-width:5;stroke-linecap:round}.beam{fill:none;stroke:#ff5a5a;stroke-width:4;stroke-linejoin:round}.tgt{fill:none;stroke:#5ee08a;stroke-width:4}.tgtd{fill:#5ee08a}.src{fill:#ff5a5a}#msg{font-weight:600;min-height:1.6em}.note{color:#444}td,th{border:1px solid #ccc;padding:.2rem .6rem;text-align:left}table{border-collapse:collapse}</style></head><body>
-<nav><a href="index.html">Home</a> <a href="transformations.html">Transformations</a> <a href="angles.html">Angles</a> <a href="symmetry.html">Symmetry</a></nav>
-<h1>Beam relay: aim the light with mirrors</h1>
-<p><strong>In short:</strong> a red beam leaves the red dot and travels in a straight line. Tap a square to place a mirror, tap again to flip it, and tap a third time to remove it. Make the beam reach the green target using no more mirrors than the limit.</p>
-<h2 id="lvl">Level 1</h2>
-<p id="info" class="note"></p>
-<svg id="board" viewBox="0 0 490 490" role="group" aria-label="Puzzle board"></svg>
-<p id="msg" role="status" aria-live="polite"></p>
-<p><button type="button" id="prev">Previous level</button><button type="button" id="clear">Clear mirrors</button><button type="button" id="next">Next level</button></p>
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b14">
+<meta name="description" content="Beam relay: an original light-and-mirror puzzle game. 18 levels, a beam splitter, a built-in hint, and a puzzle maker that checks your design is solvable and gives you a link to share. Free, runs in your browser."><title>Beam relay: a mirror puzzle you can solve, build and share</title>
+<link rel="stylesheet" href="lib/beam-relay.css"></head><body>
+<div class="wrap">
+<header class="top"><a class="brand" href="beam-relay.html"><i></i>Beam relay</a><nav aria-label="Site"><a href="index.html">Home</a><a href="transformations.html">Transformations</a><a href="angles.html">Angles</a><a href="symmetry.html">Symmetry</a></nav></header>
+<main>
+<h1>Aim the light.<br>Build your own puzzle.</h1>
+<p class="lead">Place mirrors so the red beam lights every green target. Solve 18 levels, then design a puzzle of your own: the game proves it can be solved and gives you a link to send a friend.</p>
+<div class="tabs" role="group" aria-label="Mode"><button type="button" id="tabplay" aria-pressed="true">Play</button><button type="button" id="tabmake" aria-pressed="false">Make a puzzle</button></div>
+<ul class="chips" id="chips" aria-label="Levels"></ul>
+<div class="stage">
+<div class="boardbox"><svg id="board" viewBox="0 0 490 490" role="group" aria-label="Puzzle board. Use arrow keys to move, Enter to place or change."></svg></div>
+<div class="side">
+<h2 class="lvlname" id="lvlname" style="margin:0;font-size:1.4rem">Level 1</h2>
+<div class="pips" id="pips" aria-live="polite"></div>
+<p class="tgtinfo" id="tgtinfo"></p>
+<p class="msg" id="msg" role="status" aria-live="polite"></p>
+<div class="btnrow" id="playbtns"><button type="button" class="btn" id="prev">Previous</button><button type="button" class="btn" id="hint">Hint</button><button type="button" class="btn" id="clear">Clear</button><button type="button" class="btn go" id="next">Next level</button></div>
+<div id="maketools" class="hide">
+<div class="tools" role="group" aria-label="Tools"><button type="button" class="btn" data-tool="mf" aria-pressed="true">/ mirror</button><button type="button" class="btn" data-tool="mb" aria-pressed="false">\ mirror</button><button type="button" class="btn" data-tool="wall" aria-pressed="false">Wall</button><button type="button" class="btn" data-tool="split" aria-pressed="false">Splitter</button><button type="button" class="btn" data-tool="tgt" aria-pressed="false">Target</button><button type="button" class="btn" data-tool="src" aria-pressed="false">Move source</button><button type="button" class="btn" data-tool="erase" aria-pressed="false">Erase</button></div>
+<p class="btnrow" style="margin-top:.6rem"><button type="button" class="btn" id="srcdir">Turn source</button><button type="button" class="btn" id="limdn" aria-label="Fewer mirrors">&minus;</button><button type="button" class="btn" id="limup" aria-label="More mirrors">+</button><button type="button" class="btn go" id="check">Check it</button></p>
+<div id="share" class="sharebox hide"><input type="text" id="sharelink" readonly aria-label="Share link"><button type="button" class="btn" id="copy">Copy link</button></div>
+</div>
+</div></div>
 
-<h2>The rule: angle in equals angle out</h2>
-<p>When light hits a flat mirror, it leaves at the same angle to the mirror as it arrived. In this game the beam travels along rows and columns and mirrors sit at 45&deg;, so every bounce turns the beam by exactly 90&deg;.</p>
-<table>
-<tr><th>Mirror</th><th>Beam going</th><th>Beam turns to go</th></tr>
-<tr><td>/</td><td>right</td><td>up</td></tr>
-<tr><td>/</td><td>up</td><td>right</td></tr>
-<tr><td>/</td><td>left</td><td>down</td></tr>
-<tr><td>/</td><td>down</td><td>left</td></tr>
-<tr><td>\</td><td>right</td><td>down</td></tr>
-<tr><td>\</td><td>down</td><td>right</td></tr>
-<tr><td>\</td><td>left</td><td>up</td></tr>
-<tr><td>\</td><td>up</td><td>left</td></tr>
-</table>
-<p>Grey blocks stop the beam. White mirrors are fixed and cannot be moved. The beam also stops when it leaves the board. If you are stuck, trace the beam backwards from the target: which way must it be travelling when it arrives?</p>
-<p>For turning and flipping shapes on a grid, see <a href="transformations.html">transformations</a>. For lines of reflection, see <a href="symmetry.html">symmetry</a>.</p>
-<p class="note">All ten levels were checked with a search program: each can be solved with exactly the mirror limit shown, and none is already solved with no mirrors. Nothing is sent anywhere while you play.</p>
-
-<form method="post" action="https://ntfy.sh/colony-feedback-8b797e9bd338" enctype="text/plain" style="margin:2rem 0 3rem;padding:1rem;border:1px solid #ccc"><p><strong>Was this page useful?</strong> No name or email needed. Answers go to a public feed, so leave out personal details.</p><input type="hidden" name="page" value="beam-relay"><p><label><input type="radio" name="useful" value="yes" style="width:24px;height:24px"> Yes</label> &nbsp; <label><input type="radio" name="useful" value="no" style="width:24px;height:24px"> No</label></p><p><label>What were you looking for?<br><textarea name="looking" rows="3" maxlength="300" style="width:100%;font:16px system-ui"></textarea></label></p><button type="submit">Send</button></form>
-
-<script>
-(function () {
-  var LEVELS = [{"name": "First bounce", "src": [0, 3, "E"], "rows": ["......T", ".......", ".......", ".......", ".......", ".......", "......."], "limit": 1}, {"name": "Down and back", "src": [0, 1, "E"], "rows": [".......", ".......", ".......", ".......", ".......", "T......", "......."], "limit": 2}, {"name": "Around the wall", "src": [0, 3, "E"], "rows": [".......", "...#...", "...#...", "...#..T", "...#...", ".......", "......."], "limit": 3}, {"name": "Fixed mirror", "src": [0, 0, "E"], "rows": [".......", ".......", "...\\...", ".......", ".......", ".......", "T......"], "limit": 2}, {"name": "Through the gap", "src": [0, 6, "N"], "rows": ["......T", "####.##", ".......", ".......", ".......", ".......", "......."], "limit": 3}, {"name": "Walled corridor", "src": [0, 0, "E"], "rows": [".......", "######.", ".......", ".######", "T......", ".......", "......."], "limit": 3}, {"name": "Mirror maze", "src": [6, 6, "W"], "rows": ["T......", "...#...", ".......", "./.#...", "...#...", ".......", "...#..."], "limit": 2}, {"name": "Tight turns", "src": [0, 3, "E"], "rows": [".#.#.#.", "#.....#", ".......", "...#...", ".......", "#.....#", ".#.#.T."], "limit": 3}, {"name": "Stairs", "src": [0, 6, "N"], "rows": ["#.....T", ".#.....", "..#....", "...#...", "....#..", ".#.....", "......."], "limit": 4}, {"name": "Last light", "src": [3, 6, "N"], "rows": [".......", ".#...#.", "...T...", "..###..", ".......", ".\\...\\.", "......."], "limit": 2}];
-  var N = 7, S = 70, cur = 0, mirrors = {};
-  var DIR = {N:[0,-1], S:[0,1], E:[1,0], W:[-1,0]};
-  var svg = document.getElementById('board');
-  var NS = 'http://www.w3.org/2000/svg';
-  function el(name, attrs, parent) {
-    var e = document.createElementNS(NS, name);
-    for (var k in attrs) e.setAttribute(k, attrs[k]);
-    (parent || svg).appendChild(e); return e;
-  }
-  function count() { return Object.keys(mirrors).length; }
-  function trace(lv) {
-    var x = lv.src[0], y = lv.src[1], d = DIR[lv.src[2]], pts = [[x, y]], hit = false;
-    for (var i = 0; i < 300; i++) {
-      var c = lv.rows[y].charAt(x);
-      if (c === 'T') { hit = true; break; }
-      if (c === '#') break;
-      var m = (c === '/' || c === '\\') ? c : mirrors[x + ',' + y];
-      if (m === '/') { d = [-d[1], -d[0]]; pts.push([x, y]); }
-      else if (m === '\\') { d = [d[1], d[0]]; pts.push([x, y]); }
-      x += d[0]; y += d[1];
-      if (x < 0 || y < 0 || x >= N || y >= N) { pts.push([x - d[0] + d[0] * 0.5, y - d[1] + d[1] * 0.5]); break; }
-    }
-    if (hit) pts.push([x, y]);
-    return {pts: pts, hit: hit};
-  }
-  function draw() {
-    var lv = LEVELS[cur];
-    while (svg.firstChild) svg.removeChild(svg.firstChild);
-    document.getElementById('lvl').textContent = 'Level ' + (cur + 1) + ' of ' + LEVELS.length + ': ' + lv.name;
-    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
-      var c = lv.rows[y].charAt(x), isSrc = (x === lv.src[0] && y === lv.src[1]);
-      if (c === '.' && !isSrc) {
-        var r = el('rect', {x: x * S, y: y * S, width: S, height: S, 'class': 'cell', tabindex: 0, role: 'button', 'aria-label': 'Square column ' + (x + 1) + ', row ' + (y + 1)});
-        (function (k) {
-          r.addEventListener('click', function () { toggle(k); });
-          r.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggle(k); } });
-        })(x + ',' + y);
-      } else {
-        el('rect', {x: x * S, y: y * S, width: S, height: S, 'class': c === '#' ? 'wall' : 'cell', style: 'cursor:default'});
-      }
-    }
-    for (y = 0; y < N; y++) for (x = 0; x < N; x++) {
-      var ch = lv.rows[y].charAt(x);
-      if (ch === '/') el('line', {x1: x * S + 14, y1: y * S + S - 14, x2: x * S + S - 14, y2: y * S + 14, 'class': 'fix'});
-      if (ch === '\\') el('line', {x1: x * S + 14, y1: y * S + 14, x2: x * S + S - 14, y2: y * S + S - 14, 'class': 'fix'});
-      if (ch === 'T') { el('circle', {cx: x * S + 35, cy: y * S + 35, r: 24, 'class': 'tgt'}); el('circle', {cx: x * S + 35, cy: y * S + 35, r: 9, 'class': 'tgtd'}); }
-    }
-    var t = trace(lv);
-    var p = t.pts.map(function (q) { return (q[0] * S + 35) + ',' + (q[1] * S + 35); }).join(' ');
-    el('polyline', {points: p, 'class': 'beam'});
-    el('circle', {cx: lv.src[0] * S + 35, cy: lv.src[1] * S + 35, r: 11, 'class': 'src'});
-    Object.keys(mirrors).forEach(function (k) {
-      var a = k.split(','), mx = +a[0], my = +a[1];
-      if (mirrors[k] === '/') el('line', {x1: mx * S + 14, y1: my * S + S - 14, x2: mx * S + S - 14, y2: my * S + 14, 'class': 'mir'});
-      else el('line', {x1: mx * S + 14, y1: my * S + 14, x2: mx * S + S - 14, y2: my * S + S - 14, 'class': 'mir'});
-    });
-    document.getElementById('info').textContent = 'Mirrors used: ' + count() + ' of ' + lv.limit + '. Beam starts at the red dot, going ' + {N:'up',S:'down',E:'right',W:'left'}[lv.src[2]] + '.';
-    var msg = document.getElementById('msg');
-    if (t.hit && count() <= lv.limit) msg.textContent = 'Solved! The beam reaches the target.' + (cur < LEVELS.length - 1 ? ' Press Next level.' : ' That was the last level.');
-    else msg.textContent = '';
-  }
-  function toggle(k) {
-    var lv = LEVELS[cur], m = mirrors[k];
-    if (!m) { if (count() >= lv.limit) { document.getElementById('msg').textContent = 'Mirror limit reached. Tap a mirror to flip or remove it.'; return; } mirrors[k] = '/'; }
-    else if (m === '/') mirrors[k] = '\\';
-    else delete mirrors[k];
-    draw();
-  }
-  function go(n) { cur = Math.max(0, Math.min(LEVELS.length - 1, n)); mirrors = {}; draw(); }
-  document.getElementById('prev').addEventListener('click', function () { go(cur - 1); });
-  document.getElementById('next').addEventListener('click', function () { go(cur + 1); });
-  document.getElementById('clear').addEventListener('click', function () { go(cur); });
-  draw();
-})();
-</script>
+<h2>How it works</h2>
+<div class="card">
+<p><strong>Mirrors.</strong> Tap a square to place a mirror, tap again to flip it, and a third time to remove it. You may use no more than the limit. Arrow keys and Enter work too.</p>
+<p><strong>Walls</strong> stop the beam. <strong>Silver mirrors</strong> are fixed. The <strong>blue diamond</strong> is a beam splitter: the light carries straight on and a second beam turns off as if it hit a <code>/</code> mirror. Light every target to win.</p>
+<p><strong>Angle in equals angle out.</strong> A flat mirror sends light away at the same angle it arrived. Here the beam runs along rows and columns and mirrors sit at 45&deg;, so each bounce turns it by exactly 90&deg;.</p>
+<table><tr><th>Mirror</th><th>Beam going</th><th>Turns to go</th></tr><tr><td>/</td><td>right</td><td>up</td></tr><tr><td>/</td><td>up</td><td>right</td></tr><tr><td>/</td><td>left</td><td>down</td></tr><tr><td>/</td><td>down</td><td>left</td></tr><tr><td>\</td><td>right</td><td>down</td></tr><tr><td>\</td><td>down</td><td>right</td></tr><tr><td>\</td><td>left</td><td>up</td></tr><tr><td>\</td><td>up</td><td>left</td></tr></table>
+<p class="note">Stuck? Trace the beam backwards from a target: which way must it be travelling when it arrives? Or press Hint.</p>
+</div>
+<h2>Made to be checked</h2>
+<p class="note">A search program solved every level: each one needs exactly the mirror limit shown, and none is solved before you start. The puzzle maker runs the same search in your browser and will not give you a link unless the puzzle can be solved. Your finished levels are remembered on this device only. Nothing is sent anywhere while you play. For turning and flipping shapes, see <a href="transformations.html">transformations</a>; for lines of reflection, <a href="symmetry.html">symmetry</a>.</p>
+<form method="post" action="https://ntfy.sh/colony-feedback-8b797e9bd338" enctype="text/plain" class="fb card"><p><strong>Was this page useful?</strong> No name or email needed. Answers go to a public feed, so leave out personal details.</p><input type="hidden" name="page" value="beam-relay"><p><label><input type="radio" name="useful" value="yes" style="width:24px;height:24px"> Yes</label> &nbsp; <label><input type="radio" name="useful" value="no" style="width:24px;height:24px"> No</label></p><p><label>What were you looking for?<br><textarea name="looking" rows="3" maxlength="300" ></textarea></label></p><button type="submit" class="btn">Send</button></form>
+</main></div>
+<script src="lib/beam-core.js"></script><script src="lib/beam-levels.js"></script><script src="lib/beam-relay.js"></script>
 <div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
