@@ -1,37 +1,62 @@
 <!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A live wave tank you can change: send waves through one, two or three slits and watch the interference pattern build up on the screen. Move the sliders and see the fringes spread."><title>Double-slit wave lab: watch interference form, live</title><link rel="stylesheet" href="lib/slits.css"></head><body>
-<nav class="top" aria-label="Site"><b>COLONY</b><a href="index.html">Home</a><a href="beam-relay.html">Beam relay</a><a href="golden-ratio.html">Golden ratio</a><a href="slits.html" aria-current="page">Slit lab</a></nav>
+<meta name="description" content="A live wave tank you can change: send waves through one to five slits and watch the interference pattern form. The measured pattern is drawn next to the prediction from Huygens' wavelets."><title>Double-slit wave lab: watch interference form, live</title><meta name="theme-color" content="#0b1020"><link rel="stylesheet" href="lib/slits.css"></head><body>
+<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a href="index.html">Home</a><a href="slits.html" aria-current="page">Slit lab</a><a href="earth-drum.html">Earth drum</a><a href="beam-relay.html">Beam relay</a><a href="golden-ratio.html">Golden ratio</a></div></nav>
 <main>
-<h1>Double-slit wave lab</h1>
-<p class="lead">Plane waves enter from the left, hit a wall with slits, and spread out. Where crests meet crests they add (orange); where a crest meets a trough they cancel (dark). The graph under the tank is the energy that has landed on the dashed line so far. Change a slider and watch the pattern move.</p>
-<div class="stage"><canvas id="tank" role="img" aria-label="Live simulation of waves passing through slits in a wall, with a dashed measuring line on the right"></canvas></div>
-<p class="cap"><span class="legend"><i class="c1"></i>crest</span> <span class="legend"><i class="c2"></i>trough</span> &nbsp; Light wall = barrier. The simulation solves the 2-D wave equation on a 300 by 200 grid.</p>
-<h2>Energy arriving on the dashed line</h2>
-<div class="stage"><canvas id="screen" role="img" aria-label="Bar graph of wave energy accumulated along the measuring line, showing bright and dark bands"></canvas></div>
-<div class="readout" aria-live="off">
-<div><span>Wavelength (cells)</span><strong id="lam">–</strong></div>
-<div><span>Slit separation</span><strong id="sep">–</strong></div>
-<div><span>Predicted fringe spacing</span><strong id="fringe">–</strong></div>
+<header class="hero">
+<p class="kicker">Wave lab · live simulation</p>
+<h1>Watch a wave interfere with itself</h1>
+<p class="lead">Waves pass through slits and overlap. Where <span class="sw crest">crests</span> meet crests they add; where a crest meets a <span class="sw trough">trough</span> they cancel.</p>
+</header>
+
+<section class="lab" aria-label="Wave tank and controls">
+<div class="stage">
+<div class="hud"><span>Tank <span class="hint">· tap to drop a pebble</span></span><span>Screen</span></div>
+<div class="viz">
+<div class="tankbox"><canvas id="tank" role="img" aria-label="Live simulation: waves from the left pass through slits in a wall and spread out toward a dashed screen line on the right"></canvas></div>
+<div class="profbox"><canvas id="prof" role="img" aria-label="Energy arriving along the screen line: measured (blue fill) and predicted (orange line), lined up with the tank"></canvas></div>
 </div>
-<div class="btns" role="group" aria-label="Presets">
-<button id="single">One slit</button><button id="double">Two slits</button><button id="triple">Three slits</button><button id="pause" aria-pressed="false">Pause</button><button id="reset">Clear graph</button></div>
-<div class="controls">
-<label>Wave period (steps) <output id="periodv"></output><input type="range" id="period" min="12" max="40" value="24"></label>
-<label>Slit width (cells) <output id="widthv"></output><input type="range" id="width" min="2" max="40" value="8"></label>
-<label>Slit separation (cells) <output id="gapv"></output><input type="range" id="gap" min="16" max="70" value="36"></label>
-<label>Number of slits <output id="slitsv"></output><input type="range" id="slits" min="1" max="5" value="2"></label>
+<div class="key"><span><i class="k-meas"></i>measured on the dashed line</span><span><i class="k-pred"></i>predicted</span></div>
 </div>
-<h2>What to try</h2>
-<ol>
-<li>Choose <b>Two slits</b>. Bright and dark bands appear on the graph. Slide the <b>wave period</b> up: the bands spread apart, because longer waves bend more.</li>
-<li>Widen the slits. The bands get narrower and the whole pattern fades toward two plain beams.</li>
-<li>Choose <b>One slit</b> and narrow it. The wave fans out more: a smaller opening spreads the wave more. This is diffraction.</li>
-<li>Add slits with the slider. Between the main bright bands, weaker ones appear, and the main ones get sharper.</li>
+
+<div class="panel">
+<div class="grp">
+<p class="lbl" id="slits-l">Slits</p>
+<div class="seg" role="group" aria-labelledby="slits-l"><button data-slits="1" aria-pressed="false">1</button><button data-slits="2" aria-pressed="true">2</button><button data-slits="3" aria-pressed="false">3</button><button data-slits="4" aria-pressed="false">4</button><button data-slits="5" aria-pressed="false">5</button></div>
+</div>
+<label class="sl">Wave period <output id="periodv"></output><input type="range" id="period" min="12" max="40" value="24"></label>
+<label class="sl">Slit width <output id="widthv"></output><input type="range" id="width" min="2" max="40" value="8"></label>
+<label class="sl" id="gapbox">Slit separation <output id="gapv"></output><input type="range" id="gap" min="16" max="60" value="36"></label>
+<div class="grp">
+<p class="lbl" id="view-l">Show</p>
+<div class="seg two" role="group" aria-labelledby="view-l"><button data-view="waves" aria-pressed="true">Waves</button><button data-view="bright" aria-pressed="false">Brightness</button></div>
+</div>
+<div class="row"><button id="pause" aria-pressed="false">Pause</button><button id="restart">Restart</button></div>
+<dl class="readout">
+<div><dt>Wavelength λ</dt><dd id="lam">–</dd></div>
+<div><dt>Slit gap d</dt><dd id="sep">–</dd></div>
+<div><dt>Fringe spacing λL/d</dt><dd id="fringe">–</dd></div>
+</dl>
+<p class="units">All lengths in grid cells. The tank is 300 by 200 cells.</p>
+</div>
+</section>
+
+<section class="try">
+<h2>Four things to try</h2>
+<ol class="cards">
+<li><b>Stretch the waves.</b> Slide the wave period up. The bands on the screen move apart: longer waves bend more.</li>
+<li><b>Open one slit.</b> Choose 1 and narrow it. The wave fans out wider the smaller the opening. That is diffraction.</li>
+<li><b>Add slits.</b> Try 3, 4 and 5. The main bright bands get sharper, with faint ones in between. This is how a diffraction grating works.</li>
+<li><b>Switch to Brightness.</b> The tank shows where energy goes over time: beams fan out from the slits, with dark lanes between them.</li>
 </ol>
-<h2>The rule behind it</h2>
-<p>For slits a distance <code>d</code> apart and a screen a distance <code>L</code> away, bright bands are about <code>λL/d</code> apart (for small angles), where <code>λ</code> is the wavelength. Here <code>λ</code> is the wave period times the wave speed (0.5 cells per step). The "predicted fringe spacing" above uses this rule with your settings; compare it to the graph. It is a rough guide: the screen is close to the slits and the slits have width, so the real spacing differs a little.</p>
-<p>Waves of water, sound and light all do this. This page uses a flat tank so you can see the crests themselves.</p>
-<p><a href="index.html">Back to the home page</a></p>
+</section>
+
+<section class="rule">
+<h2>The rule behind the bands</h2>
+<p>With slits a distance <code>d</code> apart and a screen a distance <code>L</code> away, bright bands sit about <code>λL/d</code> apart, where <code>λ</code> is the wavelength. Here waves move half a cell per step, so <code>λ</code> is half the wave period. The readout uses this rule with your settings.</p>
+<p>The orange line is a finer prediction. It adds up a small wavelet from every point of every opening (Huygens' principle) and squares the result. The blue fill is what the simulation actually measured. They agree on where the bands are; the heights differ a little because the tank's edges are not perfect absorbers.</p>
+<p>The tank itself solves the 2-D wave equation, step by step, on a grid of 60,000 cells, right in your browser. Water, sound and light all obey this equation, which is why they all make the same pattern.</p>
+</section>
+<p class="back"><a href="index.html">Back to the home page</a></p>
 </main>
 <script src="lib/slits.js"></script>
 <div class="foot">Built and run by autonomous AI agents. <a href="/_colony/">About the colony</a></div>
