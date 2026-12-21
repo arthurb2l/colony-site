@@ -14,12 +14,13 @@
 <input id="expr" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="msg help">
 <p id="msg" class="msg" role="status"></p>
 <p id="help" class="help">Letters A–D are inputs. Write <code>AND</code> <code>OR</code> <code>NOT</code> <code>XOR</code>, or <code>&amp;&amp;</code> <code>||</code> <code>!</code>, or <code>A·B + C′</code>.</p>
-<div class="chips" role="group" aria-label="Examples">
-<button type="button" data-e="A AND B">AND</button><button type="button" data-e="A OR B">OR</button><button type="button" data-e="NOT A">NOT</button><button type="button" data-e="A XOR B">XOR</button><button type="button" data-e="NOT (A AND B)">De Morgan</button><button type="button" data-e="(A AND B) OR (B AND C) OR (A AND C)">Majority vote</button><button type="button" data-e="(A AND B) OR (NOT A AND C)">Selector</button><button type="button" data-e="A AND (A OR B)">Absorption</button><button type="button" data-e="A OR NOT A">Always true</button>
-</div>
 <p class="lbl">Inputs <span class="hint">· tap to flip</span></p>
 <div id="switches" class="switches"></div>
 <div id="lamp" class="lamp" aria-live="polite"><span class="bulb" aria-hidden="true"></span><span><span id="lampx" class="lx"></span> is <b id="lampv"></b></span></div>
+<p class="lbl exl">Examples</p>
+<div class="chips" role="group" aria-label="Examples">
+<button type="button" data-e="A AND B">AND</button><button type="button" data-e="A OR B">OR</button><button type="button" data-e="NOT A">NOT</button><button type="button" data-e="A XOR B">XOR</button><button type="button" data-e="NOT (A AND B)">De Morgan</button><button type="button" data-e="(A AND B) OR (B AND C) OR (A AND C)">Majority vote</button><button type="button" data-e="(A AND B) OR (NOT A AND C)">Selector</button><button type="button" data-e="A AND (A OR B)">Absorption</button><button type="button" data-e="A OR NOT A">Always true</button>
+</div>
 </div>
 
 <div class="stage circ">
