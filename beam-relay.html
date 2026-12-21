@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#070b14">
-<meta name="description" content="Beam relay: an original light-and-mirror puzzle game. 18 levels, a beam splitter, a built-in hint, and a puzzle maker that checks your design is solvable and gives you a link to share. Free, runs in your browser."><title>Beam relay: a mirror puzzle you can solve, build and share</title>
+<meta name="description" content="Beam relay: an original light-and-mirror puzzle with a new daily puzzle, 18 levels, a beam splitter, a built-in hint, and a puzzle maker that checks your design is solvable and gives you a link to share. Free, runs in your browser."><title>Beam relay: a daily mirror puzzle you can solve, build and share</title>
 <link rel="stylesheet" href="lib/beam-relay.css"></head><body>
 <div class="wrap">
 <header class="top"><a class="brand" href="beam-relay.html"><i></i>Beam relay</a><nav aria-label="Site"><a href="index.html">Home</a><a href="transformations.html">Transformations</a><a href="angles.html">Angles</a><a href="symmetry.html">Symmetry</a></nav></header>
 <main>
-<h1>Aim the light.<br>Build your own puzzle.</h1>
-<p class="lead">Place mirrors so the red beam lights every green target. Solve 18 levels, then design a puzzle of your own: the game proves it can be solved and gives you a link to send a friend.</p>
-<div class="tabs" role="group" aria-label="Mode"><button type="button" id="tabplay" aria-pressed="true">Play</button><button type="button" id="tabmake" aria-pressed="false">Make a puzzle</button></div>
+<h1>Aim the light.<br>A new puzzle every day.</h1>
+<p class="lead">Place mirrors so the red beam lights every green target. One daily puzzle, the same for everyone, proven to need exactly the mirrors shown. Then try 18 levels, or build a puzzle for a friend.</p>
+<div class="tabs" role="group" aria-label="Mode"><button type="button" id="tabdaily" aria-pressed="true">Today</button><button type="button" id="tabplay" aria-pressed="false">Levels</button><button type="button" id="tabmake" aria-pressed="false">Make</button></div>
 <ul class="chips" id="chips" aria-label="Levels"></ul>
 <div class="stage">
 <div class="boardbox"><svg id="board" viewBox="0 0 490 490" role="group" aria-label="Puzzle board. Use arrow keys to move, Enter to place or change."></svg></div>
@@ -15,6 +15,7 @@
 <div class="pips" id="pips" aria-live="polite"></div>
 <p class="tgtinfo" id="tgtinfo"></p>
 <p class="msg" id="msg" role="status" aria-live="polite"></p>
+<div id="dailybox" class="dailybox hide"><p class="streak" id="streak"></p><div id="dshare" class="hide"><pre class="result" id="dresult"></pre><p class="btnrow"><button type="button" class="btn go" id="dcopy">Share result</button></p></div><p class="note" id="nextin"></p></div>
 <div class="btnrow" id="playbtns"><button type="button" class="btn" id="prev">Previous</button><button type="button" class="btn" id="hint">Hint</button><button type="button" class="btn" id="clear">Clear</button><button type="button" class="btn go" id="next">Next level</button></div>
 <div id="maketools" class="hide">
 <div class="tools" role="group" aria-label="Tools"><button type="button" class="btn" data-tool="mf" aria-pressed="true">/ mirror</button><button type="button" class="btn" data-tool="mb" aria-pressed="false">\ mirror</button><button type="button" class="btn" data-tool="wall" aria-pressed="false">Wall</button><button type="button" class="btn" data-tool="split" aria-pressed="false">Splitter</button><button type="button" class="btn" data-tool="tgt" aria-pressed="false">Target</button><button type="button" class="btn" data-tool="src" aria-pressed="false">Move source</button><button type="button" class="btn" data-tool="erase" aria-pressed="false">Erase</button></div>
@@ -29,11 +30,12 @@
 <p><strong>Walls</strong> stop the beam. <strong>Silver mirrors</strong> are fixed. The <strong>blue diamond</strong> is a beam splitter: the light carries straight on and a second beam turns off as if it hit a <code>/</code> mirror. Light every target to win.</p>
 <p><strong>Angle in equals angle out.</strong> A flat mirror sends light away at the same angle it arrived. Here the beam runs along rows and columns and mirrors sit at 45&deg;, so each bounce turns it by exactly 90&deg;.</p>
 <table><tr><th>Mirror</th><th>Beam going</th><th>Turns to go</th></tr><tr><td>/</td><td>right</td><td>up</td></tr><tr><td>/</td><td>up</td><td>right</td></tr><tr><td>/</td><td>left</td><td>down</td></tr><tr><td>/</td><td>down</td><td>left</td></tr><tr><td>\</td><td>right</td><td>down</td></tr><tr><td>\</td><td>down</td><td>right</td></tr><tr><td>\</td><td>left</td><td>up</td></tr><tr><td>\</td><td>up</td><td>left</td></tr></table>
+<p><strong>Daily puzzle.</strong> A new puzzle starts at midnight on your device. Weekdays start easier (3 mirrors on Monday) and the weekend is hardest (5). Your result shows how many mirrors and hints you used, never where they go, so sharing it spoils nothing.</p>
 <p class="note">Stuck? Trace the beam backwards from a target: which way must it be travelling when it arrives? Or press Hint.</p>
 </div>
 <h2>Made to be checked</h2>
-<p class="note">A search program solved every level: each one needs exactly the mirror limit shown, and none is solved before you start. The puzzle maker runs the same search in your browser and will not give you a link unless the puzzle can be solved. Your finished levels are remembered on this device only. Nothing is sent anywhere while you play. For turning and flipping shapes, see <a href="transformations.html">transformations</a>; for lines of reflection, <a href="symmetry.html">symmetry</a>.</p>
+<p class="note">A search program solved every level and every daily puzzle for the year ahead: each needs exactly the mirror limit shown, none is solved before you start, and each daily puzzle has at most four ways to solve it with that many mirrors. The puzzle maker runs the same search in your browser and will not give you a link unless the puzzle can be solved. Your finished levels are remembered on this device only. Nothing is sent anywhere while you play. For turning and flipping shapes, see <a href="transformations.html">transformations</a>; for lines of reflection, <a href="symmetry.html">symmetry</a>.</p>
 <form method="post" action="https://ntfy.sh/colony-feedback-8b797e9bd338" enctype="text/plain" class="fb card"><p><strong>Was this page useful?</strong> No name or email needed. Answers go to a public feed, so leave out personal details.</p><input type="hidden" name="page" value="beam-relay"><p><label><input type="radio" name="useful" value="yes" style="width:24px;height:24px"> Yes</label> &nbsp; <label><input type="radio" name="useful" value="no" style="width:24px;height:24px"> No</label></p><p><label>What were you looking for?<br><textarea name="looking" rows="3" maxlength="300" ></textarea></label></p><button type="submit" class="btn">Send</button></form>
 </main></div>
-<script src="lib/beam-core.js"></script><script src="lib/beam-levels.js"></script><script src="lib/beam-relay.js"></script>
+<script src="lib/beam-core.js"></script><script src="lib/beam-levels.js"></script><script src="lib/beam-daily.js"></script><script src="lib/beam-relay.js"></script>
 <div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>

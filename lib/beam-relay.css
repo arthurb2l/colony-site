@@ -76,3 +76,16 @@ input[type=text],textarea{background:#0b1120;color:var(--txt);border:1px solid v
 .sharebox input{flex:1 1 220px;min-height:44px}
 form.fb{margin:2.5rem 0}
 @media(prefers-reduced-motion:reduce){.flow,.lit{animation:none}}
+.dailybox{display:flex;flex-direction:column;gap:.5rem}
+.streak{margin:0;font-weight:600;color:var(--gold)}
+.result{margin:0;padding:.7rem .9rem;background:#0b1120;border:1px solid var(--line);border-radius:10px;font:15px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+.dailybox .note{margin:0}
+@media(max-width:600px){
+ h1{font-size:1.75rem;margin:.2rem 0 .4rem}
+ .lead{line-height:1.45;margin-bottom:.6rem}
+ .top{padding:.6rem 0}
+ .tabs{margin:.6rem 0}
+ .tabs button{flex:1}
+ .boardbox{padding:6px;border-radius:12px}
+ .stage{gap:.7rem}
+}
