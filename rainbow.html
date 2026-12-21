@@ -11,7 +11,7 @@
 
 <section class="lab" aria-label="Computed sky and controls">
 <div class="stage">
-<canvas id="sky" role="img" aria-label="A computed rainbow over dark hills: a bright main bow, a fainter second bow outside it with its colours reversed, and a darker band of sky between them. A dot marks the shadow of your head at the bow's centre."></canvas>
+<div class="skybox"><canvas id="sky" role="img" aria-label="A computed rainbow over dark hills: a bright main bow, a fainter second bow outside it with its colours reversed, and a darker band of sky between them. A dot marks the shadow of your head at the bow's centre."></canvas><svg id="tags" class="tags" aria-hidden="true"></svg></div>
 <p class="note" id="skynote" aria-live="polite"></p>
 </div>
 <div class="panel">
@@ -22,10 +22,10 @@
 </div>
 <label class="sl">Refractive index <output id="nv"></output><input type="range" id="n" min="1.20" max="1.70" step="0.001" value="1.333"></label>
 <dl class="readout">
-<div><dt>Main bow radius (red)</dt><dd id="r1">–</dd></div>
-<div><dt>Second bow radius (red)</dt><dd id="r2">–</dd></div>
-<div><dt>Main bow width, red to violet</dt><dd id="w1">–</dd></div>
-<div><dt>Top of main bow above horizon</dt><dd id="top">–</dd></div>
+<div><dt>Main bow radius</dt><dd id="r1">–</dd></div>
+<div><dt>Second bow radius</dt><dd id="r2">–</dd></div>
+<div><dt>Red-to-violet width</dt><dd id="w1">–</dd></div>
+<div><dt>Bow top height</dt><dd id="top">–</dd></div>
 </dl>
 </div>
 </section>
