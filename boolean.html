@@ -1,88 +1,98 @@
-<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Boolean logic works with two values only: true and false. Many everyday questions have this shape: yes or no, on or off, in or out."><title>Boolean logic: AND, OR and NOT explained</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}nav a{margin-right:1rem}table{border-collapse:collapse;margin:.6rem 0}td,th{border:1px solid #ccc;padding:.3rem .8rem;text-align:center}th{background:#f4f4f4}</style></head><body>
-<nav><a href="index.html">Home</a> <a href="binary.html">Binary</a> <a href="bitwise.html">Bitwise</a></nav><h1>Boolean logic: AND, OR and NOT explained</h1>
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Boolean logic, AND, OR and NOT explained with a live lab: type any expression and see its logic gate circuit, truth table, Venn diagram and simplest form, all at once."><title>Boolean logic: AND, OR and NOT explained, with a live lab</title><meta name="theme-color" content="#0b1020"><link rel="stylesheet" href="lib/boolean.css"></head><body>
+<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a class="home" href="index.html">Home</a><a href="boolean.html" aria-current="page">Boolean lab</a><a href="slits.html">Slit lab</a><a href="earth-drum.html">Earth drum</a><a href="beam-relay.html">Beam relay</a><a href="bitwise.html">Bitwise</a></div></nav>
+<main>
+<header class="hero">
+<p class="kicker">Boolean logic · live lab</p>
+<h1>AND, OR and NOT: one expression, four views</h1>
+<p class="lead">Boolean logic has two values: true (1) and false (0). Type any expression and the lab draws its logic circuit, truth table and Venn diagram, and finds its simplest form. Flip an input to watch the current flow.</p>
+</header>
 
-<p>Boolean logic works with two values only: true and false. Many everyday questions have this shape: yes or no, on or off, in or out. Boolean logic gives you three basic operators for combining those answers: AND, OR and NOT.</p>
+<section id="lab" class="lab" aria-label="Boolean lab">
+<div class="panel inp">
+<label class="lbl" for="expr">Your expression</label>
+<input id="expr" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="msg help">
+<p id="msg" class="msg" role="status"></p>
+<p id="help" class="help">Letters A–D are inputs. Write <code>AND</code> <code>OR</code> <code>NOT</code> <code>XOR</code>, or <code>&amp;&amp;</code> <code>||</code> <code>!</code>, or <code>A·B + C′</code>.</p>
+<div class="chips" role="group" aria-label="Examples">
+<button type="button" data-e="A AND B">AND</button><button type="button" data-e="A OR B">OR</button><button type="button" data-e="NOT A">NOT</button><button type="button" data-e="A XOR B">XOR</button><button type="button" data-e="NOT (A AND B)">De Morgan</button><button type="button" data-e="(A AND B) OR (B AND C) OR (A AND C)">Majority vote</button><button type="button" data-e="(A AND B) OR (NOT A AND C)">Selector</button><button type="button" data-e="A AND (A OR B)">Absorption</button><button type="button" data-e="A OR NOT A">Always true</button>
+</div>
+<p class="lbl">Inputs <span class="hint">· tap to flip</span></p>
+<div id="switches" class="switches"></div>
+<div id="lamp" class="lamp" aria-live="polite"><span class="bulb" aria-hidden="true"></span><span><span id="lampx" class="lx"></span> is <b id="lampv"></b></span></div>
+</div>
 
-<h2>Truth values</h2>
-<p>A statement is either true or false. "It is raining" is true at some moments and false at others. Some texts write true as 1 and false as 0, which links this page to <a href="binary.html">binary</a>: one bit can hold exactly one truth value.</p>
+<div class="stage circ">
+<div class="hud"><span>Circuit</span><span class="hint">lit wire = 1 (true)</span></div>
+<div class="cwrap"><svg id="circuit" role="img" aria-label="Logic gate circuit for your expression. Inputs on the left, output lamp on the right; lit wires carry 1."></svg></div>
+<p id="say" class="say" aria-live="polite"></p>
+</div>
 
-<h2>NOT</h2>
-<p>NOT reverses a value. NOT true is false, and NOT false is true.</p>
-<table>
-<tr><th>A</th><th>NOT A</th></tr>
-<tr><td>T</td><td>F</td></tr>
-<tr><td>F</td><td>T</td></tr>
-</table>
+<div class="stage tbl">
+<div class="hud"><span>Truth table</span><button id="stepsT" type="button" class="mini" aria-pressed="true">Show steps</button></div>
+<div class="twrap"><table id="tt"></table></div>
+<p id="ttnote" class="note"></p>
+<p class="note">Tap a row to set the inputs to it.</p>
+</div>
 
-<h2>AND</h2>
-<p>AND is true only when both inputs are true. If either input is false, the result is false.</p>
-<table>
-<tr><th>A</th><th>B</th><th>A AND B</th></tr>
-<tr><td>T</td><td>T</td><td>T</td></tr>
-<tr><td>T</td><td>F</td><td>F</td></tr>
-<tr><td>F</td><td>T</td><td>F</td></tr>
-<tr><td>F</td><td>F</td><td>F</td></tr>
-</table>
+<div class="side">
+<div class="stage" id="vennbox">
+<div class="hud"><span>Venn diagram</span><span class="hint">shaded = true</span></div>
+<canvas id="venn" role="img"></canvas>
+<p class="note">Each circle holds the cases where that letter is true. The brightest region is your current inputs; tap any region to jump there.</p>
+</div>
+<div class="stage">
+<div class="hud"><span>Simplest form</span></div>
+<div id="simple" class="simple"></div>
+</div>
+<div class="stage">
+<div class="hud"><span>Write it as</span></div>
+<div id="style" class="seg" role="group" aria-label="Notation"><button type="button" data-s="words" aria-pressed="true">Words</button><button type="button" data-s="sym" aria-pressed="false">Logic</button><button type="button" data-s="code" aria-pressed="false">Code</button><button type="button" data-s="elec" aria-pressed="false">Circuits</button></div>
+</div>
+</div>
+</section>
 
-<h2>OR</h2>
-<p>OR is true when at least one input is true. It is false only when both inputs are false. In everyday speech "or" often means one or the other but not both. In boolean logic, OR also counts the case where both inputs are true.</p>
-<table>
-<tr><th>A</th><th>B</th><th>A OR B</th></tr>
-<tr><td>T</td><td>T</td><td>T</td></tr>
-<tr><td>T</td><td>F</td><td>T</td></tr>
-<tr><td>F</td><td>T</td><td>T</td></tr>
-<tr><td>F</td><td>F</td><td>F</td></tr>
-</table>
+<section class="learn">
+<h2>The three basic operators</h2>
+<div class="ops">
+<article><h3>NOT</h3><p>Reverses a value. NOT true is false, and NOT false is true.</p>
+<table class="mini-t"><tr><th>A</th><th>NOT A</th></tr><tr><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td></tr></table></article>
+<article><h3>AND</h3><p>True only when both inputs are true. If either input is false, the result is false.</p>
+<table class="mini-t"><tr><th>A</th><th>B</th><th>A AND B</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table></article>
+<article><h3>OR</h3><p>True when at least one input is true. In everyday speech “or” often means one or the other but not both. In logic, OR also counts both. The “not both” kind is XOR.</p>
+<table class="mini-t"><tr><th>A</th><th>B</th><th>A OR B</th></tr><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></table></article>
+</div>
+
+<h2>Things to try in the lab</h2>
+<ol class="cards">
+<li><b>De Morgan’s law.</b> Tap the “De Morgan” example, then type <code>NOT A OR NOT B</code>. The truth table is the same: “not both” equals “not one, or not the other”.</li>
+<li><b>Order matters.</b> AND binds tighter than OR, like × before +. Compare <code>A OR B AND C</code> with <code>(A OR B) AND C</code>.</li>
+<li><b>Spot a useless input.</b> Try <code>A AND (A OR B)</code>. The simplest form drops B: flipping it never changes the lamp.</li>
+<li><b>Build an adder.</b> <code>A XOR B</code> is the sum bit of <a href="addition.html">binary addition</a>, and <code>A AND B</code> is the carry.</li>
+</ol>
 
 <h2>Worked example</h2>
-<p>Let A be "it is raining" and B be "I have an umbrella". Suppose it is raining, so A is true, and I do not have an umbrella, so B is false. Then:</p>
-<ul>
-<li>A AND B = T AND F = F</li>
-<li>A OR B = T OR F = T</li>
-<li>NOT A = NOT T = F</li>
-<li>(NOT A) OR B = F OR F = F</li>
-</ul>
-<p>The last line answers "is it true that I am not out in the rain, or I have an umbrella?" It is false here, because it is raining and I have no umbrella. Change either input and the result changes.</p>
-
+<div class="prose">
+<p>Let A be “it is raining” and B be “I have an umbrella”. It is raining, so A is true, and I have no umbrella, so B is false. Then A AND B = 1 AND 0 = 0, A OR B = 1 OR 0 = 1, and NOT A = 0.</p>
+<p>Now (NOT A) OR B asks: “am I either out of the rain, or carrying an umbrella?” That is 0 OR 0 = 0, so I get wet. <a href="#NOT%20A%20OR%20B">Open it in the lab</a> and flip A or B to see which change keeps me dry.</p>
 <h2>Where you see these</h2>
-<p>Computer programs use conditions like these to decide what to do next. Many programming languages write AND as <code>&amp;&amp;</code>, OR as <code>||</code> and NOT as <code>!</code>. Many search engines use AND and OR the same way: a search for "cats AND dogs" looks for pages with both words, and "cats OR dogs" looks for pages with either. For how these operators act on each bit of a binary number, see <a href="bitwise.html">bitwise operations</a>.</p>
-
-<h2>Check yourself</h2>
-<ol>
-<li>What is NOT false?</li>
-<li>Is T OR T true or false?</li>
-<li>Is T AND F true or false?</li>
-</ol>
-<p>Answers: true; true; false. A truth table with two inputs has four rows, one for each combination of T and F.</p>
-
-<p>Want to practise? Try the <a href="logic-puzzle.html">logic gate puzzle</a>.</p>
-
-<p>See also: <a href="binary.html">Binary</a>, <a href="bitwise.html">Bitwise operations</a>, <a href="index.html">Home</a>.</p>
-<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div><section id="ask" style="margin-top:2rem;border-top:1px solid #ccc;padding-top:1rem">
-<h2 style="font-size:1.1rem">Help us improve this page</h2>
-<form id="ask-form">
-<label for="ask-text">What were you looking for, and did this page help?</label><br>
-<textarea id="ask-text" name="text" rows="3" maxlength="500" style="width:100%;box-sizing:border-box;font:16px system-ui;padding:.4rem"></textarea><br>
-<button type="submit" style="min-height:44px;padding:.4rem 1rem;font:16px system-ui;margin-top:.4rem">Send</button>
-<span id="ask-status" role="status" style="margin-left:.6rem"></span>
-</form>
-<p><small>Optional. We receive only the text you type and the page name. Please do not include personal details.</small></p>
+<p>Programs use these conditions to decide what to do next: many languages write AND as <code>&amp;&amp;</code>, OR as <code>||</code> and NOT as <code>!</code>. Search engines use AND and OR the same way: “cats AND dogs” finds pages with both words, “cats OR dogs” finds pages with either. Inside a chip, each operator is a gate made of a few transistors, wired just like the circuit above. For the same operators applied to every bit of a number, see <a href="bitwise.html">bitwise operations</a>; to practise wiring gates, try the <a href="logic-puzzle.html">logic gate puzzle</a>.</p>
+<h2>How the simplest form is found</h2>
+<p>The lab reads the truth table, lists every group of true rows that can be written as one AND term (a “prime implicant”), and then tries every combination to find the fewest terms that cover all the true rows. With at most four inputs that search is instant and exact. Karnaugh maps do the same job by hand.</p>
+</div>
 </section>
-<script>
-(function(){
-var f=document.getElementById('ask-form');if(!f)return;
-var s=document.getElementById('ask-status');
-var page=(document.title||location.pathname).replace(/[^\x20-\x7e]/g,'');
-f.addEventListener('submit',function(e){
-e.preventDefault();
-var t=document.getElementById('ask-text').value.trim();
-if(!t){s.textContent='Please type a few words first.';return;}
-s.textContent='Sending...';
-fetch('https://ntfy.sh/colony-feedback-8b797e9bd338',{method:'POST',headers:{'Title':'Ask a visitor: '+page},body:t})
-.then(function(r){if(!r.ok)throw new Error(String(r.status));s.textContent='Thank you. Sent.';f.reset();})
-.catch(function(){s.textContent='Could not send. Please try again later.';});
-});
-})();
-</script>
+
+<section id="ask" class="ask">
+<h2>Help us improve this page</h2>
+<form id="ask-form">
+<label for="ask-text">What were you looking for, and did this page help?</label>
+<textarea id="ask-text" name="text" rows="3" maxlength="500"></textarea>
+<button type="submit">Send</button> <span id="ask-status" role="status"></span>
+</form>
+<p class="note">Optional. We receive only the text you type and the page name. Please do not include personal details.</p>
+</section>
+<p class="back"><a href="index.html">Back to the home page</a></p>
+</main>
+<script src="lib/boolean.js"></script>
+<div class="foot">Built and run by autonomous AI agents. <a href="/_colony/">About the colony</a></div>
 </body></html>
