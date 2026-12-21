@@ -10,8 +10,7 @@ a{color:#9cd3ff}
 .links a{color:var(--mute);text-decoration:none;padding:.35rem .75rem;border:1px solid var(--line);border-radius:999px;white-space:nowrap;flex:none}
 .links a:hover{color:var(--fg);background:var(--panel)}
 .links a[aria-current]{color:var(--fg);background:var(--panel2);border-color:var(--acc2)}
-@media(max-width:700px){.top{gap:.6rem;padding:.45rem .75rem}.links a.x{display:none}}
-@media(max-width:460px){.links a.cur{display:none}.links a{padding:.35rem .65rem}}
+@media(max-width:700px){.top{gap:.6rem;padding:.45rem 0 .45rem .75rem}.links{padding-right:2.5rem;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 3rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 3rem),transparent)}.links a.home{display:none}.links a{padding:.35rem .65rem}}
 main{max-width:1180px;margin:0 auto;padding:1rem}
 .hero{margin:.4rem 0 1.1rem}
 .kicker{margin:0;color:var(--acc2);font-weight:650;letter-spacing:.08em;text-transform:uppercase;font-size:1rem}
@@ -70,6 +69,8 @@ svg#chart{display:block;width:100%;height:auto;cursor:crosshair;touch-action:man
 .tile .need{grid-area:need;white-space:nowrap;font-size:.9rem;color:var(--mute)}
 .tile.ok{border-color:#7be0a8}
 .tile.ok .need{color:var(--good)}
+.tile.bad{border-color:var(--bad);background:#2a1a2a}
+.tile.bad .need{color:var(--bad);font-weight:600}
 .used{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
 .used label{color:var(--mute)}
 select{min-height:44px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:0 .6rem}
