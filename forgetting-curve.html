@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Beat the forgetting curve: a memory puzzle. Place a few reviews on a 60-day timeline and see how much you would still remember on exam day and a month later. Cramming against spaced repetition, with every step shown.">
 <title>Beat the forgetting curve: cramming vs spaced repetition, as a puzzle</title><meta name="theme-color" content="#0b1020"><link rel="stylesheet" href="lib/forgetting.css"></head><body>
-<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a href="index.html">Home</a><a href="forgetting-curve.html" aria-current="page">Forgetting curve</a><a href="flashcards.html">Flashcards</a><a href="revision-planner.html">Revision planner</a><a href="nand.html">NAND forge</a><a href="beam-relay.html">Beam relay</a></div></nav>
+<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a href="index.html">Home</a><a class="cur" href="forgetting-curve.html" aria-current="page">Forgetting curve</a><a href="flashcards.html">Flashcards</a><a href="revision-planner.html">Planner</a><a class="x" href="nand.html">NAND forge</a><a class="x" href="beam-relay.html">Beam relay</a></div></nav>
 <main>
 <header class="hero">
 <p class="kicker">Memory puzzle · 60-day timeline</p>
@@ -12,35 +12,32 @@
 <section class="game" aria-label="Puzzle">
 <div class="panel chart-wrap">
 <div class="chart-head"><strong>Chance you still remember the fact</strong><span id="hint">Tap the chart or a day below to add a review</span></div>
+<div class="scores" aria-live="polite">
+<div class="tile exam-t" id="t-exam"><small>Exam day<span class="dd"> (day 30)</span></small><b id="s-exam">0%</b><span class="need">goal 90%</span></div>
+<div class="tile later-t" id="t-later"><small>A month later<span class="dd"> (day 60)</span></small><b id="s-later">0%</b><span class="need">goal 50%</span></div>
+</div>
+<p id="verdict" role="status" aria-live="polite"></p>
 <svg id="chart" viewBox="0 0 640 300" role="img" aria-labelledby="chartdesc"><desc id="chartdesc">Recall over 60 days for the current review plan.</desc></svg>
 <div class="days">
 <p>Review days (before the exam)</p>
 <div class="daygrid" id="days"></div>
 </div>
+<div class="actions"><button type="button" class="go" id="best">Find the best plan</button><button type="button" id="share">Copy link</button><button type="button" id="clear">Clear</button></div>
 </div>
 
 <div class="side">
 <div class="panel">
-<div class="scores">
-<div class="tile exam-t" id="t-exam"><small>Exam day<br>(day 30)</small><b id="s-exam">0%</b><span class="need">goal 90%</span></div>
-<div class="tile later-t" id="t-later"><small>A month later<br>(day 60)</small><b id="s-later">0%</b><span class="need">goal 50%</span></div>
-</div>
-<p id="verdict" role="status" aria-live="polite"></p>
 <div class="used"><label for="n">Reviews allowed</label><select id="n"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select><div class="pips" id="pips" aria-hidden="true"></div></div>
+<div class="try"><span>Try a plan:</span><button type="button" data-p="cram">Cram the last week</button><button type="button" data-p="even">Every 5 days</button><button type="button" data-p="grow">Growing gaps</button></div>
 </div>
-<div class="panel">
-<div class="try"><span>Try:</span><button type="button" data-p="cram">Cram the last week</button><button type="button" data-p="even">Every 5 days</button><button type="button" data-p="grow">Growing gaps</button></div>
-<div class="actions" style="margin-top:.7rem"><button type="button" class="go" id="best">Find the best plan</button><button type="button" id="clear">Clear</button></div>
+<div class="panel lessons">
+<h2>What the puzzle shows</h2>
+<h3>Cramming works, then fades</h3><p>Five reviews in the last week give about 91% on exam day, but only about 6% a month later. The memory never had time to get strong.</p>
+<h3>The first review must come soon</h3><p>A new memory fades within days. Wait five days for the first review and it is already gone, so every later review starts from scratch.</p>
+<h3>Then let the gaps grow</h3><p>Each review at the edge of forgetting makes the memory last longer. Gaps like 1, 3, 7 and 14 days keep recall high on exam day and long after it.</p>
 </div>
 </div>
 </section>
-
-<h2>What the puzzle shows</h2>
-<div class="cards">
-<div class="panel"><h3>Cramming works, then fades</h3><p>Five reviews in the last week give about 91% on exam day, but only about 6% a month later. The memory never had time to get strong.</p></div>
-<div class="panel"><h3>The first review must come soon</h3><p>A new memory fades within days. Wait five days for the first review and it is already gone, so every later review starts from scratch.</p></div>
-<div class="panel"><h3>Then let the gaps grow</h3><p>Each review at the edge of forgetting makes the memory last longer. Gaps like 1, 3, 7 and 14 days keep recall high on exam day and long after it.</p></div>
-</div>
 
 <h2>Your plan, step by step</h2>
 <div class="panel tbl"><table><thead><tr><th>Review day</th><th>Gap</th><th>Recall at that moment</th><th>Result</th><th>Strength after</th></tr></thead><tbody id="steps"></tbody></table></div>
