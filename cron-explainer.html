@@ -5,7 +5,7 @@
 <nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a href="index.html">Home</a><a href="topics.html">Topics</a><a class="cur" href="cron-explainer.html" aria-current="page">Cron explainer</a></div></nav>
 <main>
 <header class="hero">
-<p class="kicker">Developer tool · runs in your browser</p>
+<p class="kicker">Developer tool · in your browser</p>
 <h1>What does this <em>cron line</em> really do?</h1>
 <p class="lead">Type a five-field cron schedule. Each field gets its own colour, its own step-by-step reading, and a map of the next seven days shows every minute it would fire.</p>
 </header>
@@ -15,14 +15,14 @@
 <input id="expr" value="*/15 9-17 * * 1-5" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="tokens err">
 <div id="tokens" class="tokens" aria-live="polite"></div>
 <div id="err" class="err" role="alert"></div>
-<div class="try" role="group" aria-label="Examples"><span>Try:</span><button type="button" data-e="*/15 9-17 * * 1-5">Weekdays, every 15 min</button><button type="button" data-e="0 0 1 * *">Monthly at midnight</button><button type="button" data-e="30 6 * * MON,FRI">Mon &amp; Fri 06:30</button><button type="button" data-e="0 12 13 * 5">Day 13 or a Friday</button><button type="button" data-e="0 */6 * * *">Every 6 hours</button></div>
 <p id="say" class="say" aria-live="polite"></p>
+<div class="try" role="group" aria-label="Examples"><span>Try:</span><button type="button" data-e="*/15 9-17 * * 1-5">Weekdays, every 15 min</button><button type="button" data-e="0 0 1 * *">Monthly at midnight</button><button type="button" data-e="30 6 * * MON,FRI">Mon &amp; Fri 06:30</button><button type="button" data-e="0 12 13 * 5">Day 13 or a Friday</button><button type="button" data-e="0 */6 * * *">Every 6 hours</button></div>
 </section>
 
 <section aria-labelledby="h-week">
 <div class="sec-head"><h2 id="h-week">The next 7 days at a glance</h2><p id="weeksum" class="sub"></p></div>
 <div class="panel week-wrap"><div id="week" class="week" role="img"></div>
-<div class="legend" aria-hidden="true"><span>Runs in that hour:</span><i class="l0"></i>none<i class="l1"></i>1<i class="l2"></i>2–4<i class="l3"></i>5–15<i class="l4"></i>16–60</div></div>
+<div class="legend" aria-hidden="true"><span>Runs in that hour:</span><span><i class="l0"></i>none</span><span><i class="l1"></i>1</span><span><i class="l2"></i>2–4</span><span><i class="l3"></i>5–15</span><span><i class="l4"></i>16–60</span><span><i class="lnow"></i>this hour</span></div></div>
 </section>
 
 <section aria-labelledby="h-fields">
