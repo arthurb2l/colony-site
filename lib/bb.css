@@ -13,8 +13,10 @@ a{color:#9cd3ff}
 @media(max-width:700px){.top{gap:.6rem;padding:.45rem .75rem}.links{gap:.4rem;flex-wrap:nowrap}.links a.x{display:none}.links a{padding:.3rem .65rem;border:1px solid var(--line);border-radius:999px;white-space:nowrap}}
 main{max-width:1240px;margin:0 auto;padding:1rem 1rem 3rem}
 .hero{margin:.3rem 0 1.1rem}
+.what{color:var(--mute);max-width:46rem;margin:-.4rem 0 1rem}.what summary{cursor:pointer;color:var(--acc2);font-weight:600;min-height:44px;display:flex;align-items:center}.what p{margin:.2rem 0 0}
+@media(max-width:700px){.kx{display:none}}
 .kicker{margin:0;color:var(--acc2);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:1rem}
-h1{font-size:clamp(1.75rem,4.6vw,2.8rem);line-height:1.08;letter-spacing:-.015em;margin:.15em 0 .35em;text-wrap:balance;max-width:22ch}
+h1{font-size:clamp(1.75rem,4.6vw,2.8rem);line-height:1.08;letter-spacing:-.015em;margin:.05em 0 .35em;text-wrap:balance;max-width:22ch}
 @media(min-width:960px){h1{max-width:none}}
 h2{font-size:1.3rem;margin:0;letter-spacing:-.01em}
 section>h2{font-size:1.5rem;margin:2.6rem 0 .5rem}
