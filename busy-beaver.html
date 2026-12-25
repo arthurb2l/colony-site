@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Busy beaver lab: build a tiny Turing machine and see how long it runs before it stops. Your browser checks every 2- and 3-state machine to find the busy beavers, and runs the 5-state champion for all 47,176,870 steps.">
 <title>Busy beaver lab: how long can a tiny machine run and still stop?</title><meta name="theme-color" content="#0b1020"><link rel="stylesheet" href="lib/bb.css"></head><body>
-<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a href="index.html">Home</a><a href="busy-beaver.html" aria-current="page">Busy beaver</a><a href="nand.html">NAND forge</a><a href="boolean.html">Boolean lab</a><a href="slits.html">Slit lab</a></div></nav>
+<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a class="x" href="index.html">Home</a><a href="busy-beaver.html" aria-current="page">Busy beaver</a><a class="x" href="nand.html">NAND forge</a><a class="x" href="boolean.html">Boolean lab</a><a class="x" href="slits.html">Slit lab</a><a class="all" href="topics.html">All pages</a></div></nav>
 <main>
 <header class="hero">
 <p class="kicker">Computation · at the edge of what can be known</p>
@@ -24,7 +24,7 @@
 <div class="colR panel">
 <div class="ph"><h2>What it does</h2><span class="code" id="code"></span></div>
 <div class="stage"><canvas id="st" role="img" aria-label="Spacetime picture of the run: each row is the tape at one moment, time going down."></canvas></div>
-<p class="key" aria-hidden="true"><span class="sw one"></span>1 on the tape<span class="sw head"></span>the head<span class="tdown">time runs down ↓</span></p>
+<p class="key" aria-hidden="true"><span class="ki"><span class="sw one"></span>a 1 on the tape</span><span class="ki"><span class="sw head"></span>the head, with its state letter</span><span class="tdown">time runs down ↓</span></p>
 <p id="verdict" class="verdict" role="status" aria-live="polite">Running…</p>
 <p id="cap" class="note"></p>
 </div>
@@ -54,7 +54,7 @@
 <tbody>
 <tr><td>1</td><td>1 step</td><td>1</td><td>1962</td></tr>
 <tr><td>2</td><td>6 steps</td><td>4</td><td>1962, Tibor Radó</td></tr>
-<tr><td>3</td><td>21 steps</td><td>6</td><td>1965, Shen Lin and Tibor Radó</td></tr>
+<tr><td>3</td><td>21 steps</td><td>6 (the 21-step machine leaves 5; a different one leaves 6)</td><td>1965, Shen Lin and Tibor Radó</td></tr>
 <tr><td>4</td><td>107 steps</td><td>13</td><td>1983, Allen Brady</td></tr>
 <tr><td>5</td><td>47,176,870 steps</td><td>4,098</td><td>2024, the Busy Beaver Challenge</td></tr>
 <tr><td>6</td><td>more than 10↑↑15 steps (a tower of fifteen 10s)</td><td>unknown</td><td>open</td></tr>
