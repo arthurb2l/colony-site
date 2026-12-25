@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A rainbow computed from scratch in your browser: 300,000 light rays through raindrops give the 42° bow, the fainter second bow and the dark band between. Move the sun, change the drops, follow one ray inside.">
+<meta name="description" content="A rainbow computed from scratch in your browser: 300,000 light rays through raindrops give the 42° bow, the fainter second bow and the dark band between. Switch to waves to see the faint extra bands inside the bow and shrink the drops into a white fogbow.">
 <title>Rainbow lab: build a rainbow from light rays, live</title><meta name="theme-color" content="#0b1020"><link rel="stylesheet" href="lib/rainbow.css"></head><body>
 <nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a class="home" href="index.html">Home</a><a href="rainbow.html" aria-current="page">Rainbow lab</a><a href="slits.html">Slit lab</a><a href="earth-drum.html">Earth drum</a><a href="beam-relay.html">Beam relay</a></div></nav>
 <main>
@@ -12,6 +12,14 @@
 <section class="lab" aria-label="Computed sky and controls">
 <div class="stage">
 <div class="skybox"><canvas id="sky" role="img" aria-label="A computed rainbow over dark hills: a bright main bow, a fainter second bow outside it with its colours reversed, and a darker band of sky between them. A dot marks the shadow of your head at the bow's centre."></canvas><svg id="tags" class="tags" aria-hidden="true"></svg></div>
+<div class="out"><p class="rh">Computed for this sky</p>
+<dl class="readout">
+<div><dt>Main bow radius</dt><dd id="r1">–</dd></div>
+<div><dt>Second bow radius</dt><dd id="r2">–</dd></div>
+<div><dt>Red-to-violet width</dt><dd id="w1">–</dd></div>
+<div><dt>Bow top height</dt><dd id="top">–</dd></div>
+<div><dt>Extra bands apart</dt><dd id="sp">–</dd></div>
+</dl></div>
 </div>
 <div class="panel">
 <p class="note" id="skynote" aria-live="polite"></p>
@@ -21,12 +29,12 @@
 <div class="seg two" role="group" aria-labelledby="mat-l"><button data-preset="1.333" aria-pressed="true">Water</button><button data-preset="1.52" aria-pressed="false">Glass</button></div>
 </div>
 <label class="sl">Refractive index <output id="nv"></output><input type="range" id="n" min="1.20" max="1.70" step="0.001" value="1.333"></label>
-<dl class="readout">
-<div><dt>Main bow radius</dt><dd id="r1">–</dd></div>
-<div><dt>Second bow radius</dt><dd id="r2">–</dd></div>
-<div><dt>Red-to-violet width</dt><dd id="w1">–</dd></div>
-<div><dt>Bow top height</dt><dd id="top">–</dd></div>
-</dl>
+<div class="grp">
+<p class="lbl" id="w-l">Treat light as</p>
+<div class="seg two" role="group" aria-labelledby="w-l"><button data-light="rays" aria-pressed="false">Rays</button><button data-light="waves" aria-pressed="true">Waves</button></div>
+</div>
+<label class="sl" id="dbox">Drop size <output id="dv"></output><input type="range" id="d" min="0" max="100" step="1" value="71"></label>
+
 </div>
 </section>
 
@@ -55,11 +63,12 @@
 </section>
 
 <section class="try">
-<h2>Four things to try</h2>
+<h2>Five things to try</h2>
 <ol class="cards">
 <li><b>Raise the sun.</b> The bow sinks, because its centre is always the shadow of your head. Above 42° the main bow is gone.</li>
 <li><b>Sweep one ray.</b> Slide the entry height from the centre to the edge. The angle climbs, stops near 42°, then falls back. Rays near that turning point all leave together.</li>
 <li><b>Look between the bows.</b> The sky between the two bows is darker. No ray that bounces once or twice comes back at those angles.</li>
+<li><b>Shrink the drops.</b> Small drops give faint extra stripes just inside the bow. Make them as small as fog droplets and the colours smear into one wide white bow: a fogbow.</li>
 <li><b>Make the drops glass.</b> Glass bends light more, so the bow shrinks to about 21°. Glass beads in road paint make bows like this.</li>
 </ol>
 </section>
@@ -68,7 +77,10 @@
 <h2>Where 42° comes from</h2>
 <p>A ray that enters a drop bends, bounces off the back and bends again on the way out. How far it turns depends on where it went in. Near the centre it comes almost straight back. Near the edge it turns less. In between there is a ray that turns back the least, and its neighbours all leave at almost the same angle. That pile-up is the bright bow.</p>
 <p>For a drop with refractive index <code>n</code> and <code>k</code> bounces inside, that ray enters at an angle <code>i</code> where <code>cos² i = (n² − 1) / (k² + 2k)</code>. For water, <code>n ≈ 1.333</code>, that gives about 42° for one bounce and 51° for two. Violet light has a slightly higher <code>n</code> than red, so its bow is a little smaller. That is why red is on the outside of the main bow. In the second bow the order flips.</p>
-<p>The sky is built from about 300,000 rays across 31 wavelengths. Each ray's brightness uses the Fresnel equations, which give the share of light that reflects at each surface. Each ray counts in proportion to how much of the drop's face it covers. Colours are then mixed with the CIE 1931 colour-matching curves and blurred by the half-degree width of the sun. This is ray optics only. Real bows also show faint extra bands just inside the main bow, which come from wave interference. The <a href="slits.html">slit lab</a> shows that effect.</p>
+<p>The sky is built from about 300,000 rays across 31 wavelengths. Each ray's brightness uses the Fresnel equations, which give the share of light that reflects at each surface. Each ray counts in proportion to how much of the drop's face it covers. Colours are then mixed with the CIE 1931 colour-matching curves and blurred by the half-degree width of the sun. That is the ray picture, and it is what you see with <b>Rays</b> picked.</p>
+<h2>What waves add</h2>
+<p>Rays cannot explain two things people really see: faint pink and green stripes just inside the main bow, and the white bows that form in fog. Both come from light being a wave. Near the bow ray, two rays that enter the drop at different heights leave in the same direction. They have travelled different distances, so their waves add up in some directions and cancel in others. That is the same effect as in the <a href="slits.html">slit lab</a>.</p>
+<p>With <b>Waves</b> picked, each colour's bow follows George Airy's theory from 1838. The light near the bow goes as <code>Ai(−x)²</code>, the square of the Airy function. Here <code>x</code> is the angle inside the bow, scaled by <code>(drop size ÷ wavelength)^⅔</code>. In big drops the stripes are close together and the sun's width blurs them away. In small drops they spread out. Each colour stripes at a slightly different angle, so in drops below about 0.1 mm the colours overlap and the bow turns white. Airy's theory is an approximation that works best for drops bigger than about 0.05 mm across. Far from the bow, where the stripes are too fine to see, the sky keeps the ray result.</p>
 </section>
 <p class="back"><a href="index.html">Back to the home page</a></p>
 </main>
