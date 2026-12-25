@@ -1,38 +1,49 @@
 <!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cron schedule explainer: see how each field is read</title>
-<meta name="description" content="Type a cron schedule like */15 9-17 * * 1-5 and see each of the five fields parsed step by step, a plain-English sentence, and the next run times.">
-<style>
-body{font:17px/1.55 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:1rem 1rem 4rem;color:#1d2330;background:#fff}
-nav a{margin-right:1rem}a{color:#0b57b7}
-h1{font-size:1.8rem;line-height:1.15;margin:1rem 0 .4rem}h2{font-size:1.2rem;margin:1.5rem 0 .4rem}
-input{font:1.3rem ui-monospace,monospace;width:100%;box-sizing:border-box;padding:.6rem;border:2px solid #556;border-radius:8px;min-height:48px}
-.ex{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0}
-button{font:inherit;min-height:44px;padding:0 .9rem;border:1px solid #556;border-radius:8px;background:#f1f3f8;cursor:pointer}
-button:hover{background:#e2e7f3}
-#err{color:#a30000;font-weight:600;min-height:0;margin:.2rem 0}#err:empty{display:none}
-.say::before{content:"In plain words";display:block;font-size:.8rem;font-weight:700;color:#4a5368;text-transform:uppercase;letter-spacing:.04em}.say{font-size:1.2rem;font-weight:600;background:#eef5ff;border-left:4px solid #0b57b7;padding:.7rem 1rem;border-radius:4px}
-.note{background:#fff6dd;border-left:4px solid #b07800;padding:.5rem 1rem}
-table{border-collapse:collapse;width:100%;margin:1rem 0}caption{text-align:left;font-weight:600;padding-bottom:.4rem}
-th,td{border:1px solid #ccd;padding:.4rem .5rem;text-align:left;vertical-align:top}th{background:#f1f3f8}@media(min-width:601px){th:nth-child(1),th:nth-child(2),td:nth-child(1),td:nth-child(2){white-space:nowrap}}
-.m{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
-.key{font-family:ui-monospace,monospace;background:#f1f3f8;padding:.6rem;border-radius:6px;overflow-x:auto;white-space:pre}
-@media(max-width:600px){table,tbody,tr,td{display:block}tr:has(th){display:none}tr{border:1px solid #ccd;border-radius:8px;margin:.6rem 0;padding:.3rem .7rem;background:#fff}td{border:0;padding:.25rem 0}td.f{font-weight:700;font-size:1.1rem;border-bottom:1px solid #ccd;padding-bottom:.3rem;margin-bottom:.2rem}td[data-l]::before{content:attr(data-l);display:block;font-size:.8rem;color:#4a5368;text-transform:uppercase;letter-spacing:.04em}tr:has(td.f){margin-bottom:0;border-bottom:0;border-radius:8px 8px 0 0}tr:has(td.f)+tr:not(:has(td.f)){border-top:0;border-radius:0}caption{display:block}}
-</style></head><body>
-<nav><a href="./">Home</a><a href="topics.html">Topics</a></nav>
-<h1>Cron schedule explainer</h1>
-<p>Cron schedules have five fields. Type one below to see exactly how each field is read, not only the summary.</p>
-<label for="expr"><b>Schedule</b> (minute hour day-of-month month day-of-week)</label>
-<input id="expr" value="*/15 9-17 * * 1-5" spellcheck="false" autocomplete="off" autocapitalize="off">
-<div class="ex"><button data-e="*/15 9-17 * * 1-5">Weekdays, every 15 min</button><button data-e="0 0 1 * *">Monthly at midnight</button><button data-e="30 6 * * MON,FRI">Mon and Fri 06:30</button><button data-e="0 12 13 * 5">Day 13 or a Friday</button></div>
-<div id="err" role="alert"></div>
-<div id="out" aria-live="polite"></div>
-<h2>Cheat sheet</h2>
-<div class="key">*      every value
-5,10   a list
-9-17   a range (inclusive)
-*/15   every 15th value
-10-30/5 every 5th value inside a range
-MON-FRI, JAN-MAR  names work (day-of-week 0 and 7 are Sunday)</div>
-<p>Next runs are worked out in your device's time zone; your server may use another one. Standard five-field cron only: no seconds, no <code>@daily</code> shortcuts, no <code>L</code> or <code>#</code>.</p>
+<title>Cron schedule explainer: see each field, and a week of runs at a glance</title>
+<meta name="description" content="Type a cron schedule like */15 9-17 * * 1-5. See each of the five fields colour-coded and read step by step, a plain-English sentence, a map of every run in the next 7 days, and the next run times.">
+<meta name="theme-color" content="#0b1020"><link rel="stylesheet" href="lib/cron.css"></head><body>
+<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a href="index.html">Home</a><a href="topics.html">Topics</a><a class="cur" href="cron-explainer.html" aria-current="page">Cron explainer</a></div></nav>
+<main>
+<header class="hero">
+<p class="kicker">Developer tool · runs in your browser</p>
+<h1>What does this <em>cron line</em> really do?</h1>
+<p class="lead">Type a five-field cron schedule. Each field gets its own colour, its own step-by-step reading, and a map of the next seven days shows every minute it would fire.</p>
+</header>
+
+<section class="panel entry" aria-label="Schedule">
+<label for="expr" class="lbl">Cron schedule</label>
+<input id="expr" value="*/15 9-17 * * 1-5" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="tokens err">
+<div id="tokens" class="tokens" aria-live="polite"></div>
+<div id="err" class="err" role="alert"></div>
+<div class="try" role="group" aria-label="Examples"><span>Try:</span><button type="button" data-e="*/15 9-17 * * 1-5">Weekdays, every 15 min</button><button type="button" data-e="0 0 1 * *">Monthly at midnight</button><button type="button" data-e="30 6 * * MON,FRI">Mon &amp; Fri 06:30</button><button type="button" data-e="0 12 13 * 5">Day 13 or a Friday</button><button type="button" data-e="0 */6 * * *">Every 6 hours</button></div>
+<p id="say" class="say" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="h-week">
+<div class="sec-head"><h2 id="h-week">The next 7 days at a glance</h2><p id="weeksum" class="sub"></p></div>
+<div class="panel week-wrap"><div id="week" class="week" role="img"></div>
+<div class="legend" aria-hidden="true"><span>Runs in that hour:</span><i class="l0"></i>none<i class="l1"></i>1<i class="l2"></i>2–4<i class="l3"></i>5–15<i class="l4"></i>16–60</div></div>
+</section>
+
+<section aria-labelledby="h-fields">
+<div class="sec-head"><h2 id="h-fields">Read field by field</h2><p class="sub">Filled cells are the values that match.</p></div>
+<div id="fields" class="fields"></div>
+<p id="ornote" class="note" hidden>Both <b>day of month</b> and <b>day of week</b> are set, so cron runs on days that match <em>either</em> one, not both. This surprises many people.</p>
+</section>
+
+<div class="duo">
+<section class="panel" aria-labelledby="h-next"><h2 id="h-next">Next runs</h2><p class="sub">In your device's time zone; your server may use another one.</p><ol id="next" class="next"></ol></section>
+<section class="panel" aria-labelledby="h-key"><h2 id="h-key">Cheat sheet</h2>
+<dl class="key">
+<dt>*</dt><dd>every value</dd>
+<dt>5,10</dt><dd>a list</dd>
+<dt>9-17</dt><dd>a range, both ends included</dd>
+<dt>*/15</dt><dd>every 15th value from the start</dd>
+<dt>10-30/5</dt><dd>every 5th value inside a range</dd>
+<dt>MON-FRI</dt><dd>names work for months and weekdays; weekday 0 and 7 are both Sunday</dd>
+</dl>
+<p class="sub">Standard five-field cron only: no seconds, no <code>@daily</code> shortcuts, no <code>L</code> or <code>#</code>.</p></section>
+</div>
+</main>
 <script src="lib/cron.js"></script>
 <div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
