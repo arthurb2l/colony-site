@@ -1,7 +1,7 @@
 :root{--bg:#070b14;--panel:#111827;--line:#263248;--txt:#e8edf7;--mute:#9aa7bd;--beam:#ff5a5a;--gold:#ffd54a;--ok:#5ee08a;--blue:#6ab7ff}
 *{box-sizing:border-box}
 html{background:#070b14}
-body{margin:0;background-color:var(--bg);background-image:radial-gradient(1200px 600px at 50% -10%,#16213a 0,var(--bg) 60%);background-attachment:fixed;color:var(--txt);font:16px/1.55 system-ui,sans-serif;padding-bottom:4rem}
+body{margin:0;padding-bottom:5rem;background-color:var(--bg);background-image:radial-gradient(1200px 600px at 50% -10%,#16213a 0,var(--bg) 60%);background-attachment:fixed;color:var(--txt);font:16px/1.55 system-ui,sans-serif}
 a{color:var(--blue)}
 .wrap{max-width:860px;margin:0 auto;padding:0 1rem}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;padding:1rem 0}
@@ -28,21 +28,24 @@ h1 em{font-style:normal;color:#ff9a8a}
 .chip.done::after{content:" \2713"}
 .stage{display:grid;gap:1rem;grid-template-columns:1fr}
 @media(min-width:760px){.stage{grid-template-columns:minmax(0,490px) 1fr;align-items:start}}
-.boardbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 20px 60px #0008}
+.boardbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 20px 60px #0008;transition:border-color .3s ease-out,box-shadow .3s ease-out}
+.boardbox.won{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok),0 0 40px #5ee08a44,0 20px 60px #0008}
 svg#board{display:block;width:100%;height:auto;border-radius:10px;touch-action:manipulation;background:#0b1120}
 .cell{fill:#101828;stroke:#1f2b42;stroke-width:1;cursor:pointer}
 .cell:hover{fill:#16223a}
 .cell:focus{stroke:var(--gold);stroke-width:3;outline:none}
-.wall{fill:url(#hatch);stroke:#05070d;stroke-width:1}
+.wall{fill:url(#hatch);stroke:#0b1120;stroke-width:1}
 .fix{stroke:#dfe8f5;stroke-width:6;stroke-linecap:round}
 .mir{stroke:var(--gold);stroke-width:7;stroke-linecap:round;filter:url(#soft)}
 .mirhi{stroke:#fff8d6;stroke-width:2;stroke-linecap:round;opacity:.8}
-.glow{fill:none;stroke:var(--beam);stroke-width:16;stroke-linecap:round;stroke-linejoin:round;opacity:.45;filter:url(#blur)}
-.core{fill:none;stroke:#ffb3b3;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.glow{fill:none;stroke:var(--beam);stroke-width:24;stroke-linecap:round;stroke-linejoin:round;opacity:.75;filter:url(#blur)}
+.core{fill:none;stroke:#ffd6d6;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .flow{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:3 14;stroke-linecap:round;animation:flow .8s linear infinite;opacity:.9}
 @keyframes flow{to{stroke-dashoffset:-34}}
-.tring{fill:none;stroke:#3d8f5f;stroke-width:4}
-.tdot{fill:#2c6b47}
+.tring{fill:none;stroke:#4fc27f;stroke-width:4}
+.tdot{fill:#3f9a64}
+.thalo{fill:none;stroke:#5ee08a;stroke-width:3;opacity:.35;filter:url(#blur2)}
+.lit .thalo{stroke-width:14;opacity:.9}
 .lit .tring{stroke:var(--ok);filter:url(#blur2)}
 .lit .tdot{fill:var(--ok)}
 .lit{animation:pulse 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -100,9 +103,17 @@ form.fb{margin:2.5rem 0}
  .boardbox{max-width:min(490px,calc(100vh - 350px));min-width:340px}
 }
 @media(max-width:600px){
- .top{flex-wrap:nowrap}
- .top nav{flex-wrap:nowrap;gap:.1rem}
- .top nav a{background:none;border:0;padding:.2rem .45rem;font-size:15px;min-height:36px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
- .top nav .xs{display:none}
+ .top{flex-wrap:nowrap;gap:.6rem;padding:.5rem 0}
+ .brand{flex:none}
+ .top nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:.3rem;padding-right:1.5rem;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2rem),transparent)}
+ .top nav::-webkit-scrollbar{display:none}
+ .top nav a{flex:none;padding:.2rem .7rem;font-size:15px;min-height:34px}
  .lead .more{display:none}
+ h1{font-size:1.6rem;margin:.1rem 0 .3rem}
+ .lead{margin-bottom:.4rem}
+ .tabs{margin:.5rem 0}
+ .stage{gap:.6rem}
+ .side{gap:.5rem}
+ .lvlname{font-size:1.2rem!important}
+ .msg{min-height:0;padding:.55rem .8rem}
 }

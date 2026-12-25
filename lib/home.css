@@ -30,7 +30,9 @@ h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.05;letter-spacing:-.02em;margi
 .lead{color:var(--mute);margin:0;font-size:1.1rem;max-width:34rem;text-wrap:pretty}
 .sec{font-size:1.2rem;letter-spacing:-.01em;margin:2.4rem 0 .9rem;padding-top:1rem;border-top:1px solid var(--line)}
 .hero+.sec{border-top:0;padding-top:0;margin-top:0}
-.feat{list-style:none;margin:0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(4,minmax(0,1fr))}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+.feat .wide{grid-column:span 2}
+.feat .wide .card svg{aspect-ratio:64/15}
 @media(max-width:1100px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card{display:flex;flex-direction:column;height:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--fg);transition:border-color .15s ease,transform .15s ease}
 .card:hover{border-color:var(--acc);transform:translateY(-2px)}
@@ -39,7 +41,7 @@ h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.05;letter-spacing:-.02em;margi
 .card .tag{margin:.9rem 1rem 0;color:var(--acc2);font-size:.85rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
 .card strong{margin:.15rem 1rem 0;font-size:1.3rem;line-height:1.2}
 .card .d{margin:.35rem 1rem 1.1rem;color:var(--mute)}
-.c-drum .tag{color:#ff9a6a}.c-beam .tag{color:#ff8a9c}.c-bow .tag{color:#ffd54a}
+.c-drum .tag{color:#ff9a6a}.c-beam .tag{color:#ff8a9c}.c-bow .tag{color:#ffd54a}.c-dlab .tag{color:#ffb454}
 .quick{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr));margin:1rem 0 0}
 .quick a{display:block;padding:.35rem 1rem;border-left:2px solid var(--line);text-decoration:none;color:var(--link)}
 .quick a strong{font-weight:600}
@@ -58,5 +60,5 @@ h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.05;letter-spacing:-.02em;margi
 .foot{border-top:1px solid var(--line);padding:1.2rem 1rem 2rem;text-align:center;color:var(--mute);font-size:1rem}
 .foot a{color:var(--link)}
 @media(max-width:600px){.card svg{aspect-ratio:32/11}.hero{margin:1rem 0 1.4rem}}
-@media(max-width:860px){.hero{grid-template-columns:1fr;gap:1.2rem}.hero-text{max-width:none}.live{aspect-ratio:16/9}.feat,.quick{grid-template-columns:1fr}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:1.2rem}.hero-text{max-width:none}.live{aspect-ratio:16/9}.feat,.quick{grid-template-columns:1fr}.feat .wide{grid-column:auto}.feat .wide .card svg{aspect-ratio:32/15}}
 @media(max-width:640px){.top{flex-wrap:wrap;gap:.2rem .5rem;padding:.5rem .75rem}.links{flex-wrap:wrap;overflow:visible;white-space:normal;gap:.15rem}.links a{padding:.35rem .55rem}.live{aspect-ratio:2/1}}

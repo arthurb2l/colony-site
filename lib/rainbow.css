@@ -20,7 +20,7 @@ h2{font-size:1.35rem;margin:0 0 .8rem;letter-spacing:-.01em}
 
 .lab{display:grid;gap:1rem;align-items:start}
 .drop-lab{margin-top:1.6rem}
-@media(min-width:900px){.lab{grid-template-columns:minmax(0,1fr) 300px;align-items:stretch}.panel{align-content:start}.panel .readout{margin-top:auto}}
+@media(min-width:900px){.lab{grid-template-columns:minmax(0,1fr) 300px;align-items:stretch}.lab .panel{display:flex;flex-direction:column}.lab .panel .readout{margin-top:auto}.lab:first-of-type{align-items:start}}
 .stage{background:#060a16;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}
 canvas{display:block;width:100%}
 .skybox{position:relative}
@@ -28,13 +28,13 @@ canvas{display:block;width:100%}
 .tags text{font:600 13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#e8ecff;paint-order:stroke;stroke:rgba(6,10,22,.82);stroke-width:4px;stroke-linejoin:round}
 .tags .tag{font-size:13.5px;letter-spacing:.01em}
 .tags .dim{fill:#c9d1f2}
-.tags .ldr{fill:none;stroke:rgba(232,236,255,.7);stroke-width:1}
-.tags .end{fill:#e8ecff;stroke:rgba(6,10,22,.8);stroke-width:1.5}
+.tags .pill{fill:rgba(6,10,22,.72);stroke:rgba(232,236,255,.35);stroke-width:1}
+.tags .tag{stroke:none}
 .tags .dot{fill:#fff;stroke:rgba(6,10,22,.8);stroke-width:2}
 #sky{aspect-ratio:3/2;background:#0a0f1c}
 @media(min-width:560px){#sky{aspect-ratio:5/3}}
 @media(min-width:900px){#sky{aspect-ratio:auto;height:min(58vh,560px)}}
-.note{margin:0;padding:.6rem .85rem;border-top:1px solid var(--line);color:var(--mute);min-height:3.2rem}
+.note{margin:0;padding:.55rem .75rem;border-left:3px solid var(--acc);background:rgba(255,255,255,.04);border-radius:8px;color:var(--fg);min-height:3.2rem;line-height:1.4}
 .hud{display:flex;justify-content:space-between;align-items:center;height:2.6rem;padding:0 .85rem;border-bottom:1px solid var(--line);font-weight:600}
 .hint{color:var(--mute);font-weight:400}
 .pair{display:grid}

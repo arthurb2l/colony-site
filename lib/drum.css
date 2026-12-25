@@ -35,9 +35,11 @@ button.go:hover{background:#ffc679}
 .chips button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:650}
 .chips button.draw{border-style:dashed;border-color:var(--acc);color:var(--acc)}
 .chips button.draw[aria-pressed=true]{background:var(--acc);color:#1a1100;border-style:solid}
+@media(min-width:901px){.chips{gap:.3rem}.chips button{padding:0 .62rem}}
 @media(max-width:700px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -1rem;padding:0 1rem}.chips::-webkit-scrollbar{display:none}.chips{padding-right:2.5rem;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2.5rem),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 2.5rem),transparent)}.chips button{flex:none}}
 .stage{position:relative;background:#0b1020;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,180,84,.04),0 18px 50px -24px rgba(90,209,255,.25)}
 .stage canvas{display:block;width:min(100%,66vh);margin:0 auto;aspect-ratio:1/1;touch-action:none;cursor:crosshair}
+@media(min-width:901px){.stage canvas{width:min(100%,max(340px,calc(100vh - 430px)))}}
 .stage.drawing canvas{cursor:cell}
 .hud{position:absolute;inset:0 0 auto 0;white-space:nowrap;display:flex;justify-content:space-between;gap:.6rem;padding:.55rem .8rem;font-size:.95rem;pointer-events:none;background:linear-gradient(#0b1020 30%,rgba(11,16,32,0))}
 .hud .hint{color:var(--mute);text-align:right}
