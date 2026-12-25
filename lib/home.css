@@ -41,6 +41,10 @@ h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.05;letter-spacing:-.02em;margi
 .card .tag{margin:.9rem 1rem 0;color:var(--acc2);font-size:.85rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
 .card strong{margin:.15rem 1rem 0;font-size:1.3rem;line-height:1.2}
 .card .d{margin:.35rem 1rem 1.1rem;color:var(--mute)}
+.feat .full{grid-column:1/-1}
+.card .txt{display:flex;flex-direction:column}
+.c-bill .tag{color:#ffb454}
+@media(min-width:861px){.full .card{flex-direction:row;align-items:center}.full .card svg{width:50%;flex:none;border-bottom:0;border-right:1px solid var(--line)}.full .txt{padding:1rem 1.2rem;max-width:34rem}.full .card strong{font-size:1.6rem}}
 .c-drum .tag{color:#ff9a6a}.c-beam .tag{color:#ff8a9c}.c-bow .tag{color:#ffd54a}.c-dlab .tag{color:#ffb454}
 .quick{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr));margin:1rem 0 0}
 .quick a{display:block;padding:.35rem 1rem;border-left:2px solid var(--line);text-decoration:none;color:var(--link)}

@@ -65,6 +65,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:32px}
 .gauge i{position:absolute;top:-5px;bottom:-5px;width:4px;margin-left:-2px;border-radius:2px;background:var(--fg);box-shadow:0 0 0 2px var(--bg);left:50%;transition:left .5s cubic-bezier(.2,.8,.2,1)}
 .gauge i[hidden]{display:none}
 .vsub{margin:.6rem 0 0;color:var(--mute);font-size:1rem}
+.share{margin:.8rem 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem}.share button.ghost{min-height:44px;color:var(--fg)}#sharemsg{color:var(--mute);font-size:1rem;overflow-wrap:anywhere}
 #hist,#ladder{display:block;width:100%;height:auto}
 .legend{display:flex;flex-wrap:wrap;gap:.25rem .9rem;margin:0 0 .4rem;font-size:1rem;color:var(--mute);align-items:center}
 .legend>span{white-space:nowrap;display:inline-flex;align-items:center;gap:.4rem}.legend .k{display:inline-block;width:14px;height:10px;border-radius:2px}
