@@ -1,0 +1,75 @@
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:1rem;align-items:start}
+.lab .steps{grid-column:1/-1}
+@media(max-width:900px){.lab{grid-template-columns:1fr}}
+.lab .steps{list-style:none;display:flex;padding:.9rem 1.3rem;margin:0;counter-reset:s;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.steps li{counter-increment:s;flex:1 1 0;min-width:0;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.3rem;color:var(--mute);font-size:1rem;white-space:nowrap}
+.steps li::before{content:counter(s);position:relative;z-index:1;display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--bg);border:2px solid var(--line);font-weight:800;font-size:.95rem;color:var(--mute)}
+.steps li::after{content:"";position:absolute;top:calc(.95rem - 1px);left:2.3rem;right:.4rem;height:2px;background:var(--line)}
+.steps li:last-child{flex:none}.steps li:last-child::after{display:none}
+.steps li.now{color:var(--fg);font-weight:650}
+.steps li.now::before{border-color:var(--acc);background:var(--acc);color:#1a1100}
+.steps li.done{color:var(--good)}
+.steps li.done::before{content:"✓";border-color:var(--good);color:var(--good)}
+.steps li.done::after{background:var(--good)}
+.stage{padding:1.3rem;min-height:300px}
+.stage h2{margin:0 0 .5rem;font-size:1.35rem}
+.stage p{margin:.3rem 0 .8rem;color:#d3daf5}
+.stage .mute{color:var(--mute)}
+.card{margin:1rem auto;max-width:460px;text-align:center;background:#0f1630;border:1px solid var(--line);border-radius:16px;padding:1.4rem 1rem}
+.card .w{display:block;font-size:2.2rem;font-weight:800;letter-spacing:.02em;color:var(--fg)}
+.card.rr{border-color:#2b5f73}.card.rr .w{color:#8fe3ff}
+.card.rc{border-color:#7a5421}.card.rc .w{color:var(--acc)}
+.card .m{display:block;font-size:1.6rem;margin-top:.3rem;color:#d3daf5}
+.card .tag{display:inline-block;margin-bottom:.6rem;font-size:1rem;padding:.1rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.tag.rr,.rr{color:#8fe3ff}.tag.rr{border-color:#2b5f73;background:#0f2a36}
+.tag.rc,.rc{color:var(--acc)}.tag.rc{border-color:#7a5421;background:#33240f}
+
+.ans{display:flex;gap:.5rem;max-width:460px;margin:0 auto}
+.ans input{flex:1;min-width:0;min-height:48px;font:inherit;font-size:1.15rem;color:var(--fg);background:#0b1228;border:1px solid var(--line);border-radius:10px;padding:0 .8rem}
+.ans input:focus{border-color:var(--acc2)}
+.row{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.bar{height:6px;border-radius:3px;background:#0f1630;overflow:hidden;margin:.2rem 0 .2rem}
+.bar i{display:block;height:100%;background:var(--acc2);transition:width .3s}
+.fb{min-height:1.6em;text-align:center;font-weight:600}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.sum{font-size:1.4rem;font-weight:800;text-align:center;margin:.4rem 0;font-variant-numeric:tabular-nums}
+.res{display:block;width:100%;height:auto;margin:.6rem 0}
+.res text{fill:#d3daf5;font-size:14px}
+.res .big{font-size:18px;font-weight:800}
+.res .ax{stroke:#26315a}
+.verdict{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:.8rem 0}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.35rem;padding:0;margin:.6rem 0;list-style:none}
+.wl li{background:#0f1630;border:1px solid var(--line);border-radius:10px;padding:.4rem .6rem;font-size:1rem}
+.wl li b{color:var(--acc2)}
+.wl li.x{border-color:#5a2a35}.wl li.y{border-color:#2c5a46}
+.mathq{font-size:2rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:.6rem 0}
+@media(max-width:560px){.stage{padding:1rem}.card .w{font-size:1.9rem}.stage>.cta{justify-content:stretch}.stage>.cta .go{flex:1}}
+.cta{margin:.2rem 0 1rem}
+.res text{font-size:15px}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:.4rem 0 .6rem}.ex .card{margin:0;padding:1rem .6rem}.ex .card .w{font-size:1.6rem}.ex .card .m{font-size:1.25rem}.ex .m.q{color:var(--mute)}
+.lab>*{min-width:0}.ans input{width:100%}.ans button{flex:none}
+
+.card.right{border-color:var(--good)}.card.wrong{border-color:var(--bad)}
+.wl li b{color:var(--fg)}
+.lessons h3{color:var(--fg)}
+
+.stage>.cta{display:flex;justify-content:flex-start;margin:.6rem 0 1.2rem}.go.big{min-height:52px;padding:0 1.6rem;font-size:1.1rem}
+.exl{margin:.2rem 0 .4rem!important;font-size:1rem;font-weight:650;color:var(--mute)!important;text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:560px){.stage>.cta .go{flex:1}}
+
+/* v5: centred evenly spaced stepper, phone nav keeps your place, stronger stage surface */
+.steps li{align-items:center;text-align:center}
+.steps li::after{left:calc(50% + 1.15rem);right:calc(-50% + 1.15rem)}
+.steps li:last-child{flex:1 1 0}
+@media(max-width:560px){.lab .steps{padding:.75rem .3rem}.steps li{font-size:1rem}.steps li::before{width:1.75rem;height:1.75rem}.steps li::after{top:calc(.875rem - 1px);left:calc(50% + 1.05rem);right:calc(-50% + 1.05rem)}}
+.links a.all{color:var(--acc2);border-style:dashed}
+@media(max-width:700px){.top .links{padding-right:.75rem;-webkit-mask-image:none;mask-image:none;overflow:visible}.top .links a{display:none}.top .links a.cur,.top .links a.all{display:inline-block}}
+.stage h2{font-size:1.55rem;font-weight:800;line-height:1.25;letter-spacing:-.01em;margin-bottom:.6rem}
+.exl{color:var(--acc2)!important;margin-top:.4rem!important}
+.lab .stage{background:linear-gradient(180deg,#18223f,#131b35);border-color:#3a4a80;border-top:3px solid var(--acc);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.lab .lessons{background:none;border:0;border-left:1px solid var(--line);border-radius:0;padding:.4rem 0 .4rem 1.3rem}
+@media(max-width:900px){.lab .lessons{border-left:0;border-top:1px solid var(--line);padding:1.2rem 0 0}}
+.lessons h2{margin:0 0 .8rem;font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--acc2)}
+.lessons h3{font-size:1.1rem;font-weight:750;margin:1rem 0 .25rem}.lessons h3:first-of-type{margin-top:0}
+.lessons p{margin:0;color:var(--mute)}
+.hero .lead{max-width:52rem}
