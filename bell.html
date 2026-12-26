@@ -8,14 +8,15 @@
 <header class="hero">
 <p class="kicker">Quantum puzzle<span class="kx"> · Bell's theorem</span></p>
 <h1>Can two players who never talk win <em>more than 3 rounds in 4?</em></h1>
-<p class="lead">Alice and Bob are in separate rooms. Each round a referee flips two coins and gives Alice one bit and Bob the other. Each answers 0 or 1. They win if their answers <b class="same">match</b>, except when both were given 1: then the answers must <b class="diff">differ</b>.</p>
+<p class="lead">Alice and Bob sit in separate rooms. Each round, a referee hands each of them a random bit, and each answers 0 or 1. They win if their answers <b class="same">match</b>, except when both got 1: then the answers must <b class="diff">differ</b>.</p>
 </header>
 
 <section class="panel rules" aria-label="The four kinds of round">
 <table class="rtab"><caption><h2 class="rh">What wins, for each pair of coins</h2></caption>
 <thead><tr><th scope="col">Alice gets</th><th scope="col">Bob gets</th><th scope="col">To win, answers must</th></tr></thead>
 <tbody><tr><td>0</td><td>0</td><td class="same">match</td></tr><tr><td>0</td><td>1</td><td class="same">match</td></tr><tr><td>1</td><td>0</td><td class="same">match</td></tr><tr><td>1</td><td>1</td><td class="diff">differ</td></tr></tbody></table>
-<p class="note">Each of the four rows comes up a quarter of the time. They may agree on a plan beforehand, but once the round starts neither knows the other's bit.</p>
+<ul class="rmini" aria-label="What wins, for each pair of coins"><li><span>Alice <b class="a">0</b> · Bob <b class="b">0</b></span><b class="same">match</b></li><li><span>Alice <b class="a">0</b> · Bob <b class="b">1</b></span><b class="same">match</b></li><li><span>Alice <b class="a">1</b> · Bob <b class="b">0</b></span><b class="same">match</b></li><li><span>Alice <b class="a">1</b> · Bob <b class="b">1</b></span><b class="diff">differ</b></li></ul>
+<p class="note">Each case comes up a quarter of the time. They can agree a plan first, but during a round neither knows the other's bit.</p>
 </section>
 </div>
 
@@ -38,7 +39,7 @@
 <div class="panel score">
 <p class="big"><span id="cpct">75%</span><small id="cwhy">3 of the 4 kinds of round won</small></p>
 <div class="meter" aria-hidden="true"><i id="cbar"></i><s class="m75"></s><s class="m85"></s></div>
-<p class="mkeys" aria-hidden="true"><span><s class="lk"></s>75% ordinary limit</span><span><s class="lk q"></s>85.4% quantum limit</span></p>
+<div class="mscale" aria-hidden="true"><span class="t75">75% ordinary limit</span><span class="t85">85.4% quantum limit</span></div>
 <button type="button" class="go" id="cplay">Play 1,000 rounds</button>
 <canvas id="cdots" class="dots" width="400" height="100" aria-hidden="true"></canvas>
 <p id="cres" class="res" aria-live="polite"></p>
@@ -70,7 +71,7 @@
 <div class="panel score">
 <p class="big"><span id="qpct">75%</span><small id="qwhy">average over the four kinds of round</small></p>
 <div class="meter" aria-hidden="true"><i id="qbar" class="q"></i><s class="m75"></s><s class="m85"></s></div>
-<p class="mkeys" aria-hidden="true"><span><s class="lk"></s>75% ordinary limit</span><span><s class="lk q"></s>85.4% quantum limit</span></p>
+<div class="mscale" aria-hidden="true"><span class="t75">75% ordinary limit</span><span class="t85">85.4% quantum limit</span></div>
 <div id="qtab" class="quad" aria-live="polite"></div>
 <button type="button" class="go" id="qplay">Play 1,000 rounds</button>
 <canvas id="qdots" class="dots" width="400" height="100" aria-hidden="true"></canvas>
