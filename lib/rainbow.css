@@ -10,9 +10,9 @@ a{color:#9cd3ff}
 .links a{color:var(--mute);text-decoration:none;padding:.45rem .7rem;border-radius:8px;flex:none}
 .links a:hover{color:var(--fg);background:var(--panel)}
 .links a[aria-current]{color:var(--fg);background:var(--panel2)}
-@media(max-width:700px){.top{flex-wrap:wrap;gap:.25rem .5rem;padding:.45rem .75rem}.links{flex:1 1 0;flex-wrap:wrap;overflow:visible;gap:.3rem}.links a{padding:.4rem .65rem;border:1px solid var(--line)}.links .home{display:none}}
-main{max-width:1240px;margin:0 auto;padding:1rem 1rem 3.5rem}
-.hero{margin:.4rem 0 1rem}
+@media(max-width:700px){.top{gap:.6rem;padding:.45rem 0 .45rem .75rem}.links{flex:1 1 0;gap:.3rem;padding-right:2rem;mask-image:linear-gradient(90deg,#000 calc(100% - 2.2rem),transparent);-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 2.2rem),transparent)}.links a{padding:.4rem .65rem;border:1px solid var(--line)}}
+main{max-width:1240px;margin:0 auto;padding:1rem 1rem 4.5rem}
+.hero{margin:.2rem 0 .9rem}
 .kicker{margin:0;color:var(--acc2);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:1rem}
 h1{font-size:clamp(1.75rem,4.6vw,2.7rem);line-height:1.08;letter-spacing:-.015em;margin:.15em 0 .3em;text-wrap:balance}
 h2{font-size:1.35rem;margin:0 0 .8rem;letter-spacing:-.01em}
@@ -32,9 +32,9 @@ canvas{display:block;width:100%}
 .tags .tag{stroke:none}
 .tags .dot{fill:#fff;stroke:rgba(6,10,22,.8);stroke-width:2}
 #sky{aspect-ratio:3/2;background:#0a0f1c}
-@media(min-width:900px){.lab:first-of-type{align-items:stretch}.lab:first-of-type .stage{display:flex;flex-direction:column}.skybox{flex:1;min-height:460px}.skybox #sky{position:absolute;inset:0;height:100%;aspect-ratio:auto}}
+@media(min-width:900px){.lab:first-of-type{align-items:stretch}.lab:first-of-type .stage{display:flex;flex-direction:column}.skybox{flex:1;min-height:400px}.skybox #sky{position:absolute;inset:0;height:100%;aspect-ratio:auto}}
 @media(min-width:560px){#sky{aspect-ratio:5/3}}
-.note{margin:0;padding:.55rem .75rem;border-left:3px solid var(--acc);background:rgba(255,255,255,.04);border-radius:8px;color:var(--fg);min-height:3.2rem;line-height:1.4}
+.note{margin:0;padding:.55rem .75rem;border-left:3px solid var(--acc);background:rgba(255,255,255,.04);border-radius:8px;color:var(--fg);min-height:3.2rem;line-height:1.38}
 .hud{display:flex;justify-content:space-between;align-items:center;height:2.6rem;padding:0 .85rem;border-bottom:1px solid var(--line);font-weight:600}
 .hint{color:var(--mute);font-weight:400}
 .pair{display:grid}
@@ -42,10 +42,10 @@ canvas{display:block;width:100%}
 #plot{aspect-ratio:4/3;border-top:1px solid var(--line)}
 @media(min-width:620px){.pair{grid-template-columns:1fr 1fr}#plot{border-top:0;border-left:1px solid var(--line)}}
 
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;display:grid;gap:.85rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;display:grid;gap:.7rem}
 .lbl{margin:0 0 .35rem;color:var(--mute)}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:#0a1024;border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
-.seg button{border:0;background:transparent;min-height:42px;border-radius:7px;padding:0 .4rem}
+.seg button{border:0;background:transparent;min-height:40px;border-radius:7px;padding:0 .4rem}
 .seg button[aria-pressed=true]{background:var(--acc);color:#1a1100;font-weight:700}
 .sl{display:block;color:var(--mute)}
 .sl output{float:right;color:var(--fg);font-variant-numeric:tabular-nums;font-weight:600}
@@ -74,3 +74,7 @@ section.try,section.rule{margin-top:2.6rem}
 .rule p{max-width:46rem;color:var(--mute)}
 code{background:var(--panel2);color:var(--fg);padding:.05em .35em;border-radius:4px;white-space:nowrap}
 .back{margin-top:2rem}
+
+@media(max-width:899px){.lab.sky-lab{gap:0}.sky-lab .stage{display:contents}.sky-lab .skybox{order:1;background:#060a16;border:1px solid var(--line);border-radius:14px 14px 0 0;overflow:hidden}.sky-lab .panel{order:2;border-radius:0;border-top:0}.sky-lab .panel>.sl:first-of-type{order:-1}.sky-lab .out{order:3;border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;overflow:hidden}}
+.tags .ldr{stroke:rgba(232,236,255,.75);stroke-width:1.2;fill:none}
+.tags .anc{fill:#e8ecff;stroke:rgba(6,10,22,.8);stroke-width:1.5}
