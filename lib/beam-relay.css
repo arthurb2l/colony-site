@@ -169,3 +169,22 @@ body>div[style*="position:fixed"]{position:static!important;margin-top:2rem}
  .rd svg{width:44px;height:44px}
 }
 .rh,.rd figcaption{font-size:16px}
+
+/* v-next 3: board anchors the desktop layout, one secondary button style, shorter intro */
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--txt);text-decoration:none;padding:0 1.1rem}
+.btn.ghost:hover{border-color:var(--mute);background:#16203a}
+h1{margin-bottom:.7rem}
+.lead{text-wrap:pretty}
+@media(min-width:760px){
+ .wrap{max-width:1120px}
+ main{display:grid;grid-template-columns:minmax(0,min(600px,calc(100vh - 100px),calc(100svh - 100px))) minmax(0,1fr);column-gap:2.2rem;align-items:start}
+ main>*{grid-column:1/-1}
+ .stage{display:contents}
+ .boardbox{grid-column:1;grid-row:1/6;max-width:none;min-width:0;align-self:start;margin-top:.4rem}
+ main>h1{grid-column:2;grid-row:1;margin-top:.2rem}
+ main>.lead{grid-column:2;grid-row:2;max-width:60ch}
+ main>.tabs{grid-column:2;grid-row:3}
+ main>.chips{grid-column:2;grid-row:4;grid-template-columns:repeat(6,1fr)}
+ .side{grid-column:2;grid-row:5}
+ h1{font-size:2.4rem}
+}
