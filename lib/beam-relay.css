@@ -188,3 +188,28 @@ h1{margin-bottom:.7rem}
  .side{grid-column:2;grid-row:5}
  h1{font-size:2.4rem}
 }
+
+/* v-next 4: segmented mode control, controls and a key right under the board */
+.tabs{display:inline-flex;gap:0;padding:4px;background:#0b1120;border:1px solid var(--line);border-radius:12px}
+.tabs button{border-color:transparent;background:transparent;color:var(--mute);border-radius:8px;min-height:40px}
+.tabs button:hover{border-color:transparent;color:var(--txt);background:#141e33}
+.tabs button[aria-pressed=true]{background:#1d2a47;border-color:#3b5a8f;color:#fff;box-shadow:0 1px 0 #ffffff14 inset}
+.under{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem .8rem;padding:.6rem .2rem .1rem}
+.key{display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:0;padding:0;list-style:none;color:var(--mute);font-size:16px}
+.key li{display:flex;align-items:center;gap:.35rem;white-space:nowrap}
+.key svg{width:20px;height:20px;flex:none}
+.kcell{fill:#101828;stroke:#2a3854}
+.kwall{fill:#2c3856}
+.kwl{stroke:#5a6a96;stroke-width:3}
+.kfix{stroke:#dfe8f5;stroke-width:2.5;stroke-linecap:round}
+.ksplit{fill:#13304d;stroke:var(--blue);stroke-width:1.8}
+.ktgt{fill:none;stroke:var(--ok);stroke-width:2}
+.ctl{margin-left:auto}
+.ctl .btn{min-height:40px}
+.make .ctl{display:none}
+@media(max-width:600px){.tabs{display:flex}.key{font-size:16px;gap:.25rem .8rem}.under{padding-top:.45rem}}
+@media(min-width:760px){main>.tabs{justify-self:start}}
+
+/* v-next 5: on phone the 'Your move' line sits right above the board */
+@media(max-width:759px){.stage{display:flex;flex-direction:column}.side{display:contents}.stage>.side>*{margin-top:0}#msg{order:-1;min-height:0;padding:.5rem .8rem}}
+.pills a{border-color:transparent;background:transparent;color:var(--mute)}.pills a:hover{color:var(--ink,#e8ecff);border-color:var(--line)}
