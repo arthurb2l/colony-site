@@ -15,6 +15,7 @@
 <div class="cv"><canvas id="cv" width="600" height="600" aria-label="The growing crystal on a honeycomb grid. Ice is pale; the blue around it is vapour, darker where the crystal has used it up. Tap a cell to see its next step."></canvas><p class="busy" id="busy" hidden>Growing…</p></div>
 <div class="under"><ul class="key" aria-label="Colour key"><li><i class="k-new"></i>new ice</li><li><i class="k-old"></i>old ice</li><li><i class="k-air"></i>vapour</li><li><i class="k-dry"></i>used up</li></ul>
 <div class="seg sm" id="shade" role="group" aria-label="Shade the ice by"><button type="button" data-s="rings" aria-pressed="true">Growth rings</button><button type="button" data-s="thick" aria-pressed="false">Thickness</button></div></div>
+<div class="dock" id="dock" role="group" aria-label="Quick controls"><button type="button" class="go" id="dgo">Pause</button><label class="dl" for="dbeta">Vapour β <output id="dbetav">0.40</output></label><input type="range" id="dbeta" min="30" max="95" value="40"></div>
 </div>
 
 <div class="side">
