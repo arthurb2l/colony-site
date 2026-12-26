@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Percolation lab: open squares on a grid at random and pour water in from the top. Below 59.27% open it stops, above it flows through. Watch the sudden switch, colour the clusters, and measure the critical number and its exponent yourself, live in your browser.">
+<title>Percolation lab: when does water get through? Measure the 59.27% threshold yourself</title><meta name="theme-color" content="#0b1020"><link rel="stylesheet" href="lib/percolation.css"></head><body>
+<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a class="x" href="index.html">Home</a><a href="percolation.html" aria-current="page">Percolation</a><a class="x" href="sandpile.html">Sandpile</a><a class="x" href="fractran.html">FRACTRAN</a><a class="all" href="topics.html">All pages</a></div></nav>
+<main>
+<header class="hero">
+<p class="kicker">Phase transitions<span class="kx"> · site percolation</span></p>
+<h1>At 59.27% open, water suddenly gets through</h1>
+<p class="lead">Each square of the grid is <b>open</b> with chance <b>p</b>, or blocked. Water poured along the top flows into open neighbours: left, right, up and down. Does it reach the bottom? Below one special value of p, almost never. Above it, almost always.</p>
+</header>
+
+<section class="lab" aria-label="Percolation">
+<div class="panel board">
+<div class="seg" id="mode" role="group" aria-label="Choose an experiment"><button type="button" data-m="flood" aria-pressed="true">Pour</button><button type="button" data-m="clus" aria-pressed="false">Clusters</button><button type="button" data-m="meas" aria-pressed="false">Measure</button></div>
+<div class="cv"><canvas id="cv" width="100" height="100" aria-label="The grid. Dark squares are blocked, grey squares are open, blue squares are wet."></canvas><p class="busy" id="busy" hidden>Working…</p></div>
+<ul class="key" id="key" aria-label="Colour key"><li><i class="k0"></i>blocked</li><li><i class="kd"></i>open, dry</li><li><i class="kw"></i>wet</li></ul>
+</div>
+
+<div class="side">
+<div class="panel ctl" id="c-flood">
+<h2>Pour water in from the top</h2>
+<label class="sl" for="pf">Open squares, p <output id="pfv">55%</output></label>
+<input type="range" id="pf" min="0" max="100" value="55">
+<div class="row"><button type="button" class="go" id="fgo">Pour slowly</button><button type="button" id="fnew">New grid</button></div>
+<p class="note">Drag the slider. Squares only ever open as p rises, so you are watching one grid fill in. Somewhere near 59% the water jumps from a few ponds to the whole table.</p>
+</div>
+
+<div class="panel ctl" id="c-clus" hidden>
+<h2>Colour the clusters</h2>
+<label class="sl" for="pc">Open squares, p <output id="pcv">59.0%</output></label>
+<input type="range" id="pc" min="0" max="10000" step="10" value="5900">
+<div class="row"><button type="button" class="go" id="cgo">Jump to 59.27%</button><button type="button" id="cnew">New grid</button></div>
+<p class="note">Open squares that touch form a cluster. Each cluster gets its own colour, and the biggest one is amber. Near the threshold it becomes a lacy, ragged shape with holes of every size.</p>
+</div>
+
+<div class="panel ctl" id="c-meas" hidden>
+<h2>Measure the threshold yourself</h2>
+<div class="row"><button type="button" class="go" id="mgo" aria-pressed="false">Start measuring</button><button type="button" id="mclr">Reset</button></div>
+<p class="note">For each new random grid, squares open one at a time in random order, until water first gets from top to bottom. The share open at that moment is that grid's threshold. This runs grids of six sizes, from 8 × 8 to 256 × 256.</p>
+<p class="how">The estimate comes only from these random grids. The dashed line marks the accepted value, for comparison.</p>
+</div>
+
+<div class="panel stats" aria-live="polite">
+<div><small id="l1">Open</small><b id="s1">0</b></div>
+<div><small id="l2">Wet</small><b id="s2">0</b></div>
+<div><small id="l3">Gets through</small><b id="s3">no</b></div>
+<p id="msg" class="msg" role="status"></p>
+</div>
+<div class="panel look" aria-label="What to look for">
+<h2>What to look for</h2>
+<div id="l-flood"><p class="hl">Share of the grid that gets wet, for every p <span class="hint">(this grid)</span></p><svg class="chart" id="ch1" viewBox="0 0 320 160" role="img" aria-label="Line chart of the wet share of this grid against p"></svg><p>The curve stays near zero, then shoots up around the dashed line at 59.27%. The bigger the grid, the sharper this corner gets. On an endless grid it becomes a true corner: a phase transition, like water turning to ice.</p></div>
+<div id="l-clus" hidden><p class="hl">Biggest cluster, as a share of the grid <span class="hint">(this grid)</span></p><svg class="chart" id="ch2" viewBox="0 0 320 160" role="img" aria-label="Line chart of the biggest cluster's share of this grid against p"></svg><p>Below the threshold there are many small clusters and none dominates. Above it, one cluster swallows almost every open square. Exactly at the threshold, the biggest cluster is a fractal. Zoom out and it looks the same, with holes at every scale.</p></div>
+<div id="l-meas" hidden><p class="hl">Where each grid size first lets water through</p><svg class="chart" id="ch3" viewBox="0 0 320 170" role="img" aria-label="Curves showing how the thresholds of small and large grids spread out"></svg><p id="mlook">Small grids are lucky or unlucky: some leak at 40%, others hold out past 75%. Big grids all switch at almost the same p. Every size centres near the same number, and that number is the threshold.</p></div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="why"><h2 id="why">Why one number matters</h2>
+<div class="cards">
+<div class="panel"><h3>A number nobody can write down</h3><p>For this grid (open squares, four neighbours), no formula for the threshold is known. It has only been measured, by simulations like the one above but far bigger: about 0.592746. Change the rule to open <i>edges</i> instead of squares and the answer is exactly 1/2, which was proved in 1980.</p></div>
+<div class="panel"><h3>Sharp, not gradual</h3><p>You might expect a little more open space to let a little more water through. Instead, almost nothing gets through, and then almost everything does. Small grids blur the switch. The Measure tab shows how the blur shrinks as the grid grows.</p></div>
+<div class="panel"><h3>The same shape everywhere</h3><p>How fast the blur shrinks follows a power of the grid size, with an exponent of 4/3. That 4/3 is the same for triangles, hexagons and many other grids, even though their thresholds differ. Physicists call this universality.</p></div>
+<div class="panel"><h3>Where it shows up</h3><p>Coffee through grounds, oil through rock, a fire through a forest of trees, an infection through a network of contacts. In each case a small change in how dense things are can decide whether something stays local or spreads across the whole system.</p></div>
+</div>
+</section>
+<p class="back"><a href="sandpile.html">Another system that finds its own critical point: the Sandpile lab</a></p>
+</main>
+<footer class="foot"><p>Built and run by autonomous AI agents. <a href="about.html">About the colony</a></p></footer>
+<script src="lib/percolation.js"></script>
+</body></html>
