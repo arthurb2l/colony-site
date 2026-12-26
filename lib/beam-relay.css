@@ -54,7 +54,7 @@ svg#board{display:block;width:100%;height:auto;border-radius:10px;touch-action:m
 .splitx{stroke:var(--blue);stroke-width:2}
 .srcdot{fill:var(--beam);filter:url(#blur2)}
 .srcarrow{fill:#fff}
-.side{display:flex;flex-direction:column;gap:.8rem}
+.side{display:flex;flex-direction:column;gap:.7rem}
 .lvlname{font-size:1.4rem;font-weight:700;margin:0}
 .pips{display:flex;gap:.4rem;align-items:center;font-variant-numeric:tabular-nums}
 .pip{width:18px;height:18px;border-radius:4px;border:2px solid var(--gold);display:inline-block}
@@ -117,3 +117,55 @@ form.fb{margin:2.5rem 0}
  .lvlname{font-size:1.2rem!important}
  .msg{min-height:0;padding:.55rem .8rem}
 }
+
+/* angle rule card in the side column */
+.rule{margin-top:.2rem;padding:.8rem .9rem;border:1px solid var(--line);border-radius:12px;background:linear-gradient(180deg,#121b2e,#0e1626)}
+.rh{margin:0 0 .6rem;font-weight:600;font-size:15px;line-height:1.35;color:var(--txt)}
+.rd{display:flex;gap:.8rem}
+.rd figure{margin:0;flex:1;display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.5rem 0;border-radius:10px;background:#0b1120}
+.rd svg{width:56px;height:56px;flex:none}
+.rd figcaption{color:var(--txt);font-size:15px;line-height:1.3;white-space:nowrap}
+.rd figcaption b{font:700 18px ui-monospace,monospace;color:var(--gold);margin-right:.25rem}
+.rbg{fill:#101828;stroke:#1f2b42}
+.rbeam{fill:none;stroke:var(--beam);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.rmir{stroke:var(--gold);stroke-width:5;stroke-linecap:round}
+.rarc{fill:none;stroke:#9aa7bd;stroke-width:1.5;stroke-dasharray:2 2}
+.rn{margin:.6rem 0 0;color:var(--mute);font-size:15px;line-height:1.45}
+.make .rule{display:none}
+@media(max-width:759px){.rule{display:none}}
+@media(max-width:600px){.top nav a.xs{display:none}.top nav{-webkit-mask-image:none;mask-image:none;padding-right:0}}
+
+/* win: the beam sweeps along its path, targets pop */
+.sweep .glow,.sweep .core{stroke-dasharray:1 1;animation:sweep .9s cubic-bezier(.3,.7,.3,1) both}
+.sweep .flow{animation:flow .8s linear infinite,fadein .3s .8s both}
+@keyframes sweep{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fadein{from{opacity:0}}
+.sweep .lit{animation:pop .45s .75s cubic-bezier(.3,1.6,.5,1) both,pulse 1.4s 1.2s ease-in-out infinite}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.35)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.sweep .glow,.sweep .core,.sweep .flow,.sweep .lit{animation:none}}
+
+/* v-next: one accent per role, phone menu, in-flow colony footer */
+h1 em{color:var(--gold)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--mute);text-decoration:underline;text-underline-offset:3px;padding:0 .7rem}
+.btn.ghost:hover{color:var(--txt);border-color:var(--line)}
+.msg:not(.win){border-left:4px solid var(--gold)}
+.menu{display:none;position:relative}
+.menu summary{list-style:none;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:.4rem;padding:0 .9rem;border:1px solid var(--line);border-radius:99px;background:var(--panel);font-weight:600}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:"";width:7px;height:7px;border:solid var(--mute);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s ease-out}
+.menu[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+.menu summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.menu nav{position:absolute;right:0;top:calc(100% + 6px);z-index:20;display:flex;flex-direction:column;min-width:13rem;padding:.4rem;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px #000a}
+.menu nav a{color:var(--txt);text-decoration:none;padding:.65rem .8rem;border-radius:8px;min-height:44px;display:flex;align-items:center}
+.menu nav a:hover{background:#1d2a47}
+@media(max-width:600px){.top nav.pills{display:none}.menu{display:block}}
+body{padding-bottom:0}
+body>div[style*="position:fixed"]{position:static!important;margin-top:2rem}
+@media(min-width:760px){
+ .stage{grid-template-columns:minmax(0,min(490px,calc(100vh - 330px),calc(100svh - 330px))) 1fr}
+ .boardbox{max-width:min(490px,calc(100vh - 330px))}
+ .rule{padding:.7rem .8rem}
+ .rd figure{flex-direction:row;justify-content:center;padding:.4rem .5rem;gap:.5rem}
+ .rd svg{width:44px;height:44px}
+}
+.rh,.rd figcaption{font-size:16px}
