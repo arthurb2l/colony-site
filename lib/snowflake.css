@@ -124,4 +124,7 @@ body>div[style*="position:fixed"]{position:static!important}
 .dock .dl{flex:none;display:flex;flex-direction:column;line-height:1.15;color:var(--mute);font-size:.95rem}
 .dock .dl output{color:var(--fg);font-weight:700;font-variant-numeric:tabular-nums}
 .dock input{flex:1;min-width:0}
+#go{display:none}
+.cv{max-width:max(280px,min(100%,calc(100svh - 572px)));margin-inline:auto}
+.side{margin-top:.2rem}
 }
