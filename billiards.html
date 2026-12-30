@@ -4,9 +4,9 @@
 <nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a href="index.html">Home</a><a href="billiards.html" aria-current="page">Quantum billiards</a><a href="drum.html">Drum lab</a><a href="slits.html">Slit lab</a><a href="rainbow.html">Rainbow lab</a><a href="beam-relay.html">Beam relay</a><a class="all" href="index.html">All pages</a></div></nav>
 <main>
 <header class="hero">
-<p class="kicker">Quantum chaos · 200 energy levels, solved live in your browser</p>
+<p class="kicker">Quantum chaos · 200 levels solved in your browser</p>
 <h1>Can a quantum particle tell you that a table is <em>chaotic</em>?</h1>
-<p class="lead">A ball on a rectangular table bounces in a tidy pattern. On a stadium-shaped table its path turns chaotic. A quantum particle has no path at all, only energy levels. Yet the gaps between those levels show which kind of table it is on. Pick a table and see for yourself.</p>
+<p class="lead"><span class="lfull">A ball on a rectangular table bounces in a tidy pattern. On a stadium-shaped table its path turns chaotic. A quantum particle has no path at all, only energy levels. Yet the gaps between those levels show which kind of table it is on. Pick a table and see for yourself.</span><span class="lshort">A quantum particle has no path, only energy levels. Their gaps still show whether a ball on the table would move chaotically.</span></p>
 </header>
 
 <section class="lab" aria-label="Quantum billiards lab">
@@ -15,6 +15,7 @@
 <button type="button" data-k="rect" aria-pressed="false">Rectangle</button><button type="button" data-k="circle" aria-pressed="false">Circle</button><button type="button" data-k="stadium" aria-pressed="true">Stadium</button><button type="button" data-k="sinai" aria-pressed="false">Sinai</button><button type="button" data-k="full" aria-pressed="false">Full stadium</button><button type="button" data-k="draw" aria-pressed="false" class="draw">Draw one</button>
 </div></div>
 <p id="tabnote" class="tabnote"></p>
+<a id="vmini" class="vmini" href="#verdict" aria-hidden="true" tabindex="-1">Solving…</a>
 <div class="stage" id="stagewrap">
 <div class="hud"><div class="seg" role="group" aria-label="View"><button type="button" id="vBall" aria-pressed="true">Ball</button><button type="button" id="vWave" aria-pressed="false">Quantum wave</button></div><button type="button" id="shot" class="ghost">New shot</button></div>
 <canvas id="stage" role="img" aria-label="The billiard table"></canvas>
@@ -27,7 +28,7 @@
 </div>
 
 <div class="colR">
-<div class="card verdict" aria-live="polite">
+<div class="card verdict" id="verdict" aria-live="polite">
 <p class="eyebrow">Verdict from the energy levels alone</p>
 <p id="vtext" class="vtext">Solving…</p>
 <div class="gauge" aria-hidden="true"><div class="track"><b class="tk" style="left:23.8%"></b><b class="tk" style="left:75.1%"></b><i id="needle" hidden></i></div><div class="tkl"><span class="pz" style="left:0">Regular</span><span style="left:23.8%">0.386</span><span style="left:75.1%">0.531</span><span class="wz" style="left:auto;right:0">Chaotic</span></div></div>
