@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Make a working sundial for exactly where you live. Pick a city or share your location, watch the shadow move, then print a true-size dial and gnomon to cut out. Hour lines, longitude and equation-of-time corrections are all computed in your browser.">
+<title>Sundial maker: print a working sundial for your exact place</title><meta name="theme-color" content="#0b1020"><link rel="stylesheet" href="lib/sundial.css"></head><body>
+<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a class="home" href="index.html">Home</a><a href="sundial.html" aria-current="page">Sundial maker</a><a href="rainbow.html">Rainbow lab</a><a href="sunrise.html">Sunrise times</a><a href="beam-relay.html">Beam relay</a></div></nav>
+<main>
+<header class="hero">
+<p class="kicker">Make it · print it · read the sun</p>
+<h1>A sundial computed for exactly where you live</h1>
+<p class="lead">No two places get the same sundial. Choose yours and your browser works out every hour line, the angle of the gnomon and the minutes to add each month. Then print it and cut it out.</p>
+</header>
+
+<section class="lab" aria-label="Your sundial and its controls">
+<div class="stage">
+<svg id="dial" role="img" aria-label="Sundial"></svg>
+<div class="side">
+<p class="place-line"><span id="place-line"></span> <a href="#place">Change place</a></p>
+<dl class="readout" aria-live="polite">
+<div><dt>Clock (standard)</dt><dd id="r-clock">–</dd></div>
+<div><dt>Dial shows</dt><dd id="r-dial">–</dd></div>
+<div><dt>Difference</dt><dd id="r-diff">–</dd></div>
+<div><dt>Sun</dt><dd id="r-sun">–</dd></div>
+<div><dt>Sun due south/north</dt><dd id="r-noon">–</dd></div>
+<div><dt>Gnomon</dt><dd><span id="gn-angle">–</span> · <span id="gn-size">–</span></dd></div>
+</dl>
+<p class="hint">Drag across the dial to move the sun. The orange dashes show the path of the shadow's tip today.</p>
+<div class="btns out"><button type="button" id="print" class="go">Print dial and gnomon</button><button type="button" id="download">Download SVG</button></div>
+</div>
+</div>
+<div class="panel">
+<fieldset class="place" id="place"><legend>1 · Your place</legend>
+<label class="row" for="city"><span>City</span><select id="city"></select></label>
+<button type="button" id="geo" class="ghost">Use my location</button>
+<p id="geo-msg" class="small" aria-live="polite"></p>
+<div class="nums">
+<label for="lat"><span>Latitude</span><input id="lat" type="number" step="0.01" min="-80" max="80" inputmode="decimal"></label>
+<label for="lon"><span>Longitude</span><input id="lon" type="number" step="0.01" min="-180" max="180" inputmode="decimal"></label>
+<label for="tz"><span>UTC offset (h)</span><input id="tz" type="number" step="0.25" min="-12" max="14" inputmode="decimal"></label>
+</div>
+<p class="small">South and west are negative. UTC offset is your standard time, without summer time.</p>
+<p id="warn" class="warn" hidden></p>
+</fieldset>
+<fieldset class="mode"><legend>2 · The lines show</legend>
+<label><input type="radio" name="mode" value="clock" id="m-clock" checked> Clock time for your time zone</label>
+<label><input type="radio" name="mode" value="solar" id="m-solar"> Local solar time (noon is due south or north)</label>
+</fieldset>
+<fieldset class="when"><legend>3 · Move the sun</legend>
+<label class="row" for="date"><span>Date <output id="date-out"></output></span><input id="date" type="date"></label>
+<label class="slide" for="time"><span>Clock <output id="time-out"></output></span><input id="time" type="range" min="0" max="23.99" step="0.0833"></label>
+<div class="btns"><button type="button" id="now">Now</button><button type="button" id="play-day">Play the day</button><button type="button" id="play-year">Play the year</button></div>
+</fieldset>
+</div>
+</section>
+
+<section class="explain">
+<div class="cols">
+<div>
+<h2>Make it in twenty minutes</h2>
+<ol class="steps">
+<li><b>Print</b> both pages at 100% scale (turn off “fit to page”). Check that the black bar measures 100 mm.</li>
+<li><b>Glue</b> the dial onto stiff card or thin board. Cut out the gnomon, the triangle, from card too.</li>
+<li><b>Fold</b> the gnomon's tab and glue it along the thick orange line, so the triangle stands upright. Its sloped edge starts at the big dot and rises over the small one.</li>
+<li><b>Level</b> the dial on a flat, sunny spot. A phone's spirit level helps.</li>
+<li><b>Aim</b> it. At the time shown under “Sun due south/north”, turn the dial until the shadow lies along the orange noon line. It now points at true north (or true south), not magnetic north.</li>
+</ol>
+</div>
+<div>
+<h2>Why your dial is unlike anyone else's</h2>
+<p><b>Latitude sets the gnomon.</b> The sloped edge must point at the celestial pole, the spot the sky turns around. That spot sits as high above your horizon as your latitude, so the gnomon's angle equals your latitude.</p>
+<p><b>Latitude also sets the hour lines.</b> The sun moves 15° an hour around that tilted edge. Flattened onto level ground, those even steps turn uneven. An hour line sits at angle θ from noon, where <code>tan θ = sin(latitude) × tan(15° × hours from noon)</code>. Near the poles the lines spread out evenly like a clock. Near the equator they bunch up around noon.</p>
+<p><b>Longitude shifts them.</b> Your clock keeps one time for a whole time zone, but the sun is due south a little earlier in its east and later in its west. Each degree of longitude moves noon by 4 minutes. With “clock time” picked, the lines are moved to make up for this, so Madrid's dial is turned far more than London's.</p>
+<p><b>The date adds a wobble.</b> Earth's orbit is an ellipse and its axis is tilted, so solar noon drifts by up to about 16 minutes through the year. This is the equation of time. No line drawing can fix it, so the dial carries a table of minutes to add. Press <b>Play the year</b> to watch the shadow's tip at one clock time trace a figure of eight, the analemma.</p>
+<p class="small">Sun positions use the NOAA approximation, good to about a minute. Clock time here is standard time: in summer time, add an hour.</p>
+</div>
+</div>
+</section>
+<p class="back"><a href="index.html">Back to the home page</a></p>
+</main>
+<div id="print-area" aria-hidden="true"></div>
+<script src="lib/sundial.js"></script>
+<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
