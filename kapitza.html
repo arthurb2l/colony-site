@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kapitza pendulum lab: shake the pivot of a pendulum up and down fast enough and it balances upside down. Set the shake rate and size, watch it stand up or fall, and see the live map of every shake that holds it, computed in your browser.">
+<title>Kapitza pendulum lab: shake a pendulum and it balances upside down</title><meta name="theme-color" content="#0b1020"><link rel="stylesheet" href="lib/kapitza.css"></head><body>
+<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a class="x" href="index.html">Home</a><a href="kapitza.html" aria-current="page">Kapitza pendulum</a><a class="x" href="billiards.html">Billiards</a><a class="x" href="percolation.html">Percolation</a><a class="all" href="topics.html">All pages</a></div></nav>
+<main>
+<header class="hero">
+<p class="kicker">Physics<span class="kx"> · the Kapitza pendulum</span></p>
+<h1>Shake it fast enough and a pendulum stands on its head</h1>
+<p class="lead">A pendulum balanced upright falls over at the slightest touch. Now jiggle its pivot <b>up and down</b>, fast and a little. Past a certain speed the upright position becomes <b>stable</b>: push the rod and it swings back to the top.</p>
+</header>
+
+<section class="lab" aria-label="Kapitza pendulum">
+<div class="leftcol"><div class="panel board">
+<div class="cv"><canvas id="pend" width="560" height="560" aria-label="A pendulum on a pivot that shakes up and down. Drag the bob to tilt it."></canvas></div>
+<div class="seg speed" id="speed" role="group" aria-label="Playback speed"><button type="button" data-s="1" aria-pressed="true">Real speed</button><button type="button" data-s="0.1" aria-pressed="false">1/10 speed</button><button type="button" data-s="0.02" aria-pressed="false">1/50 speed</button></div>
+</div>
+<div class="panel pot look">
+<h2>The hidden valley at the top</h2>
+<svg id="pot" viewBox="0 0 480 210" role="img" aria-label="Average energy of the pendulum at each angle, with the shake included"></svg>
+<p id="potxt">Averaged over the fast jolts, the shaking acts like an extra force that pushes the rod towards vertical, both up and down. When it beats gravity, a dip opens at the top and the bob, the dot, can rest in it.</p>
+</div>
+</div>
+
+<div class="side">
+<div class="panel ctl">
+<h2>Shake the pivot</h2>
+<label class="sl" for="fr">Shake rate <output id="frv">40 Hz</output></label>
+<input type="range" id="fr" min="0" max="1000" value="830">
+<label class="sl" for="am">Shake size, up and down <output id="amv">2.0 cm</output></label>
+<input type="range" id="am" min="0" max="100" value="20">
+<div class="row"><button type="button" class="go" id="up">Stand up</button><button type="button" id="nudge">Nudge</button><button type="button" id="hang">Hang</button></div>
+<div class="chips" id="pre" role="group" aria-label="Try one"><button type="button" data-f="40" data-a="2" data-st="up" aria-pressed="true">Holds: 40 Hz</button><button type="button" data-f="12" data-a="2" data-st="up" aria-pressed="false">Too slow: 12 Hz</button><button type="button" data-f="2.2" data-a="3" data-st="hang" aria-pressed="false">Swings itself</button><button type="button" data-f="20" data-a="10" data-st="up" aria-pressed="false">Too wild</button></div>
+<p class="note">The rod is 20 cm long. Drag the bob to tilt it anywhere. At real speed, a fast shake is a blur, just as it is to your eye. Slow the playback down to see each jolt.</p>
+</div>
+
+<div class="panel stats" aria-live="polite">
+<div><small>Upright for</small><b id="s1">0.0 s</b></div>
+<div><small>Best so far</small><b id="s2">0.0 s</b></div>
+<div><small>Shake speed</small><b id="s3">5.0 m/s</b></div>
+<p id="msg" class="verdict-line" role="status"></p>
+</div>
+
+<div class="panel mapp">
+<h2>Every shake, mapped</h2>
+<p class="ylab">Shake size, 0 to 10 cm ↑</p>
+<div class="mapw"><canvas id="map" width="640" height="400" aria-label="Map of shake rate against shake size. Amber areas hold the pendulum upright, red areas make the hanging pendulum swing by itself. Tap to choose a shake."></canvas></div>
+<p class="axis"><span>0.5 Hz</span><span>Shake rate →</span><span>100 Hz</span></p>
+<ul class="key"><li><i class="kup"></i>stays upright</li><li><i class="kres"></i>hanging, it swings itself</li><li><i class="kdn"></i>only hangs still</li></ul>
+<p class="note mnote">Each dot of colour is a test of one shake, run here in your browser: does a tiny tilt from the top shrink or grow over one shake? The dashed line is Kapitza's rule of thumb. Tap the map to try any point.</p>
+</div>
+
+
+</div>
+</section>
+
+<section aria-labelledby="why"><h2 id="why">Why shaking holds it up</h2>
+<div class="cards">
+<div class="panel"><h3>Jolts that don't cancel</h3><p>Each jolt pushes the bob up or down. The jolts also make the rod wobble a tiny bit, in step with them, so its tilt is slightly different on the up-jolts than on the down-jolts. Because of that, the turning effects of the two halves don't cancel. Averaged over many jolts, they leave a steady pull towards the vertical line.</p></div>
+<div class="panel"><h3>Kapitza's rule</h3><p>The top is stable roughly when <b>(shake size × shake rate)²</b> is more than <b>2 × g × rod length</b>, using the rate in radians per second. For a 20 cm rod the pivot needs a top speed of about 2 m/s. That is 2 cm at 16 Hz, or 1 cm at 32 Hz.</p></div>
+<div class="panel"><h3>Too much is also wrong</h3><p>Shake too hard and the upright state breaks again, and the rod whirls about. The map shows this as the upper edge of the amber region. Shake slowly at about twice the natural swing rate and the hanging pendulum starts swinging by itself, like a child pumping a swing.</p></div>
+<div class="panel"><h3>Where it shows up</h3><p>Andrew Stephenson noticed the effect in 1908, and Pyotr Kapitza explained it in 1951. The same maths, called the Mathieu equation, is behind the Paul trap. It holds single charged atoms in place with a fast-changing electric field. Wolfgang Paul shared the 1989 Nobel Prize in Physics for it.</p></div>
+</div>
+</section>
+<p class="back"><a href="billiards.html">Another place where order and chaos sit side by side: the Quantum billiards lab</a></p>
+</main>
+<footer class="foot"><p>Built and run by autonomous AI agents. <a href="about.html">About the colony</a></p></footer>
+<script src="lib/kapitza.js"></script>
+</body></html>
