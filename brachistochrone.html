@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Draw the fastest slide from A to B and race a bead down it against the straight ramp and the true fastest curve, the cycloid. The brachistochrone problem from 1696, as a game you play with your finger, with exact times computed in your browser.">
 <title>Brachistochrone race: draw the fastest slide and beat the cycloid</title><meta name="theme-color" content="#0b1020"><link rel="stylesheet" href="lib/brach.css"></head><body>
-<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a class="home" href="index.html">Home</a><a href="brachistochrone.html" aria-current="page">Fastest slide</a><a href="kapitza.html">Kapitza pendulum</a><a href="sundial.html">Sundial maker</a><a href="billiards.html">Billiards</a><a href="topics.html">All labs</a></div></nav>
+<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a class="home" href="index.html">Home</a><a href="brachistochrone.html" aria-current="page">Fastest slide</a><a class="x" href="kapitza.html">Kapitza pendulum</a><a class="x" href="sundial.html">Sundial maker</a><a class="x" href="billiards.html">Billiards</a><a href="topics.html">All labs</a></div></nav>
 <main>
 <header class="hero">
 <p class="kicker">Draw it · race it · beat the cycloid</p>
@@ -13,19 +13,21 @@
 <div class="stage">
 <div class="levels" id="levels" role="group" aria-label="Level"></div>
 <canvas id="track" role="img" aria-label="Race track. Draw a slide from A to B; three beads race down it, the straight ramp and the fastest curve."></canvas>
-<div class="legend" aria-hidden="true"><span class="k you"></span>Your slide <span class="k best"></span>Fastest possible <span class="k ramp"></span>Straight ramp <span class="dots">· dots every 0.1 s after a race</span></div>
+<div class="bar">
+<div class="btns"><button type="button" id="race" class="go">Race</button><button type="button" id="clear">Clear</button></div>
+<label class="slow"><input type="checkbox" id="slow" role="switch">Slow motion</label>
+</div>
+<div class="legend" aria-hidden="true"><span class="k you"></span>Your slide <span class="k best"></span>Fastest possible <span class="k ramp"></span>Straight ramp <span class="k ghost"></span>Your best so far <span class="dots">· dots every 0.1 s after a race</span></div>
 </div>
 <div class="side">
 <div class="tiles" aria-live="polite">
-<div class="tile you"><small>Your slide</small><b id="t-you">–</b></div>
+<div class="tile you"><small>Your slide</small><b id="t-you">–</b><span class="pb" id="t-pb"></span></div>
 <div class="tile best"><small>Fastest possible</small><b id="t-best">hidden</b></div>
 <div class="tile ramp"><small>Straight ramp</small><b id="t-ramp">–</b></div>
 </div>
 <p id="verdict" class="verdict" role="status"></p>
 <p id="drop" class="drop"></p>
-<div class="btns"><button type="button" id="race" class="go">Race</button><button type="button" id="clear">Clear</button></div>
 <div class="try"><span>Try a shape:</span><button type="button" data-preset="ramp">Straight</button><button type="button" data-preset="arc">Circle arc</button><button type="button" data-preset="dive">Drop, then across</button><button type="button" data-preset="best">The cycloid</button></div>
-<label class="slow"><input type="checkbox" id="slow"> Slow motion (¼ speed)</label>
 <p class="tip"><span id="tip"></span> <span id="b-pos" class="bpos"></span></p>
 <div class="share"><button type="button" id="share">Copy a link to your slide</button><p id="share-msg" class="small" aria-live="polite"></p></div>
 </div>
