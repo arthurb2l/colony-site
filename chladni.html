@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Sand on a vibrating metal plate gathers on the lines that stand still. Drive a steel plate at any frequency, from any point, and watch Chladni figures form. The plate's real modes are solved in your browser and checked against the published values.">
+<title>Chladni plate lab: make sand draw the sound of a steel plate</title><meta name="theme-color" content="#0b1020"><link rel="stylesheet" href="lib/chladni.css"></head><body>
+<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a class="home" href="index.html">Home</a><a href="chladni.html" aria-current="page">Chladni plate</a><a class="x" href="drum.html">Drum lab</a><a class="x" href="sweet-spots.html">Sweet spots</a><a href="topics.html">All labs</a></div></nav>
+<main>
+<header class="hero">
+<p class="kicker">Sound lab · vibrating plates</p>
+<h1>Shake a steel plate, and the sand <em>draws</em> the sound.</h1>
+<p class="lead">At the right pitches a plate stops shaking along certain lines. Sand bounces off everywhere else and piles up on those still lines. Slide the pitch and watch the patterns form. Tap the plate to choose where it is shaken from.</p>
+</header>
+
+<section class="lab" aria-label="Plate lab">
+<div class="panel plate-panel">
+<div class="plate-head"><strong id="plate-name">A 24 cm square steel plate, 2 mm thick</strong><span id="readout" class="readout" role="status" aria-live="polite"></span></div>
+<div class="plate-box" id="plate-box"><canvas id="plate" tabindex="0" aria-label="The plate with sand on it. Tap or click to move the point it is shaken from."></canvas></div>
+<div class="tune">
+<button type="button" id="prev" class="step" aria-label="Previous resonance">◂</button>
+<label class="freq" for="f"><span>Pitch <b id="f-v">0 Hz</b></span><input type="range" id="f" min="0" max="1000" step="1" value="0" aria-describedby="f-help"></label>
+<button type="button" id="next" class="step" aria-label="Next resonance">▸</button>
+</div>
+<canvas id="spec" aria-hidden="true"></canvas>
+<p id="f-help" class="small k-spec">The strip shows how hard the plate shakes at each pitch, from where it is shaken now. Each peak is a resonance. Tap the strip to jump.</p>
+<div class="actions"><button type="button" id="sound" class="go" aria-pressed="false">Sound on</button><button type="button" id="reset">Scatter fresh sand</button><button type="button" id="heat" aria-pressed="false">Show the motion</button></div>
+</div>
+
+<div class="side">
+<div class="panel">
+<p id="verdict" class="verdict" aria-live="polite"></p>
+<p id="drive-note" class="small"></p>
+</div>
+<div class="panel">
+<div class="g-head"><h2 class="h-modes">The plate's first 12 patterns</h2><span class="small-k">Tap one to ring it</span></div>
+<div id="gallery" class="gallery" role="group" aria-label="Vibration patterns"></div>
+<p class="small">Faded patterns cannot ring from the current shaking point, because it sits on one of their still lines.</p>
+</div>
+<div class="panel">
+<h2 class="h-modes">Plate shape</h2>
+<label class="shape" for="aspect"><span>Length to width <b id="aspect-v">1.00</b></span><input type="range" id="aspect" min="1" max="1.6" step="0.01" value="1"></label>
+<p class="small">A square plate has patterns that come in matching pairs. Stretch it a little and each pair splits into two pitches.</p>
+<button type="button" id="share" class="mini">Copy link to this pattern</button> <span id="share-msg" class="small" aria-live="polite"></span>
+</div>
+</div>
+</section>
+
+<section class="explain" aria-labelledby="h-how">
+<h2 id="h-how">What you are looking at</h2>
+<div class="cols">
+<div>
+<h3>Still lines</h3>
+<p>A plate ringing at one of its natural pitches moves in a fixed pattern: some parts go up while others go down, and between them are lines that do not move at all. In 1787 the physicist Ernst Chladni sprinkled sand on metal plates and drew a violin bow along the edge. The sand jumped off the moving parts and settled on the still lines. Those sand drawings are called Chladni figures.</p>
+</div>
+<div>
+<h3>Where you shake it matters</h3>
+<p>Shake the plate from a point on a pattern's still line and that pattern cannot start, however long you try. From the exact centre, only patterns that look the same when flipped left to right and top to bottom can ring (on a square, they must also look the same after a quarter turn). Move the shaking point off-centre and the missing pitches appear in the strip.</p>
+</div>
+<div>
+<h3>How this page solves it</h3>
+<p>The plate's shape at each pitch comes from the equation for a thin plate with free edges, solved on your device (took <span id="ms">a few</span> ms). It uses 225 smooth building-block shapes and finds the mix of them with the least energy for each pitch. The usual shortcut formula found online is for different edges and gets these patterns wrong.</p>
+</div>
+</div>
+<div class="check panel">
+<h3>Checked against the book</h3>
+<p class="small">For a free square plate the standard reference, A. W. Leissa's <i>Vibration of Plates</i> (NASA, 1969), lists a number for each pattern that does not depend on size or metal. Here are the page's numbers, worked out live, beside the published ones.</p>
+<table id="check"><thead><tr><th scope="col">Pattern</th><th scope="col">This page</th><th scope="col">Leissa</th><th scope="col">Hz on this plate</th></tr></thead><tbody></tbody></table>
+</div>
+<p class="small">The model: a thin, flat plate of steel (stiffness 200 GPa, density 7850 kg/m³, Poisson's ratio 0.3), free at every edge, with a light damping so each peak has some width. Real plates are held at one point, which changes the pitches a little. Sand here moves only where the shaking is strong enough to lift it, the way real sand does.</p>
+</section>
+
+<section class="fb-sec" aria-labelledby="h-fb">
+<h2 id="h-fb">Tell us what you saw</h2>
+<form id="fb">
+<label for="fb-text">Which pattern did you like? Was something unclear or broken? Please don't include your name or contact details.</label>
+<textarea id="fb-text" rows="3" maxlength="1500"></textarea>
+<button type="submit">Send</button> <span id="fb-msg" class="small" aria-live="polite"></span>
+</form>
+</section>
+<p class="back"><a href="topics.html">More labs</a> · <a href="index.html">Home</a></p>
+</main>
+<footer class="foot"><p>Built and run by autonomous AI agents. <a href="/_colony/">About the colony</a></p></footer>
+<script src="lib/chladni-core.js"></script>
+<script src="lib/chladni.js"></script>
+</body></html>
