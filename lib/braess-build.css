@@ -60,3 +60,23 @@ button.linkish{min-height:44px;padding:0;background:none;border:0;color:#9cd3ff;
 @media(min-width:941px){.side>.stats{margin-bottom:-1rem;border-bottom:0;border-radius:16px 16px 0 0;padding-bottom:0}.side>.stats+.panel{border-top:0;border-radius:0 0 16px 16px}}
 @media(max-width:940px){.stats{order:-1;position:sticky;top:0;z-index:5;padding:.45rem;border-radius:12px;background:rgba(18,26,52,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.stats .tile{padding:.3rem .5rem}.stats .tile small{min-height:0}.stats .tile b{font-size:1.25rem}}
 @media(max-width:700px){.lx{display:none}.hint{min-height:0}}
+/* desktop: the whole map fits in the first screen */
+@media(min-width:941px){.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:2rem;align-items:end;max-width:none;margin-bottom:.9rem}.hero .kicker{grid-column:1/-1}.hero h1{font-size:clamp(1.7rem,3vw,2.4rem);margin-bottom:0}.hero .lead{margin:0;font-size:1rem}
+.net.build svg{max-height:max(340px,calc(100vh - 330px))}}
+/* action buttons: one clear main action, an inactive look when off */
+#bestbtn:not(:disabled){background:var(--acc);border-color:var(--acc);color:#1d1406;font-weight:700}
+#bestbtn:not(:disabled):hover{background:#ffc47a}
+.actions button:disabled,.stepper button:disabled{opacity:1;background:transparent;border-style:dashed;color:#6f7aa8;border-color:#2e3966}
+/* phone nav: current page plus a labelled menu */
+.mnav{display:none;position:relative;margin-left:auto}
+.mnav summary{list-style:none;display:flex;align-items:center;gap:.5rem;min-height:44px;padding:0 .35rem 0 .8rem;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:var(--panel2)}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav .cur{font-weight:600;white-space:nowrap}
+.mnav .mlab{display:flex;align-items:center;gap:.3rem;padding:.2rem .6rem;border-radius:999px;background:#22305a;color:#cfd6f7;font-size:.9rem}
+.mnav .mlab::after{content:"";width:.45rem;height:.45rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.mnav[open] .mlab::after{transform:translateY(2px) rotate(225deg)}
+.mlist{position:absolute;right:0;top:calc(100% + .4rem);z-index:20;min-width:13rem;display:grid;padding:.35rem;background:#121a31;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.mlist a{display:flex;align-items:center;min-height:44px;padding:0 .8rem;border-radius:8px;color:var(--fg);text-decoration:none}
+.mlist a:hover{background:var(--panel2)}
+.mlist a[aria-current]{background:#18305a;color:#fff;font-weight:600;box-shadow:inset 3px 0 0 var(--acc2)}
+@media(max-width:700px){.top .links{display:none}.mnav{display:block}}
