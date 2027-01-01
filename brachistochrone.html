@@ -13,6 +13,7 @@
 <div class="stage">
 <div class="levels" id="levels" role="group" aria-label="Level"></div>
 <canvas id="track" role="img" aria-label="Race track. Draw a slide from A to B; three beads race down it, the straight ramp and the fastest curve."></canvas>
+<div class="strip" aria-hidden="true"><span class="s you"><small>You</small><b data-m="t-you">-.--- s</b></span><span class="s best"><small>Fastest</small><b data-m="t-best">-.--- s</b></span><span class="s ramp"><small>Ramp</small><b data-m="t-ramp">–</b></span></div>
 <div class="bar">
 <div class="btns"><button type="button" id="race" class="go">Race</button><button type="button" id="clear">Clear</button></div>
 <label class="slow"><input type="checkbox" id="slow" role="switch">Slow motion</label>
@@ -22,7 +23,7 @@
 <div class="side">
 <div class="tiles" aria-live="polite">
 <div class="tile you"><small>Your slide</small><b id="t-you" class="ph">-.--- s</b><span class="pb" id="t-pb"></span></div>
-<div class="tile best"><small>Fastest possible</small><b id="t-best" class="ph">-.--- s</b><span class="pb note" id="t-bh">shown after your first race</span></div>
+<div class="tile best"><small>Fastest possible</small><b id="t-best" class="ph">-.--- s</b></div>
 <div class="tile ramp"><small>Straight ramp</small><b id="t-ramp">–</b></div>
 </div>
 <p id="verdict" class="verdict" role="status"></p>
@@ -80,4 +81,5 @@
 <p class="back"><a href="topics.html">More labs</a> · <a href="index.html">Home</a></p>
 </main>
 <script src="lib/brach.js"></script>
+<script src="lib/brach-strip.js"></script>
 <div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
