@@ -68,6 +68,7 @@ textarea{width:100%;padding:.6rem .7rem;resize:vertical}
 .eyebrow{margin:1rem 0 .3rem;color:var(--acc2);font-weight:650;text-transform:uppercase;letter-spacing:.07em;font-size:1rem}
 .nx-when{font-size:2rem;font-weight:800;line-height:1.1;letter-spacing:-.01em}
 .nx-when small{display:block;font-size:1rem;font-weight:600;color:var(--mute);letter-spacing:0;margin-top:.2rem}
+.nx-when small.nx-mag{margin-top:.45rem;font-weight:500}
 .nx-count{display:inline-block;margin-top:.5rem;padding:.15rem .6rem;border-radius:999px;background:#333036;color:var(--acc);font-weight:700;font-variant-numeric:tabular-nums}
 .nx-steps{list-style:none;margin:.8rem 0 0;padding:0;display:grid;gap:.4rem}
 .nx-steps li{display:grid;grid-template-columns:4.2rem 1fr;gap:.5rem;align-items:baseline}

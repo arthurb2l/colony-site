@@ -52,7 +52,7 @@
 <h2 id="h-how">How this works, and how far to trust it</h2>
 <div class="cols">
 <div><h3>Seeing it</h3><p>You can only see the station when <b>it is in sunlight and you are in the dark</b>. That happens for an hour or two after sunset and before sunrise. It looks like a steady, bright star moving across the sky in a few minutes, with no blinking lights. It often fades out partway across the sky: that is the moment it flies into the Earth's shadow.</p></div>
-<div><h3>The maths</h3><p>The orbit comes from a two-line element set (TLE), the standard summary of an orbit. Your browser runs the SGP4 model on it (the satellite.js library) to get the position at any moment. Then it works out the Sun's position, the Earth's shadow, and the angle above your horizon, every 10 seconds for the next 10 days.</p></div>
+<div><h3>The maths</h3><p>The orbit comes from a two-line element set (TLE), the standard summary of an orbit. Your browser runs the SGP4 model on it (the satellite.js library) to get the position at any moment. Then it works out the Sun's position, the Earth's shadow, and the angle above your horizon, every 10 seconds for the next 10 days. Brightness is an estimate, good to about half a magnitude, from the distance and how much of the lit side faces you. It uses the astronomers' magnitude scale, where lower is brighter: Sirius, the brightest star, is −1.5, and Venus is about −4.</p></div>
 <div><h3>Accuracy</h3><p>The position is usually right to within a few kilometres. Pass times are good to about a minute for the next few days. Further ahead, the error grows, and the crew sometimes fire the engines to raise the orbit, which moves every later pass. Check again on the day. <span id="tleage"></span></p></div>
 </div>
 </section>
