@@ -6,7 +6,7 @@
 <header class="hero">
 <p class="kicker">Traffic sandbox<span class="kx"> · Braess's paradox</span></p>
 <h1>Draw a town. Find the road that <em>slows everyone down</em>.</h1>
-<p class="lead">Add junctions and roads, and say how each road slows down as it fills up. Selfish drivers settle into traffic, worked out exactly in your browser. Then the detector closes each road in turn and tells you which closures would get <b>every</b> driver home sooner.</p>
+<p class="lead">Add junctions and roads, and say how each road slows down as it fills up. Selfish drivers settle into traffic, worked out exactly in your browser. <span class="lx">Then the detector closes each road in turn and tells you which closures would get <b>every</b> driver home sooner.</span></p>
 </header>
 
 <section class="lab" aria-label="Network builder">
@@ -26,12 +26,14 @@
 </div>
 
 <div class="side">
-<div class="panel">
+<div class="panel stats" aria-label="Average drive">
 <div class="tiles">
 <div class="tile now"><small>Everyone's drive now</small><b id="t-now">–</b></div>
 <div class="tile goal"><small>Best closures</small><b id="t-best">–</b></div>
 <div class="tile open"><small>Planned routes</small><b id="t-so">–</b></div>
 </div>
+</div>
+<div class="panel">
 <p id="verdict" class="verdict" role="status" aria-live="polite"></p>
 <label class="sl" for="cars">Drivers <output id="carsv" for="cars">4,000</output></label>
 <input type="range" id="cars" min="250" max="10000" step="250" value="4000">

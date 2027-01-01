@@ -42,7 +42,7 @@ button.linkish{min-height:44px;padding:0;background:none;border:0;color:#9cd3ff;
 .det-i.k-need{border-left-color:var(--acc2)}
 .det-name{min-height:36px;padding:0;background:none;border:0;text-align:left;font-weight:700;color:var(--fg);text-decoration:underline dotted #5d6c9c;text-underline-offset:4px}
 .det-rule{grid-column:1/-1;color:var(--mute);font:.9rem ui-monospace,SFMono-Regular,Menlo,monospace}
-.det-msg{grid-column:1/-1;margin:.2rem 0 0;font-size:.98rem;color:#dfe4fb}
+.det-msg{grid-column:1/-1;margin:.2rem 0 0;font-size:1rem;color:#dfe4fb}
 .det-win{color:var(--mute)}
 .det-win.hidden-p{color:#ffd39a}
 .tag{display:inline-block;border-radius:999px;padding:.05rem .55rem;font-size:.82rem;font-weight:700;letter-spacing:.02em;border:1px solid}
@@ -55,3 +55,8 @@ button.linkish{min-height:44px;padding:0;background:none;border:0;color:#9cd3ff;
 .lab-bg.hurt{stroke:var(--bad);stroke-width:2}
 .det .reveal{min-height:48px;border-color:#6b5230;color:#ffd39a}
 @media(max-width:520px){.toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}.toolbar button{padding:0 .3rem;font-size:.9rem}.rd-hit{stroke-width:44}}
+/* phone: the live numbers sit in a compact strip right above the map */
+.stats .tiles{margin:0}
+@media(min-width:941px){.side>.stats{margin-bottom:-1rem;border-bottom:0;border-radius:16px 16px 0 0;padding-bottom:0}.side>.stats+.panel{border-top:0;border-radius:0 0 16px 16px}}
+@media(max-width:940px){.stats{order:-1;position:sticky;top:0;z-index:5;padding:.45rem;border-radius:12px;background:rgba(18,26,52,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.stats .tile{padding:.3rem .5rem}.stats .tile small{min-height:0}.stats .tile b{font-size:1.25rem}}
+@media(max-width:700px){.lx{display:none}.hint{min-height:0}}
