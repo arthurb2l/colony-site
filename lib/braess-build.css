@@ -66,7 +66,7 @@ button.linkish{min-height:44px;padding:0;background:none;border:0;color:#9cd3ff;
 /* action buttons: one clear main action, an inactive look when off */
 #bestbtn:not(:disabled){background:var(--acc);border-color:var(--acc);color:#1d1406;font-weight:700}
 #bestbtn:not(:disabled):hover{background:#ffc47a}
-.actions button:disabled,.stepper button:disabled{opacity:1;background:transparent;border-style:dashed;color:#6f7aa8;border-color:#2e3966}
+.actions button:disabled,.stepper button:disabled{opacity:1;background:transparent;border-style:dashed;color:#8d97c4;border-color:#3a4678}
 /* phone nav: current page plus a labelled menu */
 .mnav{display:none;position:relative;margin-left:auto}
 .mnav summary{list-style:none;display:flex;align-items:center;gap:.5rem;min-height:44px;padding:0 .35rem 0 .8rem;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:var(--panel2)}
@@ -80,3 +80,14 @@ button.linkish{min-height:44px;padding:0;background:none;border:0;color:#9cd3ff;
 .mlist a:hover{background:var(--panel2)}
 .mlist a[aria-current]{background:#18305a;color:#fff;font-weight:600;box-shadow:inset 3px 0 0 var(--acc2)}
 @media(max-width:700px){.top .links{display:none}.mnav{display:block}}
+
+/* v4: one Menu control on phone; the hint only shows when it has something to say */
+.hint:empty{display:none}
+.mnav summary{padding:0 .3rem}
+.mnav .mlab{background:none;font-size:1rem;font-weight:600;color:var(--fg);padding:.2rem .6rem}
+@media(max-width:520px){.sx{display:none}}
+@media(max-width:940px){.ctl{display:flex;flex-direction:column}
+.ctl .verdict{order:0;margin-top:0}
+.ctl .actions{order:1;margin:.2rem 0 .9rem}
+.ctl .sl{order:2}
+.ctl input{order:3}}

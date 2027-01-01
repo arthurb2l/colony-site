@@ -1,12 +1,12 @@
 <!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Draw your own road network and find its Braess paradox. Add junctions and roads, set how each road slows with traffic, and a detector tests every road to see whether closing it would get every driver home sooner.">
 <title>Build a road network and hunt for Braess's paradox</title><meta name="theme-color" content="#0b1020"><link rel="stylesheet" href="lib/braess.css"><link rel="stylesheet" href="lib/braess-build.css"></head><body>
-<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><details class="mnav"><summary aria-label="Site menu, current page: Build a network"><span class="cur">Build a network</span><span class="mlab">Menu</span></summary><div class="mlist"><a href="index.html">Home</a><a href="braess.html">Braess puzzle</a><a href="braess-build.html" aria-current="page">Build a network</a><a href="topics.html">All pages</a></div></details><div class="links"><a class="x" href="index.html">Home</a><a class="x" href="braess.html">Braess puzzle</a><a href="braess-build.html" aria-current="page">Build a network</a><a class="all" href="topics.html">All pages</a></div></nav>
+<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><details class="mnav"><summary aria-label="Site menu"><span class="mlab">Menu</span></summary><div class="mlist"><a href="index.html">Home</a><a href="braess.html">Braess puzzle</a><a href="braess-build.html" aria-current="page">Build a network</a><a href="topics.html">All pages</a></div></details><div class="links"><a class="x" href="index.html">Home</a><a class="x" href="braess.html">Braess puzzle</a><a href="braess-build.html" aria-current="page">Build a network</a><a class="all" href="topics.html">All pages</a></div></nav>
 <main>
 <header class="hero">
 <p class="kicker">Traffic sandbox<span class="kx"> · Braess's paradox</span></p>
 <h1>Draw a town. Find the road that <em>slows everyone down</em>.</h1>
-<p class="lead">Add junctions and roads, and say how each road slows down as it fills up. Selfish drivers settle into traffic, worked out exactly in your browser. <span class="lx">Then the detector closes each road in turn and tells you which closures would get <b>every</b> driver home sooner.</span></p>
+<p class="lead">Add junctions and roads, and say how each road slows down as it fills up. <span class="sx">Selfish drivers settle into traffic, worked out exactly in your browser.</span> <span class="lx">Then the detector closes each road in turn and tells you which closures would get <b>every</b> driver home sooner.</span></p>
 </header>
 
 <section class="lab" aria-label="Network builder">
@@ -33,7 +33,7 @@
 <div class="tile open"><small>Planned routes</small><b id="t-so">–</b></div>
 </div>
 </div>
-<div class="panel">
+<div class="panel ctl">
 <p id="verdict" class="verdict" role="status" aria-live="polite"></p>
 <label class="sl" for="cars">Drivers <output id="carsv" for="cars">4,000</output></label>
 <input type="range" id="cars" min="250" max="10000" step="250" value="4000">
@@ -42,7 +42,7 @@
 
 <div class="panel" id="editor">
 <h2 class="ph" id="ed-h">Road</h2>
-<div id="ed-none"><p class="note ed-help">Tap a road on the map to change it. To add one, tap a junction, then the junction it should lead to. Tap empty space to add a junction.</p></div>
+<div id="ed-none"><p class="note ed-help">Tap a road on the map to change it. To add one, tap a junction, then the junction it should lead to. Tap empty space to add a junction. Drag a junction to move it.</p></div>
 <div id="ed-road" hidden>
 <p class="ed-rule" id="ed-rule"></p>
 <div class="field"><span class="fl" id="fl-a">Fixed part</span>
