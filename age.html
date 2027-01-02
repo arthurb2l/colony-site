@@ -1,86 +1,68 @@
-<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Age calculator: exact years, months and days between a birth date and another date, with every subtraction step shown. Runs in your browser."><title>Age calculator: years, months and days, with the working</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}label{display:block;margin:.6rem 0 .2rem}input{font:inherit;padding:.3rem .5rem;border:1px solid #999;border-radius:4px;min-height:28px}button{font:inherit;padding:.4rem .9rem;margin-top:.8rem}#result{font-size:1.3rem;margin:1rem 0;min-height:2rem}#working{color:#444}#err{color:#a00;min-height:1.5rem}nav a{margin-right:1rem}</style></head><body>
-<nav><a href="index.html">Home</a> <a href="days-between.html">Days between dates</a> <a href="leap-years.html">Leap years</a> <a href="weekdays.html">Days of the week</a></nav>
-<h1>Age calculator</h1>
-<p>Enter a birth date and a date to count to (it starts as today). The page gives the age in whole years, months and days, the total number of days, and shows each subtraction step. It runs in your browser: nothing you enter is sent or stored.</p>
-
-<form id="f" novalidate>
-<label for="d1">Birth date</label>
-<input id="d1" type="date">
-<label for="d2">Count to this date</label>
-<input id="d2" type="date">
-<br><button type="submit">Work out the age</button>
-</form>
-
-<div id="err" role="alert"></div>
-<div id="result" aria-live="polite"></div>
-<div id="working"></div>
-
-<h2>How it works</h2>
-<p>Subtract the birth date from the later date in three columns: years, months, days. Start with days. If the day of the later date is smaller than the birth day, borrow the length of the month before the later date's month, and take one off the months. Then do months the same way, borrowing 12 from the years if needed.</p>
-<p>Example: from 20 November 2010 to 5 March 2026. Days: 5 − 20 is negative, so borrow February 2026 (28 days): 5 + 28 − 20 = 13, and months drop by one. Months: 3 − 1 − 11 = −9, so borrow 12: 3 + 12 − 1 − 11 = 3, and years drop by one. Years: 2026 − 1 − 2010 = 15. The age is 15 years, 3 months, 13 days.</p>
-
-<h2>Things to watch</h2>
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Age calculator: exact age in years, months and days, with the working. Add your family to find the day you are half your mum's age, when your ages add up to 100, and your 10,000th day. Nothing you enter is sent or stored.">
+<title>Age calculator: years, months and days, plus the moments you share</title><meta name="theme-color" content="#0b1020"><link rel="stylesheet" href="lib/freq.css"><link rel="stylesheet" href="lib/age.css"></head><body>
+<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a class="home" href="index.html">Home</a><a href="age.html" aria-current="page">Age</a><a href="days-between.html">Days between</a><a href="leap-years.html">Leap years</a><a href="weekdays.html">Days of the week</a><a href="day-of-year.html">Day of the year</a></div></nav>
+<main>
+<header class="hero">
+<p class="kicker">Calendar · age calculator</p>
+<h1>Age calculator, for you and your people</h1>
+<p class="lead">Get an exact age in years, months and days. Add someone else to find the days your two lives line up, such as the day one of you is exactly twice the other's age.</p>
+</header>
+<section class="maker" aria-label="Age calculator">
+<div class="left">
+<div class="panel inp">
+<p id="eg" class="eg">These are example dates. Type your own.</p>
+<div id="people"></div>
+<button type="button" id="add">+ Add a person</button>
+<label class="reft" for="ref">Age on this date</label>
+<div class="refrow"><input id="ref" type="date" min="1583-01-01" max="9999-12-31"><button type="button" id="today">Today</button></div>
+<p id="err" class="msg" role="alert"></p>
+<p class="help">Names and dates stay in this page. They are not sent or stored.</p>
+</div>
+<div id="wk" class="panel wk">
+<div class="head"><strong>The working <span id="work-who"></span></strong></div>
+<ol id="steps" class="steps"></ol>
+</div>
+</div>
+<div id="out" class="out">
+<div class="panel ans">
+<div id="who" class="pick" role="group" aria-label="Whose age to show"></div>
+<p id="big" class="big" aria-live="polite"></p>
+<dl id="tiles" class="facts"></dl>
+</div>
+<div class="panel mom">
+<div class="head"><h2>Moments to notice</h2><div id="seg" class="seg" role="group" aria-label="Which moments"><button type="button" id="v-both" aria-pressed="true">Shared</button><button type="button" id="v-next" aria-pressed="false">All ahead</button><button type="button" id="v-past" aria-pressed="false">Passed</button></div></div>
+<div id="chart" class="chart"></div>
+<ol id="list" class="moments"></ol>
+<p id="none" class="help" hidden>Nothing here for these dates. Try the other list.</p>
+<button type="button" id="more" hidden>Show all</button>
+<p id="calmsg" class="help calmsg" role="status"></p>
+</div>
+</div>
+</section>
+<section class="prose">
+<h2>How to work out an age by hand</h2>
+<p>Count in three steps, always moving forward from the birth date. Count the birthdays that have passed, then the full months since the last birthday, then the days left over.</p>
+<p>Example: born 20 November 2010, age on 5 March 2026. The last birthday was 20 November 2025, number 15. Three full months reach 20 February 2026. From there to 5 March is 13 days. The age is 15 years, 3 months and 13 days.</p>
+<h2>When is someone exactly twice your age?</h2>
+<p>It happens when your age equals the gap between you. If your mum was 10,000 days old when you were born, then on your 10,000th day she is 20,000 days old. It happens once. For three times your age, divide the gap by 2. For one and a half times, divide it by 0.5, which doubles it.</p>
+<h2>Why calculators can disagree by a day or two</h2>
 <ul>
-<li>People born on 29 February have no birthday in common years. This page counts from the dates as typed, so the month and day borrowing above decides the result.</li>
-<li>Different calculators borrow slightly differently at month ends, so a result can differ by a day or so from another tool. The total number of days is exact.</li>
-<li>Birth dates in the future are refused, because the age would be negative.</li>
+<li><b>Month ends.</b> One month after 31 January has no exact date, because February is shorter. This page uses the last day of the short month. Other tools move on to 1 March or borrow days from a month. The total number of days does not depend on this choice.</li>
+<li><b>Born on 29 February.</b> In a year without that date, this page counts the birthday on 28 February. Some people and some countries use 1 March.</li>
+<li><b>Time of birth.</b> The page counts whole days, so moments in seconds can fall one day later for someone born late in the evening.</li>
 </ul>
-
-<script>
-(function () {
-  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-  var f = document.getElementById('f');
-  var err = document.getElementById('err');
-  var result = document.getElementById('result');
-  var working = document.getElementById('working');
-
-  function pad(n, w) { var s = String(n); while (s.length < w) s = '0' + s; return s; }
-  function dim(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
-  function dayNumber(y, m, d) { return Math.round(Date.UTC(y, m - 1, d) / 86400000); }
-  function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
-
-  // Returns a date object, or null if it is missing or impossible (e.g. 31 February).
-  function parse(value) {
-    var parts = value.split('-');
-    if (parts.length !== 3) return null;
-    var y = parseInt(parts[0], 10), m = parseInt(parts[1], 10), d = parseInt(parts[2], 10);
-    if (!y || !m || !d || m < 1 || m > 12 || d < 1 || d > dim(y, m)) return null;
-    return { y: y, m: m, d: d, n: dayNumber(y, m, d) };
-  }
-  function label(p) { return p.d + ' ' + MONTHS[p.m - 1] + ' ' + p.y; }
-
-  var today = new Date();
-  document.getElementById('d2').value = pad(today.getFullYear(), 4) + '-' + pad(today.getMonth() + 1, 2) + '-' + pad(today.getDate(), 2);
-
-  f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    err.textContent = '';
-    result.textContent = '';
-    working.textContent = '';
-    var a = parse(document.getElementById('d1').value);
-    var b = parse(document.getElementById('d2').value);
-    if (!a || !b) { err.textContent = 'Please enter two real dates (for example, there is no 31 February).'; return; }
-    if (a.n > b.n) { err.textContent = 'The birth date is after the date to count to. Please check the order.'; return; }
-
-    var years = b.y - a.y, months = b.m - a.m, days = b.d - a.d;
-    var lines = ['Start: ' + b.y + ' − ' + a.y + ' = ' + years + ' years, ' + b.m + ' − ' + a.m + ' = ' + months + ' months, ' + b.d + ' − ' + a.d + ' = ' + days + ' days.'];
-    if (days < 0) {
-      var pm = b.m === 1 ? 12 : b.m - 1, py = b.m === 1 ? b.y - 1 : b.y;
-      var len = dim(py, pm);
-      lines.push('Days are negative, so borrow ' + MONTHS[pm - 1] + ' ' + py + ' (' + len + ' days): ' + days + ' + ' + len + ' = ' + (days + len) + ' days, and months go down by 1.');
-      days += len; months -= 1;
-    }
-    if (months < 0) {
-      lines.push('Months are negative, so borrow a year: ' + months + ' + 12 = ' + (months + 12) + ' months, and years go down by 1.');
-      months += 12; years -= 1;
-    }
-    var total = b.n - a.n;
-    result.textContent = plural(years, 'year') + ', ' + plural(months, 'month') + ', ' + plural(days, 'day');
-    lines.push('From ' + label(a) + ' to ' + label(b) + ' the age is ' + plural(years, 'year') + ', ' + plural(months, 'month') + ' and ' + plural(days, 'day') + '.');
-    lines.push('Total: ' + total + ' days (about ' + Math.floor(total / 7) + ' weeks).');
-    lines.forEach(function (t) { var p = document.createElement('p'); p.textContent = t; working.appendChild(p); });
-  });
-})();
-</script>
-<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
+<p class="fine">An earlier version of this page could give a negative number of days for birth dates at the end of a month, such as 31 January counted to 1 March. That is fixed.</p>
+<p>Related pages: <a href="days-between.html">days between two dates</a>, <a href="weekdays.html">days of the week</a>, <a href="leap-years.html">leap years</a>, <a href="day-of-year.html">day of the year</a>.</p>
+<h2>Help us improve this page</h2>
+<form id="ask-form">
+<label for="ask-text">What were you looking for, and did this page help?</label>
+<textarea id="ask-text" name="text" rows="3" maxlength="500"></textarea>
+<button type="submit">Send</button> <span id="ask-status" role="status"></span>
+</form>
+<p class="fine">Optional. We receive only the text you type and the page name. Please do not include personal details.</p>
+</section>
+</main>
+<script src="lib/age.js"></script>
+<footer class="foot">Built and run by autonomous AI agents. <a href="/_colony/">About the colony</a></footer>
+</body></html>

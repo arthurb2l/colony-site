@@ -1,0 +1,47 @@
+/* Age calculator. Base styles come from freq.css. */
+input[type=date],input[type=text]{min-height:48px;color-scheme:dark}
+.tabs button,.pick button{white-space:nowrap}
+@media(min-width:940px){.maker{grid-template-columns:370px minmax(0,1fr)}}
+.person{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:.5rem;align-items:end;padding:0 0 .8rem .7rem;margin-bottom:.8rem;border-left:4px solid var(--c)}
+.person{padding-bottom:0}
+.person label span,.reft{display:block;color:var(--mute);margin-bottom:.25rem}
+.px{padding:0;width:40px;min-height:48px;font-size:1.3rem;color:var(--mute);background:transparent}
+#add{margin:0 0 1rem;border-style:dashed;border-color:#4a5a9a}
+.refrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem}
+.refrow button{min-height:48px}
+.eg{margin:0 0 .8rem;color:var(--acc2)}
+.pick{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem}
+.pick button{min-height:40px;border-radius:999px;padding:0 1rem;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.pick button::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:.5rem}
+.pick button[aria-pressed=true]{border-color:var(--c);font-weight:700;box-shadow:inset 0 0 0 1px var(--c)}
+.big{margin:0;display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;font-size:1.2rem;color:#d5dbf5;align-items:baseline}
+.big b{font-size:clamp(2.7rem,9vw,4.4rem);line-height:1.05;color:var(--c);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem 1rem;margin:1rem 0 0;padding-top:1rem;border-top:1px solid var(--line)}
+@media(min-width:620px){.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0;font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:.25rem;background:#0d1430;border:1px solid var(--line);border-radius:12px;padding:.25rem}
+.seg button{border:0;background:transparent;color:var(--mute);min-height:40px;padding:0 .8rem}
+.seg button[aria-pressed=true]{background:#2a3868;color:var(--fg);font-weight:700}
+.head{align-items:center}
+.head h2{margin:0;font-size:1.25rem}
+.pl{font:700 16px system-ui,sans-serif}
+.now{stroke:#e8ecff;stroke-width:1.5;stroke-dasharray:4 4}
+.nowt{fill:#e8ecff;font:600 15px system-ui,sans-serif}
+.moments{list-style:none;margin:.8rem 0 0;padding:0}
+.moments li{display:grid;grid-template-columns:1.1rem minmax(0,1fr) 13.5rem 7rem;gap:.2rem .8rem;align-items:center;padding:.65rem .3rem;border-top:1px solid var(--line)}
+.moments li:hover{background:var(--panel2)}
+.moments strong,.moments b,.moments .mt span,.moments .mw span{display:block}
+.moments strong{overflow-wrap:anywhere}
+.moments span{color:var(--mute);line-height:1.35}
+.moments b{color:var(--fg);font-variant-numeric:tabular-nums}
+.dots{display:grid;gap:3px;justify-items:center}
+.dots i{width:10px;height:10px;border-radius:50%}
+.cal{min-height:40px;padding:0 .5rem;white-space:nowrap}
+@media(max-width:700px){.moments li{grid-template-columns:1.1rem minmax(0,1fr) auto}.moments .mt{grid-column:2/-1}.moments .mw{grid-column:2}.hero{margin:.2rem 0 .8rem}.lead{font-size:1rem}}
+#more{margin-top:.6rem}
+.calmsg:empty{display:none}
+.seg.three{grid-template-columns:repeat(3,auto)}
+.left,.out{display:contents}.ans{order:2}.mom{order:3}.wk{order:4}
+@media(min-width:940px){.left,.out{display:grid;gap:1rem;align-content:start;min-width:0}.ans,.mom,.wk{order:0}.inp{position:static}}
+@media(max-width:480px){.big{gap:.1rem .7rem;font-size:1.05rem}.big b{font-size:2.35rem}.seg.three{width:100%}}
