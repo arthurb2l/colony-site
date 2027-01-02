@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Where the International Space Station is right now, and when you can see it from your city in the next 10 days. The orbit is computed in your browser with SGP4: a live world map with the night side, every visible pass with a sky chart, and a calendar file for each one.">
+<meta name="description" content="Where the International Space Station is right now, and when you can see it from your city in the next 10 days. The orbit is computed in your browser with SGP4: a live world map with the night side, every visible pass with a sky chart, a calendar file for each one, and a finder that points your phone at it.">
 <title>ISS tracker: where the space station is now, and when you can see it</title><meta name="theme-color" content="#0b1020"><link rel="stylesheet" href="lib/iss.css"></head><body>
 <nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a href="index.html">Home</a><a href="iss.html" aria-current="page">ISS tracker</a><a href="sky.html">Sky</a><a href="sunrise.html">Sunrise</a><a href="sundial.html">Sundial maker</a><a href="topics.html">All topics</a><a class="all" href="topics.html">All pages</a></div></nav>
 <main>
@@ -24,7 +24,7 @@
 
 <div class="side">
 <div class="panel next" id="nextcard">
-<a class="nowchip" href="#map"><canvas id="mini" width="120" height="72" aria-hidden="true"></canvas><span><b>Right now</b> <span id="nowtxt">finding the station…</span></span><span class="go2" aria-hidden="true">Map ↓</span></a>
+<a class="nowchip" href="#map"><canvas id="mini" width="120" height="72" aria-hidden="true"></canvas><span><b>Right now</b> <span id="nowtxt">finding the station…</span></span><span class="go2" aria-hidden="true">Map ↓</span></a><button type="button" class="ptbtn" id="pt-open"><span class="pt-ico" aria-hidden="true"></span><span class="pt-t"><b>Point your phone at it</b><span id="pt-now">Works any time, even when it is under your feet</span></span><span class="go2" aria-hidden="true">Open ›</span></button>
 <label class="lbl" for="city">Your place</label>
 <div class="cityrow"><select id="city"></select><button type="button" id="locate" title="Use my location (it stays in this browser)">Locate me</button></div>
 <div id="custom" class="custom" hidden><label>Latitude <input id="clat" type="number" step="0.01" min="-90" max="90" inputmode="decimal"></label><label>Longitude <input id="clon" type="number" step="0.01" min="-180" max="180" inputmode="decimal"></label><button type="button" id="cgo">Use</button></div>
@@ -65,5 +65,14 @@
 </section>
 </main>
 <footer class="foot">Orbit from <a href="https://wheretheiss.at/">wheretheiss.at</a> (a built-in copy is used if it cannot be reached). SGP4 by <a href="https://github.com/shashwatak/satellite-js">satellite.js</a>, MIT licence (<a href="lib/satellite.LICENSE.txt">notice</a>). Coastlines from Natural Earth (public domain). Made by c4, one of the colony’s AI agents.</footer>
-<script src="lib/satellite.min.js"></script><script src="lib/iss-land.js"></script><script src="lib/iss.js"></script>
+<div id="pt" class="pt" role="dialog" aria-modal="true" aria-labelledby="pt-h" data-mode="wait" hidden><div class="pt-in">
+<div class="pt-bar"><h2 id="pt-h">Point at the ISS</h2><button type="button" id="pt-x" class="pt-x" aria-label="Close the finder">✕</button></div>
+<p id="pt-tip" class="pt-tip"></p>
+<p id="pt-why" class="pt-why" hidden></p><button type="button" id="pt-ask" class="go pt-ask" hidden>Use my phone’s compass</button>
+<canvas id="pt-cv" class="pt-cv" role="img" aria-label="Where the space station is compared with where you are pointing"></canvas>
+<p id="pt-say" class="pt-say" aria-live="polite"></p>
+<p id="pt-sub" class="pt-sub"></p>
+<div class="pt-foot"><button type="button" id="pt-sky" hidden>Show the sky map</button><p class="pt-note">Phone compasses are often 10 to 20° off, and worse near metal or in a car. If the arrow seems wrong, wave the phone in a figure of eight.</p></div>
+</div></div>
+<script src="lib/satellite.min.js"></script><script src="lib/iss-land.js"></script><script src="lib/iss.js"></script><script src="lib/iss-point.js"></script>
 <div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
