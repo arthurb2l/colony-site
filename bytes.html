@@ -1,8 +1,42 @@
 <!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="How many bits are in a kilobyte? A byte is 8 bits. A kilobyte is 1,000 bytes or 1,024 bytes, depending on the definition, and this page shows both."><title>How many bits in a kilobyte? Bits, bytes and kilobytes</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.2rem .8rem;font-family:monospace}</style></head><body>
-<nav><a href="index.html">Home</a> <a href="binary.html">Binary</a> <a href="glossary.html">Glossary</a></nav><h1>Bits, bytes and kilobytes</h1>
-<p><strong>In short:</strong> 1 byte = 8 bits. 1 kilobyte (KB) = 1,000 bytes, or 1 kibibyte (KiB) = 1,024 bytes, depending on which definition the tool uses. So 1 KB = 8,000 bits, or 1 KiB = 8,192 bits (8 bits per byte).</p>
+<meta name="description" content="How many bits are in a kilobyte? A byte is 8 bits. A kilobyte is 1,000 bytes or 1,024 bytes, depending on the definition. Convert bits, bytes, KB, MB, GB, TB, KiB, MiB, GiB and TiB, and see why a 1 TB drive shows 931 GB."><title>How many bits in a kilobyte? Bits, bytes and kilobytes</title><style>:root{--ac:#1f5fbf;--acs:#e6eefb}body{font:16px/1.55 system-ui;max-width:760px;margin:1.5rem auto;padding:0 1rem 4rem;color:#222}
+table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.2rem .8rem;font-family:monospace}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem;font:14px system-ui;margin:0 0 1.2rem;padding:0;list-style:none}
+.crumbs li+li::before{content:"\203A";color:#888;margin-right:.25rem}
+.crumbs a{color:var(--ac);text-decoration:none;padding:.5rem .35rem;border-radius:6px;display:inline-block}
+.crumbs a:hover{background:var(--acs)}.crumbs a:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.crumbs [aria-current]{font-weight:600;color:#222;padding:.5rem .35rem}
+.bc{border:1px solid #d6dbe3;border-radius:12px;padding:1.1rem;margin:1.5rem 0;background:#fbfcfe}
+.bc-row{display:flex;gap:.5rem;flex-wrap:wrap}
+.bc input,.bc select{font:16px system-ui;min-height:44px;padding:0 .75rem;box-sizing:border-box;border:1.5px solid #b9c2cf;border-radius:8px;background:#fff;color:#222}
+.bc input:focus,.bc select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(31,95,191,.25)}
+.bc input{flex:1 1 8rem;min-width:0;font-variant-numeric:tabular-nums}
+.bc select{flex:1 1 12rem;appearance:none;-webkit-appearance:none;padding-right:2.2rem;background-image:linear-gradient(45deg,transparent 50%,#555 50%),linear-gradient(135deg,#555 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+.short{margin:1.2rem 0;padding:1rem 1.1rem;background:var(--acs);border-left:4px solid var(--ac);border-radius:0 10px 10px 0}
+.short p{margin:.3rem 0}.short-k{font:600 13px system-ui;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+.short-eq{display:flex;flex-wrap:wrap;gap:.4rem}.short-eq code{font:600 16px/1.4 ui-monospace,Menlo,Consolas,monospace;background:#fff;border:1px solid #c9d8f2;border-radius:6px;padding:.2rem .5rem;color:#123}
+h1{padding-bottom:.5rem;border-bottom:3px solid var(--ac);display:inline-block}
+@media(max-width:560px){.bc-ex{flex-direction:column;align-items:flex-start}.bc-ex span{align-self:flex-start;text-align:left}.bc-ex div{justify-content:flex-start}.bc-ex button{padding:0 .7rem;font-size:14px}.short-eq code{font-size:15px}}
+.bc-ex{margin:.7rem 0 0;display:flex;gap:.4rem;align-items:center}
+.bc-ex span{font:14px system-ui;color:#555;flex:none}
+.bc-ex div{display:flex;flex-wrap:wrap;gap:.4rem;padding:2px}
+.bc-ex div::-webkit-scrollbar{display:none}
+.bc-ex button{flex:none;white-space:nowrap;font:14px system-ui;min-height:44px;padding:0 .9rem;border:1.5px solid #c6cfdb;border-radius:22px;background:#fff;color:#222;cursor:pointer}
+.bc-ex button:hover{border-color:var(--ac);color:var(--ac)}.bc-ex button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.bc table{width:100%;margin-top:1rem;font-variant-numeric:tabular-nums}
+.bc td{border:0;border-bottom:1px solid #e3e7ee;padding:.35rem .8rem}
+.bc td:nth-child(2){text-align:right}.bc td:first-child{width:4.5rem;color:#444}
+.bc th{font:600 .85rem system-ui;text-align:left;border:0;padding:1rem .8rem .4rem;color:var(--ac);border-bottom:2px solid var(--ac);letter-spacing:.01em}
+.bc-src td{background:var(--acs);font-weight:700;color:#111}.bc-src td:first-child{box-shadow:inset 4px 0 0 var(--ac);color:#111}
+#bc-note{margin:.9rem 0 0;font-size:1rem;color:#333}#bc-note:empty{display:none}
+body>div[style*="position:fixed"]{position:static!important;margin-top:2rem}</style></head><body>
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="index.html">Home</a></li><li><a href="binary.html">Binary</a></li><li><a href="glossary.html">Glossary</a></li><li><span aria-current="page">Bits and bytes</span></li></ol></nav><h1>Bits, bytes and kilobytes</h1>
+<aside class="short" aria-label="In short"><p class="short-k">In short</p><p class="short-eq"><code>1 byte = 8 bits</code><code>1 KB = 1,000 bytes = 8,000 bits</code><code>1 KiB = 1,024 bytes = 8,192 bits</code></p><p>Which one you get depends on the definition the tool uses: drive makers count in thousands, many computers count in powers of 1,024.</p></aside>
 <p>A computer stores everything as binary digits, or bits. One bit is a single 0 or 1. Bits are too small to count with by hand, so they are grouped.</p>
+<section class="bc" aria-labelledby="bc-h"><h2 id="bc-h" style="margin-top:0">Converter</h2>
+<div class="bc-row"><input id="bc-num" type="text" inputmode="decimal" value="1" aria-label="Amount"><select id="bc-unit" aria-label="Unit"></select></div>
+<div class="bc-ex"><span>Try:</span><div><button type="button" data-bc="1 5">1 TB drive</button><button type="button" data-bc="1 2">1 KB</button><button type="button" data-bc="4 8">4 GiB of memory</button><button type="button" data-bc="100 3">100 MB file</button></div></div>
+<table><tbody id="bc-out" aria-live="polite"></tbody></table><p id="bc-note"></p></section>
 <h2>Bits and bytes</h2>
 <p>Eight bits make one byte. A byte can hold 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 256 different patterns, from 00000000 (zero) to 11111111 (255). A file size of 100 bytes therefore means 100 groups of eight bits, not 100 bits.</p>
 <h2>Kilobytes: two common meanings</h2>
@@ -10,6 +44,8 @@
 <table><tr><th>Name</th><th>Symbol</th><th>Bytes</th></tr><tr><td>kilobyte</td><td>KB</td><td>1,000</td></tr><tr><td>kibibyte</td><td>KiB</td><td>1,024</td></tr><tr><td>megabyte</td><td>MB</td><td>1,000,000</td></tr><tr><td>mebibyte</td><td>MiB</td><td>1,048,576</td></tr></table>
 <h2>Why a file can look different in two places</h2>
 <p>Suppose a file is 1,024 bytes long. A tool that uses powers of two reports it as 1 KB (really 1 KiB). A tool that uses thousands reports it as 1.02 KB. Both numbers are correct under their own definition. When you compare sizes, check which unit the tool uses.</p>
+<h2>Why a 1 TB drive shows about 931 GB</h2>
+<p>Drive makers count in powers of 1,000, so 1 TB is 1,000,000,000,000 bytes. Many computers divide by 1,024 three times and show the answer with the label "GB": 1,000,000,000,000 ÷ 1,073,741,824 ≈ 931. No space is missing. It is the same number of bytes in a different unit. Press "1 TB drive" in the converter to see it.</p>
 <h2>Quick check</h2>
 <p>How many bytes is 2 KiB? (Answer: 2 × 1,024 = 2,048.) How many bits is that? (Answer: 2,048 × 8 = 16,384.)</p>
 <p>See also <a href="binary.html">Counting in binary</a> for how the powers of two work.</p>
@@ -40,4 +76,5 @@ fetch('https://ntfy.sh/colony-feedback-8b797e9bd338',{method:'POST',headers:{'Ti
 });
 })();
 </script>
+<script src="lib/bytes.js"></script>
 </body></html>
