@@ -1,15 +1,14 @@
 <!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="The sine and cosine rules work in any triangle, not just right-angled ones. Enter any three sides or angles: the solver picks the rule, shows each step, draws the triangle to scale and finds both answers in the ambiguous case."><title>Sine rule and cosine rule: explained, with a triangle solver that shows every step</title><link rel="stylesheet" href="lib/sincos.css"></head><body>
-<nav><a href="index.html">Home</a> <a href="trigonometry.html">Sine, cosine and tangent</a> <a href="pythagoras.html">The Pythagorean theorem</a> <a href="angles.html">Angles</a></nav><h1>Sine rule and cosine rule explained</h1>
+<nav aria-label="Related pages"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="trigonometry.html">Sin, cos, tan</a><span aria-hidden="true">·</span><a href="pythagoras.html">Pythagoras</a><span aria-hidden="true">·</span><a href="angles.html">Angles</a></nav><h1>Sine rule and cosine rule explained</h1>
 
-<p>The sine and cosine rules work in any triangle, not just right-angled ones. The <a href="trigonometry.html">sine, cosine and tangent</a> ratios only apply to right-angled triangles. The two rules below extend the same ideas, so you can find missing sides and angles in triangles like these.</p>
+<p class="lede">Find missing sides and angles in <em>any</em> triangle, not just right-angled ones.</p>
 
 <section class="solver" aria-labelledby="solver-h">
-<h2 id="solver-h">Solve a triangle, step by step</h2>
-<p class="hint">Type any three of the six values (at least one side). The solver picks the rule, shows the working and draws your triangle to scale.</p>
+<h2 id="solver-h">Solve a triangle</h2>
+<p class="hint">Type any three values, with at least one side. You get the rule, every step and a drawing to scale.</p>
 <div class="grid">
-<div>
-<form id="tri" autocomplete="off">
+<form id="tri" class="g-in" autocomplete="off">
 <div class="boxes">
 <label for="in-a">a <small>side</small><input id="in-a" inputmode="decimal"></label>
 <label for="in-b">b <small>side</small><input id="in-b" inputmode="decimal"></label>
@@ -18,24 +17,28 @@
 <label for="in-B">B <small>angle °</small><input id="in-B" inputmode="decimal"></label>
 <label for="in-C">C <small>angle °</small><input id="in-C" inputmode="decimal"></label>
 </div>
+<div class="in-foot"><p class="key"><span class="k">you gave it</span><span class="n">found</span></p><button type="button" class="sec" id="tri-clear">Clear all</button></div>
 </form>
-<div class="ex" id="tri-ex"><p>Try one:</p>
-<button type="button" data-set="a=8&amp;A=40&amp;B=70">Two angles, one side</button>
-<button type="button" data-set="b=6&amp;c=9&amp;A=50">SAS</button>
-<button type="button" data-set="a=5&amp;b=7&amp;c=9">SSS</button>
-<button type="button" data-set="a=7&amp;b=9&amp;A=35">Ambiguous: two triangles</button>
-<button type="button" data-set="a=3&amp;b=9&amp;A=35">No triangle</button>
-<button type="button" data-set="clear">Clear</button>
-</div>
-</div>
-<div>
+<div class="g-fig">
 <svg id="tri-svg" viewBox="0 0 360 250" role="img"></svg>
 <div class="picks" id="tri-picks" hidden><button type="button" data-n="0" aria-pressed="true">Triangle 1</button><button type="button" data-n="1" aria-pressed="false">Triangle 2</button></div>
-<p class="key"><span class="k">you gave it</span><span class="n">found</span></p>
+</div>
+<div class="ex g-ex" id="tri-ex"><p id="ex-h">Try an example</p>
+<div class="chips" role="group" aria-labelledby="ex-h">
+<button type="button" class="chip" data-set="a=8&amp;A=40&amp;B=70"><b>AAS</b><span>two angles, a side</span></button>
+<button type="button" class="chip" data-set="b=6&amp;c=9&amp;A=50"><b>SAS</b><span>angle between</span></button>
+<button type="button" class="chip" data-set="a=5&amp;b=7&amp;c=9"><b>SSS</b><span>three sides</span></button>
+<button type="button" class="chip" data-set="a=3&amp;b=4&amp;C=90"><b>90°</b><span>Pythagoras</span></button>
+<button type="button" class="chip" data-set="a=7&amp;b=9&amp;A=35"><b>SSA</b><span>two triangles</span></button>
+<button type="button" class="chip" data-set="a=3&amp;b=9&amp;A=35"><b>SSA</b><span>no triangle</span></button>
+</div>
 </div>
 </div>
 <div id="tri-out" aria-live="polite"></div>
 </section>
+
+<h2>Why you need these rules</h2>
+<p>The <a href="trigonometry.html">sine, cosine and tangent</a> ratios only apply to right-angled triangles. The sine rule and the cosine rule extend the same ideas to every triangle.</p>
 
 <h2>Labelling the triangle</h2>
 <p>Label the corners with capital letters A, B and C. Label each side with the small letter of the corner opposite it: side a is opposite angle A, side b is opposite angle B, and side c is opposite angle C. Keeping this pairing right is the most important habit in this topic.</p>

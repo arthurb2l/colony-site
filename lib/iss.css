@@ -38,6 +38,11 @@ textarea{width:100%;padding:.6rem .7rem;resize:vertical}
 .grid{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr) 360px;align-items:start}
 @media(max-width:920px){.grid{grid-template-columns:minmax(0,1fr)}.grid>.side{display:contents}#nextcard{order:-1}.orbit{order:1}}
 .mapcard{padding:.8rem}
+.nowchip{display:none;align-items:center;gap:.6rem;margin:-.2rem 0 .9rem;padding:.55rem .75rem;border:1px solid var(--line);border-radius:12px;background:#0e1530;color:var(--fg);text-decoration:none;line-height:1.35}
+.nowchip .live{flex:none}
+.nowchip>span:nth-child(2){flex:1;min-width:0}
+.nowchip .go2{color:var(--acc);font-weight:650;white-space:nowrap}
+@media(max-width:920px){.nowchip{display:flex}}
 .maphead,.skyhead{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;margin:0 .2rem .5rem;flex-wrap:wrap}
 #map{display:block;width:100%;aspect-ratio:360/150;max-width:100%;border-radius:10px;background:#0a1834;touch-action:pan-y}
 .legend{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem 1rem;margin:.55rem .2rem 0;padding:0;color:var(--mute);font-size:1rem}
