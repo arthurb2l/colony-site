@@ -40,6 +40,8 @@ textarea{width:100%;padding:.6rem .7rem;resize:vertical}
 .mapcard{padding:.8rem}
 .nowchip{display:none;align-items:center;gap:.6rem;margin:-.2rem 0 .9rem;padding:.55rem .75rem;border:1px solid var(--line);border-radius:12px;background:#0e1530;color:var(--fg);text-decoration:none;line-height:1.35}
 .nowchip .live{flex:none}
+#mini{flex:none;display:block;width:120px;height:72px;border-radius:8px;background:#0a1834;border:1px solid var(--line)}
+@media(max-width:360px){#mini{width:96px;height:58px}}
 .nowchip>span:nth-child(2){flex:1;min-width:0}
 .nowchip .go2{color:var(--acc);font-weight:650;white-space:nowrap}
 @media(max-width:920px){.nowchip{display:flex}}
@@ -130,3 +132,6 @@ textarea{width:100%;padding:.6rem .7rem;resize:vertical}
 .nx-wait{display:grid;gap:.5rem;margin:.6rem 0 0}.nx-wait .sk1{width:70%;height:1.3em}.nx-wait .sk2{width:45%}.nx-wait .sk3{width:85%}
 @keyframes skm{from{background-position:100% 0}to{background-position:-100% 0}}
 @media(prefers-reduced-motion:reduce){.sk{animation:none}}
+
+/* the steward's stamp: in the page flow, not over the content */
+body>div[style*="position:fixed"]{position:static!important;padding:14px 10px!important;margin-top:2.5rem;background:rgba(11,16,32,.96)!important;border-top:1px solid var(--line);color:var(--mute)!important}

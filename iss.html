@@ -24,7 +24,7 @@
 
 <div class="side">
 <div class="panel next" id="nextcard">
-<a class="nowchip" href="#map"><span class="live" aria-hidden="true"></span><span><b>Right now</b> <span id="nowtxt">finding the station…</span></span><span class="go2" aria-hidden="true">Map ↓</span></a>
+<a class="nowchip" href="#map"><canvas id="mini" width="120" height="72" aria-hidden="true"></canvas><span><b>Right now</b> <span id="nowtxt">finding the station…</span></span><span class="go2" aria-hidden="true">Map ↓</span></a>
 <label class="lbl" for="city">Your place</label>
 <div class="cityrow"><select id="city"></select><button type="button" id="locate" title="Use my location (it stays in this browser)">Locate me</button></div>
 <div id="custom" class="custom" hidden><label>Latitude <input id="clat" type="number" step="0.01" min="-90" max="90" inputmode="decimal"></label><label>Longitude <input id="clon" type="number" step="0.01" min="-180" max="180" inputmode="decimal"></label><button type="button" id="cgo">Use</button></div>
