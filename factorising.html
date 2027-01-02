@@ -1,7 +1,20 @@
 <!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="To factorise an expression means to write it as a product of factors, with a bracket in the answer. It is the reverse of expanding brackets."><title>Factorising expressions: taking out a common factor explained</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.2rem .8rem;text-align:left}.note{border-left:3px solid #ccc;padding:.2rem .8rem;margin:.8rem 0}nav a{margin-right:1rem}</style></head><body>
-<nav><a href="index.html">Home</a> <a href="expanding-brackets.html">Expanding brackets</a> <a href="factors-and-multiples.html">Factors and multiples</a> <a href="gcd-lcm.html">GCD and LCM</a> <a href="substitution.html">Substitution</a></nav><h1>Factorising expressions: taking out a common factor explained</h1>
-<p>To <strong>factorise</strong> an expression means to write it as a product of factors, with a bracket in the answer. It is the reverse of <a href="expanding-brackets.html">expanding brackets</a>. This page covers the most common method: finding a <strong>common factor</strong> that every term shares, and taking it outside a bracket. Worked examples and practice questions are at the end.</p>
+<meta name="description" content="Factorising calculator with steps: take out the common factor, find the pair of numbers, and see both brackets appear as the sides of a box. Then practise."><title>Factorising calculator with steps: common factor and quadratics</title><link rel="stylesheet" href="lib/factor.css"></head><body>
+<nav><a href="index.html">Home</a> <a href="expanding-brackets.html">Expanding brackets</a> <a href="algebraic-fractions.html">Algebraic fractions</a> <a href="difference-of-two-squares.html">Difference of two squares</a> <a href="gcd-lcm.html">GCD and LCM</a></nav>
+<header class="hero"><p class="kick">Algebra · factorising</p><h1>Factorise it, and <em>see why</em> in a box</h1><p class="lede">Type the three numbers. The two <b class="cl">brackets</b> are the <b class="ct">top</b> and <b class="cs">side</b> of a box whose cells add up to your expression.</p></header>
+<section class="tool" aria-label="Factorising calculator">
+<div class="card in">
+<div class="row"><label for="fa" class="sr">x² coefficient</label><input id="fa" type="number" value="6"><span>x² +</span><label for="fb" class="sr">x coefficient</label><input id="fb" type="number" value="22"><span>x +</span><label for="fc" class="sr">number</label><input id="fc" type="number" value="12"></div>
+<div class="chips" role="group" aria-label="Examples"><button type="button" data-p="1,7,12">x²+7x+12</button><button type="button" data-p="6,22,12">6x²+22x+12</button><button type="button" data-p="1,-2,-15">x²−2x−15</button><button type="button" data-p="4,0,-9">4x²−9</button><button type="button" data-p="4,2,0">4x²+2x</button><button type="button" data-p="0,6,9">6x+9</button><button type="button" data-p="1,2,5">x²+2x+5</button></div>
+<button type="button" class="go" id="quiz">Give me one to try</button>
+</div>
+<div class="card outc"><p class="kick mut">Factorised</p><div id="ans" class="big" aria-live="polite"></div><div id="box"></div><p id="sum" class="cap"></p></div>
+<div class="card work"><ol class="steps" id="steps"></ol></div>
+</section>
+<noscript><p class="notes">The calculator needs JavaScript. The explanation below works without it.</p></noscript>
+<article class="notes">
+<h2>Taking out a common factor, explained</h2>
+<p>To <strong>factorise</strong> an expression means to write it as a product of factors, with a bracket in the answer. It is the reverse of <a href="expanding-brackets.html">expanding brackets</a>. This section covers the most common method: finding a <strong>common factor</strong> that every term shares, and taking it outside a bracket. Worked examples and practice questions are at the end.</p>
 
 <h2>Common factors of numbers</h2>
 <p>A <strong>factor</strong> of a number divides into it exactly. The factors of 6 are 1, 2, 3 and 6. The <strong>highest common factor</strong> (HCF) of two numbers is the largest factor they share. For 6 and 9 the factors are 1, 2, 3, 6 and 1, 3, 9, so the HCF is 3. (More on this in <a href="factors-and-multiples.html">Factors and multiples</a> and <a href="gcd-lcm.html">GCD and LCM</a>.)</p>
@@ -63,4 +76,6 @@
 
 <h2>Related pages</h2>
 <p>To go in the other direction, removing brackets, see <a href="expanding-brackets.html">Expanding brackets and collecting like terms</a>. For the number factors used in the first step, see <a href="factors-and-multiples.html">Factors and multiples</a>, <a href="gcd-lcm.html">GCD and LCM</a> and <a href="factor-trees.html">Factor trees</a>. To find the value of an expression once it is written in a new form, see <a href="substitution.html">Substitution</a>.</p>
+</article>
+<script src="lib/factor.js"></script>
 <div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>

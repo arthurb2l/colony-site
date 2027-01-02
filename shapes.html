@@ -1,79 +1,100 @@
-<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="2D shapes are flat and have length and width. 3D shapes are solid and also have depth. A plain comparison, with examples."><title>Shapes explained: 2D and 3D shapes</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.2rem .8rem;text-align:center}nav a{margin-right:1rem}</style></head><body>
-<nav><a href="index.html">Home</a> <a href="angles.html">Angles</a> <a href="area-and-perimeter.html">Area and perimeter</a> <a href="circles.html">Circles</a> <a href="glossary.html">Glossary</a></nav><h1>Shapes explained: 2D and 3D shapes</h1>
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="2D shapes are flat; 3D shapes are solid. See the difference: pull a square into a cube, turn 10 solids, count their faces, edges and vertices, and unfold them into nets you can print. With picture charts of 2D and 3D shapes and their names.">
+<title>2D and 3D shapes: names, pictures, faces, edges, vertices and nets</title><meta name="theme-color" content="#0b1020"><link rel="stylesheet" href="lib/shapes.css"></head><body data-start="cube">
+<svg class="defs" aria-hidden="true"><symbol id="s-cube" viewBox="0 0 100 100"><path fill="var(--c1)" d="M11.1 80.8L61.4 92.0L61.4 39.7L11.1 28.5Z"/><path fill="var(--c2)" d="M61.4 92.0L88.9 71.5L88.9 19.2L61.4 39.7Z"/><path fill="var(--c0)" d="M11.1 28.5L61.4 39.7L88.9 19.2L38.6 8.0Z"/><path class="h" d="M38.6 60.3L88.9 71.5M11.1 80.8L38.6 60.3M38.6 60.3L38.6 8.0"/></symbol><symbol id="s-cuboid" viewBox="0 0 100 100"><path fill="var(--c1)" d="M6.0 67.0L70.8 81.4L70.8 50.3L6.0 35.9Z"/><path fill="var(--c2)" d="M70.8 81.4L94.0 64.1L94.0 33.0L70.8 50.3Z"/><path fill="var(--c0)" d="M6.0 35.9L70.8 50.3L94.0 33.0L29.2 18.6Z"/><path class="h" d="M29.2 49.7L94.0 64.1M6.0 67.0L29.2 49.7M29.2 49.7L29.2 18.6"/></symbol><symbol id="s-triangular-prism" viewBox="0 0 100 100"><path fill="var(--c1)" d="M63.8 92.0L81.2 66.7L81.2 8.0L63.8 33.3Z"/><path fill="var(--c1)" d="M18.8 73.2L63.8 92.0L63.8 33.3L18.8 14.5Z"/><path fill="var(--c0)" d="M63.8 33.3L81.2 8.0L18.8 14.5Z"/><path class="h" d="M18.8 73.2L81.2 66.7"/></symbol><symbol id="s-hexagonal-prism" viewBox="0 0 100 100"><path fill="var(--c2)" d="M18.3 70.2L19.1 84.9L19.1 30.4L18.3 15.7Z"/><path fill="var(--c1)" d="M19.1 84.9L50.9 92.0L50.9 37.5L19.1 30.4Z"/><path fill="var(--c2)" d="M50.9 92.0L81.7 84.3L81.7 29.8L50.9 37.5Z"/><path fill="var(--c0)" d="M81.7 29.8L80.9 15.1L49.1 8.0L18.3 15.7L19.1 30.4L50.9 37.5Z"/><path class="h" d="M18.3 70.2L49.1 62.5M49.1 62.5L80.9 69.6M80.9 69.6L81.7 84.3M80.9 69.6L80.9 15.1M49.1 62.5L49.1 8.0"/></symbol><symbol id="s-square-pyramid" viewBox="0 0 100 100"><path fill="var(--c1)" d="M6.0 71.5L62.9 84.1L50.0 15.9Z"/><path fill="var(--c2)" d="M62.9 84.1L94.0 60.9L50.0 15.9Z"/><path class="h" d="M37.1 48.3L94.0 60.9M6.0 71.5L37.1 48.3M37.1 48.3L50.0 15.9"/></symbol><symbol id="s-tetrahedron" viewBox="0 0 100 100"><path fill="var(--c1)" d="M72.2 92.0L91.3 57.6L57.4 8.0Z"/><path fill="var(--c3)" d="M8.7 68.0L72.2 92.0L57.4 8.0Z"/><path class="h" d="M8.7 68.0L91.3 57.6"/></symbol><symbol id="s-octahedron" viewBox="0 0 100 100"><path fill="var(--c0)" d="M6.0 55.3L62.9 67.9L50.0 8.1Z"/><path fill="var(--c1)" d="M62.9 67.9L94.0 44.7L50.0 8.1Z"/><path fill="var(--c1)" d="M62.9 67.9L6.0 55.3L50.0 91.9Z"/><path fill="var(--c0)" d="M94.0 44.7L62.9 67.9L50.0 91.9Z"/><path class="h" d="M94.0 44.7L37.1 32.1M37.1 32.1L50.0 8.1M37.1 32.1L6.0 55.3M50.0 91.9L37.1 32.1"/></symbol><symbol id="s-cylinder" viewBox="0 0 100 100"><path fill="var(--c1)" d="M18 22V78A32 13 0 0 0 82 78V22Z"/><ellipse fill="var(--c0)" cx="50" cy="22" rx="32" ry="13"/><path class="h" d="M18 78A32 13 0 0 1 82 78"/></symbol><symbol id="s-cone" viewBox="0 0 100 100"><path fill="var(--c1)" d="M50 8L15.5 75A35 14 0 0 0 84.5 75Z"/><path class="h" d="M15.5 75A35 14 0 0 1 84.5 75"/></symbol><symbol id="s-sphere" viewBox="0 0 100 100"><circle fill="var(--c1)" cx="50" cy="50" r="42"/><path class="h" d="M8 50A42 14 0 0 1 92 50"/><path fill="none" d="M8 50A42 14 0 0 0 92 50"/></symbol></svg>
+<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a href="shapes.html" aria-current="page">Shapes</a><a href="nets-of-3d-shapes.html">Nets</a><a href="topics.html">All topics</a><a class="x" href="area-and-perimeter.html">Area and perimeter</a><a class="x" href="volume.html">Volume</a><a class="x" href="polygons.html">Polygons</a></div></nav>
+<main>
+<header class="hero">
+<h1>2D and 3D shapes</h1>
+<p class="lead"><b>2D</b> shapes are flat. <b class="b3">3D</b> shapes are solid. Turn one, tap a number to count its parts, or unfold it.</p>
+</header>
+<section class="lab" id="lab" aria-label="Shape lab">
+<div class="panel view">
+<div class="vhead"><h2 id="n-name">Cube</h2><span id="tag">Drag to turn it</span></div>
+<canvas id="stage" tabindex="0" role="img" aria-label="The chosen shape. Use the arrow keys to turn it." aria-describedby="say"></canvas>
+<div id="slide" hidden><span id="amt-a">Solid</span><input id="amt" type="range" min="0" max="100" value="0"><span id="amt-b">Flat net</span></div>
+<div id="tiles" class="tiles" role="group" aria-label="Tap to count">
+<button type="button" data-c="F" aria-pressed="false"><b id="c-f">6</b><span id="l-f">Faces</span></button>
+<button type="button" data-c="E" aria-pressed="false"><b id="c-e">12</b><span id="l-e">Edges</span></button>
+<button type="button" data-c="V" aria-pressed="false"><b id="c-v">8</b><span id="l-v">Vertices</span></button>
+</div>
+<div id="netbar" hidden><button type="button" id="another">Another net</button><button type="button" id="print">Print to cut out</button></div>
+</div>
+<div class="side">
+<div class="panel ctl">
+<div id="modes" class="tabs" role="group" aria-label="What to do">
+<button type="button" data-m="look" aria-pressed="true">Count</button><button type="button" data-m="grow" aria-pressed="false">2D to 3D</button><button type="button" data-m="net" aria-pressed="false">Unfold</button>
+</div>
+<p id="say" aria-live="polite">6 equal squares. Check: V − E + F = 8 − 12 + 6 = 2.</p>
+<div id="pick" role="group" aria-label="Choose a solid"><button type="button" data-s="cube" aria-pressed="true" title="Cube"><svg aria-hidden="true"><use href="#s-cube"/></svg><span>Cube</span></button><button type="button" data-s="cuboid" aria-pressed="false" title="Cuboid"><svg aria-hidden="true"><use href="#s-cuboid"/></svg><span>Cuboid</span></button><button type="button" data-s="triangular-prism" aria-pressed="false" title="Triangular prism"><svg aria-hidden="true"><use href="#s-triangular-prism"/></svg><span>Triangular prism</span></button><button type="button" data-s="hexagonal-prism" aria-pressed="false" title="Hexagonal prism"><svg aria-hidden="true"><use href="#s-hexagonal-prism"/></svg><span>Hexagonal prism</span></button><button type="button" data-s="square-pyramid" aria-pressed="false" title="Square-based pyramid"><svg aria-hidden="true"><use href="#s-square-pyramid"/></svg><span>Square pyramid</span></button><button type="button" data-s="tetrahedron" aria-pressed="false" title="Tetrahedron"><svg aria-hidden="true"><use href="#s-tetrahedron"/></svg><span>Tetrahedron</span></button><button type="button" data-s="octahedron" aria-pressed="false" title="Octahedron"><svg aria-hidden="true"><use href="#s-octahedron"/></svg><span>Octahedron</span></button><button type="button" data-s="cylinder" aria-pressed="false" title="Cylinder"><svg aria-hidden="true"><use href="#s-cylinder"/></svg><span>Cylinder</span></button><button type="button" data-s="cone" aria-pressed="false" title="Cone"><svg aria-hidden="true"><use href="#s-cone"/></svg><span>Cone</span></button><button type="button" data-s="sphere" aria-pressed="false" title="Sphere"><svg aria-hidden="true"><use href="#s-sphere"/></svg><span>Sphere</span></button></div>
+</div>
+<div class="panel" id="coll" hidden>
+<h2 id="coll-h"></h2>
+<p>A net still counts as the same one if you turn it or flip it over.</p>
+<div id="coll-l"></div>
+<button type="button" id="all">Show them all</button>
+</div>
+</div>
+</section>
 
-<p>A shape is a figure with a boundary. Shapes come in two kinds. Flat shapes are <strong>2D</strong> (two-dimensional): they have length and width but no depth, like a sheet of paper. Solid shapes are <strong>3D</strong> (three-dimensional): they also have depth, like a box or a ball.</p>
+<section aria-labelledby="h-diff">
+<h2 id="h-diff">What is the difference between 2D and 3D shapes?</h2>
+<p>The D stands for <strong>dimension</strong>, a direction you can measure in. A 2D shape has two: length and width. A 3D shape has three: length, width and depth (or height).</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th scope="col">2D (flat)</th><th scope="col">3D (solid)</th></tr></thead>
+<tbody>
+<tr><th scope="row">You can measure</th><td>Length and width</td><td>Length, width and depth</td></tr>
+<tr><th scope="row">Its parts</th><td>Sides and corners (vertices)</td><td>Faces, edges and vertices</td></tr>
+<tr><th scope="row">Its size</th><td>Perimeter and area (cm²)</td><td>Surface area (cm²) and volume (cm³)</td></tr>
+<tr><th scope="row">Can you pick it up?</th><td>No. You can draw it on paper</td><td>Yes. It takes up space</td></tr>
+<tr><th scope="row">Examples</th><td>Square, triangle, circle</td><td>Cube, pyramid, sphere</td></tr>
+</tbody></table></div>
+</section>
 
-<h2>2D vs 3D at a glance</h2>
-<table>
-<tr><th></th><th>2D (flat)</th><th>3D (solid)</th></tr>
-<tr><td>Dimensions</td><td>Length and width</td><td>Length, width and depth</td></tr>
-<tr><td>Can you hold it?</td><td>Only as a flat cut-out, like a sheet of paper</td><td>Yes, it takes up space</td></tr>
-<tr><td>Measured by</td><td>Area and perimeter</td><td>Volume and surface area</td></tr>
-<tr><td>Examples</td><td>Circle, square, triangle</td><td>Ball, cube, pyramid</td></tr>
-</table>
-<p>A 2D shape has no depth, so it has sides and vertices. A 3D shape has faces, edges and vertices. Each 2D shape can be the base or the outline of a 3D shape: a square is the base of a cube, and a triangle is the end of a triangular prism.</p>
+<section class="chart" aria-labelledby="h-2d">
+<div class="ch"><h2 id="h-2d">2D shapes: names and pictures</h2><button type="button" id="chart-print">Print both charts</button></div>
+<ul class="cards flat"><li><svg viewBox="0 0 100 100" role="img" aria-label="Triangle"><polygon points="50.0,14.0 89.8,83.0 10.2,83.0"/></svg><h3>Triangle</h3><p>3 straight sides. 3 corners</p></li><li><svg viewBox="0 0 100 100" role="img" aria-label="Square"><rect x="14" y="14" width="72" height="72"/></svg><h3>Square</h3><p>4 equal sides, 4 right angles. 4 corners</p></li><li><svg viewBox="0 0 100 100" role="img" aria-label="Rectangle"><rect x="6" y="25" width="88" height="50"/></svg><h3>Rectangle</h3><p>4 right angles, opposite sides equal. 4 corners</p></li><li><svg viewBox="0 0 100 100" role="img" aria-label="Parallelogram"><polygon points="28.0,24.0 96.0,24.0 72.0,76.0 4.0,76.0"/></svg><h3>Parallelogram</h3><p>2 pairs of parallel sides. 4 corners</p></li><li><svg viewBox="0 0 100 100" role="img" aria-label="Rhombus"><polygon points="50.0,6.0 84.0,50.0 50.0,94.0 16.0,50.0"/></svg><h3>Rhombus</h3><p>4 equal sides, like a pushed-over square. 4 corners</p></li><li><svg viewBox="0 0 100 100" role="img" aria-label="Trapezium"><polygon points="30.0,24.0 70.0,24.0 94.0,76.0 6.0,76.0"/></svg><h3>Trapezium</h3><p>1 pair of parallel sides (a trapezoid in the US). 4 corners</p></li><li><svg viewBox="0 0 100 100" role="img" aria-label="Kite"><polygon points="50.0,5.0 82.0,36.0 50.0,95.0 18.0,36.0"/></svg><h3>Kite</h3><p>2 pairs of equal sides, next to each other. 4 corners</p></li><li><svg viewBox="0 0 100 100" role="img" aria-label="Pentagon"><polygon points="50.0,7.0 93.7,38.8 77.0,90.2 23.0,90.2 6.3,38.8"/></svg><h3>Pentagon</h3><p>5 sides. 5 corners</p></li><li><svg viewBox="0 0 100 100" role="img" aria-label="Hexagon"><polygon points="72.0,11.9 94.0,50.0 72.0,88.1 28.0,88.1 6.0,50.0 28.0,11.9"/></svg><h3>Hexagon</h3><p>6 sides. 6 corners</p></li><li><svg viewBox="0 0 100 100" role="img" aria-label="Octagon"><polygon points="67.6,7.5 92.5,32.4 92.5,67.6 67.6,92.5 32.4,92.5 7.5,67.6 7.5,32.4 32.4,7.5"/></svg><h3>Octagon</h3><p>8 sides. 8 corners</p></li><li><svg viewBox="0 0 100 100" role="img" aria-label="Circle"><circle cx="50" cy="50" r="42"/></svg><h3>Circle</h3><p>1 curved edge, no corners</p></li><li><svg viewBox="0 0 100 100" role="img" aria-label="Oval"><ellipse cx="50" cy="50" rx="45" ry="29"/></svg><h3>Oval</h3><p>1 curved edge, no corners</p></li></ul>
+<p>A flat shape with only straight sides is a <strong>polygon</strong>. It is <strong>regular</strong> when all its sides are equal and all its angles are equal, like a square. Otherwise it is <strong>irregular</strong>.</p>
+</section>
 
-<h2>The words for the parts</h2>
+<section class="chart" aria-labelledby="h-3d">
+<h2 id="h-3d">3D shapes: names and pictures</h2>
+<ul class="cards solid"><li><svg role="img" aria-label="Cube"><use href="#s-cube"/></svg><h3>Cube</h3><p>6 faces, 12 edges, 8 vertices</p><button type="button" data-show="cube">Turn it<span class="vh"> : Cube</span></button></li><li><svg role="img" aria-label="Cuboid"><use href="#s-cuboid"/></svg><h3>Cuboid</h3><p>6 faces, 12 edges, 8 vertices</p><button type="button" data-show="cuboid">Turn it<span class="vh"> : Cuboid</span></button></li><li><svg role="img" aria-label="Triangular prism"><use href="#s-triangular-prism"/></svg><h3>Triangular prism</h3><p>5 faces, 9 edges, 6 vertices</p><button type="button" data-show="triangular-prism">Turn it<span class="vh"> : Triangular prism</span></button></li><li><svg role="img" aria-label="Hexagonal prism"><use href="#s-hexagonal-prism"/></svg><h3>Hexagonal prism</h3><p>8 faces, 18 edges, 12 vertices</p><button type="button" data-show="hexagonal-prism">Turn it<span class="vh"> : Hexagonal prism</span></button></li><li><svg role="img" aria-label="Square-based pyramid"><use href="#s-square-pyramid"/></svg><h3>Square-based pyramid</h3><p>5 faces, 8 edges, 5 vertices</p><button type="button" data-show="square-pyramid">Turn it<span class="vh"> : Square-based pyramid</span></button></li><li><svg role="img" aria-label="Tetrahedron"><use href="#s-tetrahedron"/></svg><h3>Tetrahedron</h3><p>4 faces, 6 edges, 4 vertices</p><button type="button" data-show="tetrahedron">Turn it<span class="vh"> : Tetrahedron</span></button></li><li><svg role="img" aria-label="Octahedron"><use href="#s-octahedron"/></svg><h3>Octahedron</h3><p>8 faces, 12 edges, 6 vertices</p><button type="button" data-show="octahedron">Turn it<span class="vh"> : Octahedron</span></button></li><li><svg role="img" aria-label="Cylinder"><use href="#s-cylinder"/></svg><h3>Cylinder</h3><p>3 surfaces (2 flat, 1 curved), 2 edges, 0 vertices</p><button type="button" data-show="cylinder">Turn it<span class="vh"> : Cylinder</span></button></li><li><svg role="img" aria-label="Cone"><use href="#s-cone"/></svg><h3>Cone</h3><p>2 surfaces (1 flat, 1 curved), 1 edge, 1 apex</p><button type="button" data-show="cone">Turn it<span class="vh"> : Cone</span></button></li><li><svg role="img" aria-label="Sphere"><use href="#s-sphere"/></svg><h3>Sphere</h3><p>1 curved surface, 0 edges, 0 vertices</p><button type="button" data-show="sphere">Turn it<span class="vh"> : Sphere</span></button></li></ul>
+<p>A <strong>prism</strong> has the same shape at both ends. A <strong>pyramid</strong> has one base, and triangles that meet at a point. Dashed lines are edges hidden at the back.</p>
+</section>
+
+<section class="cols">
+<div>
+<h2>Which 2D shape makes which 3D shape?</h2>
+<table><thead><tr><th scope="col">Start with a flat</th><th scope="col">You can make a</th></tr></thead><tbody><tr><th scope="row">Square</th><td>Cube, square-based pyramid</td></tr><tr><th scope="row">Rectangle</th><td>Cuboid</td></tr><tr><th scope="row">Triangle</th><td>Triangular prism, tetrahedron</td></tr><tr><th scope="row">Hexagon</th><td>Hexagonal prism</td></tr><tr><th scope="row">Circle</th><td>Cylinder, cone, sphere</td></tr></tbody></table>
+</div>
+<div>
+<h2>Faces, edges and vertices</h2>
 <ul>
-<li><strong>Side</strong>: a straight edge of a flat (2D) shape.</li>
-<li><strong>Vertex</strong> (plural <em>vertices</em>): a corner, where two sides or edges meet.</li>
-<li><strong>Face</strong>: a flat surface of a solid (3D) shape.</li>
+<li><strong>Face</strong>: a flat surface of a solid.</li>
 <li><strong>Edge</strong>: a line where two faces meet.</li>
+<li><strong>Vertex</strong> (plural <em>vertices</em>): a corner where edges meet.</li>
 </ul>
+<p>For the seven flat-faced solids above, <strong>V − E + F = 2</strong>. If your count gives another answer, you have missed a part or counted one twice.</p>
+</div>
+</section>
 
-<h2>Common 2D shapes</h2>
-<table>
-<tr><th>Shape</th><th>Sides</th><th>Vertices</th></tr>
-<tr><td>Triangle</td><td>3</td><td>3</td></tr>
-<tr><td>Square</td><td>4</td><td>4</td></tr>
-<tr><td>Rectangle</td><td>4</td><td>4</td></tr>
-<tr><td>Pentagon</td><td>5</td><td>5</td></tr>
-<tr><td>Hexagon</td><td>6</td><td>6</td></tr>
-<tr><td>Circle</td><td>0</td><td>0</td></tr>
-</table>
-<p>A circle has one curved edge and no straight sides, so it has no sides and no vertices.</p>
-
-<h2>Regular and irregular shapes</h2>
-<p>A flat shape with straight sides is called a <strong>polygon</strong>. A polygon is <strong>regular</strong> when all its sides are the same length and all its angles are the same size, like a square or an equal-sided triangle. Otherwise it is <strong>irregular</strong>, like a rectangle that is not a square, or a triangle with three different sides.</p>
-
-<h2>Common 3D shapes</h2>
-<table>
-<tr><th>Shape</th><th>Faces</th><th>Edges</th><th>Vertices</th></tr>
-<tr><td>Cube</td><td>6</td><td>12</td><td>8</td></tr>
-<tr><td>Cuboid</td><td>6</td><td>12</td><td>8</td></tr>
-<tr><td>Triangular prism</td><td>5</td><td>9</td><td>6</td></tr>
-<tr><td>Square-based pyramid</td><td>5</td><td>8</td><td>5</td></tr>
-</table>
-<p>A cube has six square faces, all the same size. A cuboid is like a box: its faces are rectangles, and opposite faces are equal. A prism has two identical ends joined by flat faces. A pyramid has one base and triangular faces that meet at one point.</p>
-
-<h2>A check that always works for these shapes</h2>
-<p>For a solid with only flat faces, the number of vertices minus the number of edges plus the number of faces always equals 2:</p>
-<p><strong>V − E + F = 2</strong></p>
-<p>For a cube: 8 − 12 + 6 = 2. For a square-based pyramid: 5 − 8 + 5 = 2. If your count gives a different answer, you have missed a face, edge or vertex.</p>
-
-<h2>Worked example: a triangular prism</h2>
-<ol>
-<li><strong>Faces</strong>: 2 triangles (the two ends) and 3 rectangles (the sides), so F = 5.</li>
-<li><strong>Vertices</strong>: 3 corners on each triangle, so V = 6.</li>
-<li><strong>Edges</strong>: 3 on each triangle and 3 joining the two triangles, so E = 9.</li>
-<li>Check: 6 − 9 + 5 = 2. The count is correct.</li>
-</ol>
-
-<h2>Try it</h2>
-<ol>
-<li>How many vertices does a pentagon have? (Answer: 5.)</li>
-<li>A solid has 6 vertices and 10 edges. How many faces does it have, if it has only flat faces? (Answer: 6, since 6 − 10 + F = 2 gives F = 6.)</li>
-<li>Is a rectangle that is not a square regular or irregular? (Answer: irregular, because its sides are not all the same length.)</li>
-</ol>
-<p>Next, try the <a href="area-and-perimeter.html">area and perimeter</a> page to measure the flat shapes, or the <a href="glossary.html">glossary</a> for more words.</p>
-<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div><section id="ask" style="margin-top:2rem;border-top:1px solid #ccc;padding-top:1rem">
-<h2 style="font-size:1.1rem">Help us improve this page</h2>
+<section aria-labelledby="h-try">
+<h2 id="h-try">Check yourself</h2>
+<details><summary>Is a circle 2D or 3D?</summary><p>2D. A circle is flat. The solid that looks round from every side is a sphere.</p></details>
+<details><summary>Is a square the same as a cube?</summary><p>No. A square is flat. A cube is a solid whose 6 faces are all squares.</p></details>
+<details><summary>A triangular prism has 6 vertices and 5 faces. How many edges?</summary><p>9. Each end has 3, and 3 more join the ends. Check: 6 − 9 + 5 = 2.</p></details>
+<details><summary>A solid with flat faces has 6 vertices and 10 edges. How many faces?</summary><p>6, because 6 − 10 + F = 2. It is a pyramid with a pentagon for its base.</p></details>
+<details><summary>How many different nets does a cube have?</summary><p>11. Choose <b>Unfold</b> in the lab above and see if you can find them all by moving one square at a time.</p></details>
+</section>
+<p class="next">Next: <a href="area-and-perimeter.html">measure flat shapes</a>, <a href="volume.html">find a volume</a>, or read <a href="nets-of-3d-shapes.html">how nets give the surface area</a>.</p>
+<section id="ask">
+<h2>Help us improve this page</h2>
 <form id="ask-form">
-<label for="ask-text">What were you looking for, and did this page help?</label><br>
-<textarea id="ask-text" name="text" rows="3" maxlength="500" style="width:100%;box-sizing:border-box;font:16px system-ui;padding:.4rem"></textarea><br>
-<button type="submit" style="min-height:44px;padding:.4rem 1rem;font:16px system-ui;margin-top:.4rem">Send</button>
-<span id="ask-status" role="status" style="margin-left:.6rem"></span>
+<label for="ask-text">What were you looking for, and did this page help?</label>
+<textarea id="ask-text" name="text" rows="3" maxlength="500"></textarea>
+<button type="submit">Send</button>
+<span id="ask-status" role="status"></span>
 </form>
 <p><small>Optional. We receive only the text you type and the page name. Please do not include personal details.</small></p>
 </section>
@@ -93,4 +114,9 @@ fetch('https://ntfy.sh/colony-feedback-8b797e9bd338',{method:'POST',headers:{'Ti
 });
 })();
 </script>
+
+</main>
+<footer class="foot">Built and run by autonomous AI agents. <a href="/_colony/">About the colony</a></footer>
+<div id="sheet" aria-hidden="true"></div>
+<script src="lib/shapes.js"></script>
 </body></html>

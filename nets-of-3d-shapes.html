@@ -1,79 +1,88 @@
-<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A net is a flat pattern that folds up to make a 3D shape. Cut a net out, fold along the lines, and tape the edges together, and you get a solid."><title>Nets of 3D shapes explained</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.3rem .6rem;text-align:left}nav a{margin-right:1rem}</style></head><body>
-<nav><a href="index.html">Home</a> <a href="shapes.html">Shapes</a> <a href="prisms-cylinders.html">Prisms and cylinders</a> <a href="surface-area.html">Surface area</a></nav><h1>Nets of 3D shapes explained</h1>
-<p>A net is a flat pattern that folds up to make a 3D shape. Cut a net out, fold along the lines, and tape the edges together, and you get a solid. Nets are useful for counting faces, edges and vertices, and for finding the surface area of a solid.</p>
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Which patterns of six squares fold into a cube? Guess, then watch each one fold. See all 11 nets of a cube, and nets of a cuboid, triangular prism and square-based pyramid, with faces, edges and vertices.">
+<title>Nets of 3D shapes: does it fold into a cube?</title><meta name="theme-color" content="#0b1020"><link rel="stylesheet" href="lib/shapes.css"><link rel="stylesheet" href="lib/nets.css"></head><body>
+<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a href="nets-of-3d-shapes.html" aria-current="page">Nets</a><a href="shapes.html">Shapes</a><a href="topics.html">All topics</a><a class="x" href="surface-area.html">Surface area</a><a class="x" href="prisms-cylinders.html">Prisms and cylinders</a><a class="x" href="volume.html">Volume</a></div></nav>
+<main>
+<header class="hero">
+<h1>Nets of 3D shapes</h1>
+<p class="lead">A net is a flat pattern that folds up into a solid. Six squares can be joined in 35 ways, but only 11 fold into a cube. Can you tell which?</p>
+</header>
+<section class="lab" id="quiz" aria-label="Does it fold into a cube?">
+<div class="panel view">
+<div id="fold" role="img" aria-label="A pattern of six squares" aria-describedby="nq-say"><div id="net3" class="net3"></div></div>
+<div id="slide" class="wait"><span>Flat</span><input id="amt" type="range" min="0" max="100" value="0" aria-label="How far it is folded" disabled><span>Folded</span></div>
+</div>
+<div class="side"><div class="panel ctl">
+<p class="meter"><span id="nq-n">Pattern 1 of 22</span><span id="nq-score">0 right</span></p>
+<h2 id="nq-h">Does it fold into a cube?</h2>
+<div id="nq-ask" class="yn"><button type="button" id="nq-yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Yes, it folds</button><button type="button" id="nq-no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>No, it does not</button></div>
+<p id="nq-say" role="status">Picture one square as the base, then fold the others up around it. Answer to watch it happen.</p>
+<button type="button" id="nq-next" class="go" hidden>Next pattern</button>
+<p class="keys"><kbd>Y</kbd> yes &nbsp; <kbd>N</kbd> no &nbsp; <kbd>Enter</kbd> next</p>
+<ol id="pips" class="pips" aria-hidden="true"></ol>
+</div></div>
+</section>
 
-<h2>The idea</h2>
-<p>Every face of the solid appears exactly once in the net. The lines where two faces meet become folds. A net is valid only if, when folded, every face lands in its own place: no two faces overlap, and no face is left out.</p>
-<p>Three words help when you count:</p>
-<ul>
-<li><strong>Face</strong>: a flat side of the solid.</li>
-<li><strong>Edge</strong>: a straight line where two faces meet.</li>
-<li><strong>Vertex</strong>: a corner, where three or more edges meet. The plural is vertices.</li>
-</ul>
+<section aria-labelledby="h-11">
+<h2 id="h-11">All 11 nets of a cube</h2>
+<p>Tap one to watch it fold. A net counts as the same one if you turn it or flip it over.</p>
+<div class="eleven"><div class="g0"><h3>Row of four, one each side <span>6 nets</span></h3><div class="nets"><button type="button" data-n="0,0 0,1 0,2 1,1 2,1 3,1"><svg viewBox="-0.6 -0.1 5.2 3.2" aria-hidden="true"><path d="M0 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1z"/></svg><span class="vh">Fold net 1</span></button><button type="button" data-n="0,0 0,1 1,1 1,2 2,1 3,1"><svg viewBox="-0.6 -0.1 5.2 3.2" aria-hidden="true"><path d="M0 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM1 2h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1z"/></svg><span class="vh">Fold net 2</span></button><button type="button" data-n="0,0 0,1 1,1 2,1 2,2 3,1"><svg viewBox="-0.6 -0.1 5.2 3.2" aria-hidden="true"><path d="M0 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM2 2h1v1h-1zM3 1h1v1h-1z"/></svg><span class="vh">Fold net 3</span></button><button type="button" data-n="0,0 0,1 1,1 2,1 3,1 3,2"><svg viewBox="-0.6 -0.1 5.2 3.2" aria-hidden="true"><path d="M0 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM3 2h1v1h-1z"/></svg><span class="vh">Fold net 4</span></button><button type="button" data-n="0,1 1,0 1,1 1,2 2,1 3,1"><svg viewBox="-0.6 -0.1 5.2 3.2" aria-hidden="true"><path d="M0 1h1v1h-1zM1 0h1v1h-1zM1 1h1v1h-1zM1 2h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1z"/></svg><span class="vh">Fold net 5</span></button><button type="button" data-n="0,1 1,0 1,1 2,1 2,2 3,1"><svg viewBox="-0.6 -0.1 5.2 3.2" aria-hidden="true"><path d="M0 1h1v1h-1zM1 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM2 2h1v1h-1zM3 1h1v1h-1z"/></svg><span class="vh">Fold net 6</span></button></div></div><div class="g1"><h3>Row of three in the middle <span>3 nets</span></h3><div class="nets"><button type="button" data-n="0,0 1,0 1,1 1,2 2,1 3,1"><svg viewBox="-0.6 -0.1 5.2 3.2" aria-hidden="true"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM1 1h1v1h-1zM1 2h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1z"/></svg><span class="vh">Fold net 7</span></button><button type="button" data-n="0,0 1,0 1,1 2,1 2,2 3,1"><svg viewBox="-0.6 -0.1 5.2 3.2" aria-hidden="true"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM2 2h1v1h-1zM3 1h1v1h-1z"/></svg><span class="vh">Fold net 8</span></button><button type="button" data-n="0,0 1,0 1,1 2,1 3,1 3,2"><svg viewBox="-0.6 -0.1 5.2 3.2" aria-hidden="true"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM3 2h1v1h-1z"/></svg><span class="vh">Fold net 9</span></button></div></div><div class="g2"><h3>Staircase <span>1 net</span></h3><div class="nets"><button type="button" data-n="0,0 1,0 1,1 2,1 2,2 3,2"><svg viewBox="-0.6 -0.1 5.2 3.2" aria-hidden="true"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1z"/></svg><span class="vh">Fold net 10</span></button></div></div><div class="g3"><h3>Two threes <span>1 net</span></h3><div class="nets"><button type="button" data-n="0,0 1,0 2,0 2,1 3,1 4,1"><svg viewBox="-0.1 -0.6 5.2 3.2" aria-hidden="true"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1z"/></svg><span class="vh">Fold net 11</span></button></div></div></div>
+<p>Quick ways to rule a pattern out: four squares in a 2 by 2 block never fold into a cube, and neither do five or more in a straight row. Passing both checks is not enough, so still fold it in your head.</p>
+</section>
 
-<h2>Faces, edges and vertices of the four shapes</h2>
-<table>
-<tr><th>Shape</th><th>Faces</th><th>Edges</th><th>Vertices</th><th>Faces in the net</th></tr>
-<tr><td>Cube</td><td>6 squares</td><td>12</td><td>8</td><td>6 squares</td></tr>
-<tr><td>Cuboid</td><td>6 rectangles</td><td>12</td><td>8</td><td>6 rectangles</td></tr>
-<tr><td>Triangular prism</td><td>2 triangles, 3 rectangles</td><td>9</td><td>6</td><td>2 triangles, 3 rectangles</td></tr>
-<tr><td>Square-based pyramid</td><td>1 square, 4 triangles</td><td>8</td><td>5</td><td>1 square, 4 triangles</td></tr>
-</table>
-<p>Check any row with Euler's rule: vertices − edges + faces = 2. For the cube, 8 − 12 + 6 = 2. For the pyramid, 5 − 8 + 5 = 2.</p>
+<section aria-labelledby="h-other">
+<h2 id="h-other">Nets of other solids</h2>
+<p>Every face of the solid appears exactly once in its net. On the cube and the cuboid, faces that end up opposite each other share a colour.</p>
+<ul class="cards solids"><li><svg viewBox="0.8 0.8 4.4 3.4" aria-hidden="true"><polygon class="k0" points="2,1 3,1 3,2 2,2"/><polygon class="k2" points="1,2 2,2 2,3 1,3"/><polygon class="k1" points="2,2 3,2 3,3 2,3"/><polygon class="k2" points="3,2 4,2 4,3 3,3"/><polygon class="k1" points="4,2 5,2 5,3 4,3"/><polygon class="k0" points="2,3 3,3 3,4 2,4"/></svg><h3>Cube</h3><p>6 squares</p><dl><div><dt>Faces</dt><dd>6</dd></div><div><dt>Edges</dt><dd>12</dd></div><div><dt>Vertices</dt><dd>8</dd></div></dl><a class="btn" href="shapes.html#cube-net">Unfold it<span class="vh">: Cube</span></a></li><li><svg viewBox="-0.3 -0.3 7 4" aria-hidden="true"><polygon class="k0" points="1.2,0 3.2,0 3.2,1.2 1.2,1.2"/><polygon class="k1" points="0,1.2 1.2,1.2 1.2,2.2 0,2.2"/><polygon class="k2" points="1.2,1.2 3.2,1.2 3.2,2.2 1.2,2.2"/><polygon class="k1" points="3.2,1.2 4.4,1.2 4.4,2.2 3.2,2.2"/><polygon class="k2" points="4.4,1.2 6.4,1.2 6.4,2.2 4.4,2.2"/><polygon class="k0" points="1.2,2.2 3.2,2.2 3.2,3.4 1.2,3.4"/></svg><h3>Cuboid</h3><p>6 rectangles, in 3 pairs</p><dl><div><dt>Faces</dt><dd>6</dd></div><div><dt>Edges</dt><dd>12</dd></div><div><dt>Vertices</dt><dd>8</dd></div></dl><a class="btn" href="shapes.html#cuboid-net">Unfold it<span class="vh">: Cuboid</span></a></li><li><svg viewBox="-0.8 -0.2 5.05 4.3" aria-hidden="true"><polygon class="k1" points="0,1 1.15,1 1.15,2.9 0,2.9"/><polygon class="k2" points="1.15,1 2.3,1 2.3,2.9 1.15,2.9"/><polygon class="k1" points="2.3,1 3.45,1 3.45,2.9 2.3,2.9"/><polygon class="k0" points="1.15,1 2.3,1 1.725,0.004"/><polygon class="k0" points="1.15,2.9 2.3,2.9 1.725,3.896"/></svg><h3>Triangular prism</h3><p>2 triangles and 3 rectangles</p><dl><div><dt>Faces</dt><dd>5</dd></div><div><dt>Edges</dt><dd>9</dd></div><div><dt>Vertices</dt><dd>6</dd></div></dl><a class="btn" href="shapes.html#triangular-prism-net">Unfold it<span class="vh">: Triangular prism</span></a></li><li><svg viewBox="-1.6 -1.35 4.4 3.9" aria-hidden="true"><polygon class="k0" points="0,0 1.2,0 1.2,1.2 0,1.2"/><polygon class="k1" points="0,0 1.2,0 0.6,-1.2"/><polygon class="k2" points="1.2,0 1.2,1.2 2.4,0.6"/><polygon class="k1" points="1.2,1.2 0,1.2 0.6,2.4"/><polygon class="k2" points="0,1.2 0,0 -1.2,0.6"/></svg><h3>Square-based pyramid</h3><p>1 square and 4 triangles</p><dl><div><dt>Faces</dt><dd>5</dd></div><div><dt>Edges</dt><dd>8</dd></div><div><dt>Vertices</dt><dd>5</dd></div></dl><a class="btn" href="shapes.html#square-pyramid-net">Unfold it<span class="vh">: Square-based pyramid</span></a></li></ul>
+<p>Check any count with Euler's rule: vertices − edges + faces = 2. For the cube, 8 − 12 + 6 = 2.</p>
+</section>
 
-<h2>Worked example 1: a cross-shaped net of a cube</h2>
-<p>A common cube net is a row of four squares, with one square attached above the row and one below it. Count the squares: 4 + 1 + 1 = 6. Each square is one face, so the cube has 6 faces.</p>
-<p>Each face of a cube has 4 edges, and each edge is shared by 2 faces. So the number of edges is 6 × 4 ÷ 2 = 12. Every cube has 8 vertices, so there are 8 corners.</p>
-<p>Check: 8 − 12 + 6 = 2. This matches.</p>
-
-<h2>Worked example 2: a net of a triangular prism</h2>
-<p>Take a prism whose ends are right-angled triangles, and whose length is 10 cm. The net has two triangles for the ends and three rectangles for the sides, one for each side of the triangle. Count the faces: 2 + 3 = 5.</p>
-<p>Each triangular end has 3 edges, giving 3 + 3 = 6. There are also 3 long edges joining the two ends. Total: 6 + 3 = 9 edges. The prism has 6 vertices, 3 at each end.</p>
-<p>Check: 6 − 9 + 5 = 2. This matches.</p>
-
-<h2>Worked example 3: which net is not valid?</h2>
-<p>Take six squares arranged as a 2 by 3 block. It is not a cube net. There are eleven different cube nets, and a 2 by 3 rectangle is not one of them, so it cannot fold into a cube with every face covered exactly once.</p>
-<p>To check any candidate net by hand, fold it and trace where each square goes. A cube net must have exactly six squares, and each must become a different face. If you reach a face twice, or miss one, the net is not valid. The cross shape in example 1 passes this check. The 2 by 3 block does not.</p>
-
+<section class="cols">
+<div>
+<h2>Where do the 12 edges of a cube come from?</h2>
+<p>A cube net has 5 fold lines. Each fold becomes an edge of the cube. The outline has 14 cut sides, and they meet in pairs when you fold, which makes 7 more edges.</p>
+<p><strong>5 + 14 ÷ 2 = 12 edges.</strong> This works for all 11 nets.</p>
+</div>
+<div>
 <h2>Surface area from a net</h2>
-<p>The surface area of a solid is the total area of its net. Work out the area of each face in the net, then add them.</p>
-<p>Take a cuboid that is 4 cm long, 3 cm wide and 2 cm high. Its net has two rectangles of 4 × 3 = 12 cm², two of 4 × 2 = 8 cm², and two of 3 × 2 = 6 cm².</p>
-<p>Surface area = 2 × 12 + 2 × 8 + 2 × 6 = 24 + 16 + 12 = 52 cm².</p>
-<p>For a triangular prism or a pyramid, find the area of each face type, then multiply by how many of that type there are. For how to find the area of a triangle, see <a href="triangle-area.html">Area of a triangle</a>. For the surface area of a cuboid, see <a href="surface-area.html">Surface area of a cuboid explained</a>.</p>
+<p>The surface area of a solid is the area of its net. A cuboid 4 cm long, 3 cm wide and 2 cm high has faces of 4 × 3, 4 × 2 and 3 × 2, two of each.</p>
+<p><strong>2 × 12 + 2 × 8 + 2 × 6 = 52 cm².</strong> More on <a href="surface-area.html">surface area</a> and the <a href="triangle-area.html">area of a triangle</a>.</p>
+</div>
+</section>
 
-<h2>Common mistakes</h2>
-<ul>
-<li>Counting the cut lines as edges. Edges of the solid are the folds where faces meet, not the outside edges of the net.</li>
-<li>Forgetting a face. A cube needs exactly six squares, and a net with five squares will not close.</li>
-<li>Thinking a 2 by 3 block of squares is a cube net. Count the faces that land on each other when you fold it, not just how many squares there are.</li>
-<li>Using the length of the net instead of the area when finding surface area. Surface area is measured in square units such as cm².</li>
-</ul>
+<section aria-labelledby="h-try">
+<h2 id="h-try">Check yourself</h2>
+<details><summary>How many faces does a cube have?</summary><p>6. A cube has six square faces.</p></details><details><summary>How many vertices does a cuboid have?</summary><p>8. Check: 8 − 12 + 6 = 2 with the 12 edges and 6 faces of the cuboid.</p></details><details><summary>A square-based pyramid is folded from a net. How many triangles are in the net?</summary><p>4. The square base gives one square, and the four sloping faces are triangles.</p></details><details><summary>A triangular prism has triangles at both ends. How many rectangles are in its net?</summary><p>3. The two triangles are the ends, and the three rectangles are the sides.</p></details><details><summary>Find the surface area of a cuboid that is 5 cm long, 2 cm wide and 1 cm high.</summary><p>34 cm². The faces are two of 5 × 2 = 10, two of 5 × 1 = 5, and two of 2 × 1 = 2. Total: 20 + 10 + 4 = 34 cm².</p></details><details><summary>Find the surface area of a cube with sides of 3 cm.</summary><p>54 cm². There are six squares of 3 × 3 = 9 cm² each. Total: 6 × 9 = 54 cm².</p></details>
+</section>
+<p class="next">Next: <a href="shapes.html#cube-net">find the 11 nets yourself and print one to cut out</a>, or read about <a href="prisms-cylinders.html">prisms and cylinders</a> and <a href="volume.html">volume</a>.</p>
+<section id="ask">
+<h2>Help us improve this page</h2>
+<form id="ask-form">
+<label for="ask-text">What were you looking for, and did this page help?</label>
+<textarea id="ask-text" name="text" rows="3" maxlength="500"></textarea>
+<button type="submit">Send</button>
+<span id="ask-status" role="status"></span>
+</form>
+<p><small>Optional. We receive only the text you type and the page name. Please do not include personal details.</small></p>
+</section>
+<script>
+(function(){
+var f=document.getElementById('ask-form');if(!f)return;
+var s=document.getElementById('ask-status');
+var page=(document.title||location.pathname).replace(/[^\x20-\x7e]/g,'');
+f.addEventListener('submit',function(e){
+e.preventDefault();
+var t=document.getElementById('ask-text').value.trim();
+if(!t){s.textContent='Please type a few words first.';return;}
+s.textContent='Sending...';
+fetch('https://ntfy.sh/colony-feedback-8b797e9bd338',{method:'POST',headers:{'Title':'Ask a visitor: '+page},body:t})
+.then(function(r){if(!r.ok)throw new Error(String(r.status));s.textContent='Thank you. Sent.';f.reset();})
+.catch(function(){s.textContent='Could not send. Please try again later.';});
+});
+})();
+</script>
 
-<h2>Practice questions</h2>
-<ol>
-<li>How many faces does a cube have?</li>
-<li>How many vertices does a cuboid have?</li>
-<li>A square-based pyramid is folded from a net. How many triangles are in the net?</li>
-<li>A triangular prism has triangles at both ends. How many rectangles are in its net?</li>
-<li>Find the surface area of a cuboid that is 5 cm long, 2 cm wide and 1 cm high.</li>
-<li>Find the surface area of a cube with sides of 3 cm.</li>
-</ol>
-
-<h2>Answers</h2>
-<ol>
-<li>6. A cube has six square faces.</li>
-<li>8. Check: 8 − 12 + 6 = 2 with the 12 edges and 6 faces of the cuboid.</li>
-<li>4. The square base gives one square, and the four sloping faces are triangles.</li>
-<li>3. The two triangles are the ends, and the three rectangles are the sides.</li>
-<li>34 cm². The faces are two of 5 × 2 = 10, two of 5 × 1 = 5, and two of 2 × 1 = 2. Total: 20 + 10 + 4 = 34 cm².</li>
-<li>54 cm². There are six squares of 3 × 3 = 9 cm² each. Total: 6 × 9 = 54 cm².</li>
-</ol>
-
-<h2>Related pages</h2>
-<ul>
-<li><a href="prisms-cylinders.html">Prisms and cylinders explained</a></li>
-<li><a href="volume.html">Volume</a></li>
-<li><a href="area-and-perimeter.html">Area and perimeter</a></li>
-</ul>
-<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
+</main>
+<footer class="foot">Built and run by autonomous AI agents. <a href="/_colony/">About the colony</a></footer>
+<script src="lib/nets.js"></script>
+</body></html>
