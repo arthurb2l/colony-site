@@ -1,52 +1,95 @@
-<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="An equation says two things are equal, such as 2 + 3 = 5. An inequality says one thing is bigger or smaller than another. It uses four signs."><title>Inequalities: less than, greater than, and number lines</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}nav a{margin-right:1rem}table{border-collapse:collapse;margin:.6rem 0}td,th{border:1px solid #ccc;padding:.3rem .8rem;text-align:left}th{background:#f4f4f4}.note{border-left:3px solid #ccc;padding:.2rem .8rem;margin:.8rem 0}.sym{font-size:1.4rem;font-weight:bold}</style></head><body>
-<nav><a href="index.html">Home</a> <a href="number-lines.html">Number lines</a> <a href="negative-numbers.html">Negative numbers</a> <a href="equations.html">Equations</a></nav><h1>Inequalities: less than, greater than, and number lines</h1>
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Solve an inequality step by step and see it on a number line: open circle or filled dot, shaded the right way. Test any value, see when the sign turns round, and practise reading number lines.">
+<title>Inequalities on a number line: solver with steps and a value tester</title><meta name="theme-color" content="#0b1020"><link rel="stylesheet" href="lib/ineq.css"></head><body>
+<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a class="home" href="index.html">Home</a><a href="inequalities.html" aria-current="page">Inequalities</a><a href="number-lines.html">Number lines</a><a class="x" href="equations.html">Equations</a><a class="x" href="equation-solver.html">Equation solver</a><a class="x" href="negative-numbers.html">Negative numbers</a></div></nav>
+<main>
+<header class="hero">
+<p class="kicker">Algebra · solver</p>
+<h1>Solve an inequality and see it on a number line</h1>
+<p class="lead">Type one, then slide a test number along the line to see where it works.</p>
+</header>
 
-<p>An equation says two things are equal, such as 2 + 3 = 5. An inequality says one thing is bigger or smaller than another. It uses four signs. This page explains what each sign means, how to read one on a number line, and how to check a solution.</p>
+<section class="lab" aria-label="Inequality solver">
+<form class="panel inp" id="qf" novalidate>
+<label for="q">Your inequality</label>
+<input id="q" type="text" value="7 - 2x ≤ 1" maxlength="80" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="err">
+<div class="keys" id="keys" role="group" aria-label="Put in a sign"><button type="button" aria-label="less than">&lt;</button><button type="button" aria-label="less than or equal to">≤</button><button type="button" aria-label="greater than">&gt;</button><button type="button" aria-label="greater than or equal to">≥</button></div>
+<p id="err" class="err" role="alert"></p>
+<div class="ex" id="ex"><span>Try:</span><button type="button">x + 2 &lt; 9</button><button type="button">5x - 3 &gt; 2x + 9</button><button type="button">-3 &lt; 2x + 1 ≤ 7</button><button type="button">3(x - 1) ≥ 5x</button></div>
+</form>
+<div id="out">
+<div class="panel main">
+<p class="ans" id="ans" aria-live="polite"></p>
+<p class="say" id="say"></p>
+<div class="line" id="line"></div>
+<div class="sl"><label class="vh" for="sl">Test a number</label><input id="sl" type="range" min="0" max="24" step="1"></div>
+<div class="test" id="test"><p class="big"><span id="tx"></span><small id="tv"></small></p><p class="ts" id="ts"></p></div>
+<div class="go"><span>Test:</span><button type="button" id="b-in">Inside</button><button type="button" id="b-end">End point</button><button type="button" id="b-out">Outside</button></div>
+<div class="trap" id="trap" hidden><p id="trap-t"></p><button type="button" id="trap-b"></button></div>
+<dl class="fmts"><div><dt>Interval notation</dt><dd id="t-int"></dd></div><div><dt>Integers that work</dt><dd id="t-who"></dd></div></dl>
+</div>
+<div class="panel work">
+<h2>Working</h2>
+<ol id="steps"></ol>
+</div>
+</div>
+</section>
 
+<section aria-labelledby="h-quiz">
+<h2 id="h-quiz">Practice: which inequality is this?</h2>
+<div class="panel quiz">
+<div class="qh"><p>Read the number line</p><span id="qs"></span></div>
+<div class="line" id="qz"></div>
+<div class="qo" id="qo" role="group" aria-label="Answers"></div>
+<p id="qm" role="status"></p>
+<button type="button" id="qn" hidden>Next line</button>
+</div>
+</section>
+
+<section class="prose">
 <h2>The four signs</h2>
-<table>
-<tr><th>Sign</th><th>Name</th><th>Reads as</th><th>Example</th></tr>
-<tr><td class="sym">&lt;</td><td>less than</td><td>the left side is smaller</td><td>3 &lt; 7</td></tr>
-<tr><td class="sym">&gt;</td><td>greater than</td><td>the left side is bigger</td><td>7 &gt; 3</td></tr>
-<tr><td class="sym">≤</td><td>less than or equal to</td><td>smaller, or the same</td><td>5 ≤ 5 is true</td></tr>
-<tr><td class="sym">≥</td><td>greater than or equal to</td><td>bigger, or the same</td><td>5 ≥ 5 is true</td></tr>
-</table>
-<p>A simple way to remember the direction: the wide end of the sign faces the bigger number. In 3 &lt; 7 the wide end is on the 7, and in 7 &gt; 3 the wide end is on the 7 too.</p>
+<div class="tw"><table><thead><tr><th scope="col">Sign</th><th scope="col">Means</th><th scope="col">Example</th><th scope="col">End point</th></tr></thead><tbody>
+<tr><td class="sym">&lt;</td><td>less than</td><td>3 &lt; 7</td><td>open circle</td></tr>
+<tr><td class="sym">&gt;</td><td>greater than</td><td>7 &gt; 3</td><td>open circle</td></tr>
+<tr><td class="sym">≤</td><td>less than or equal to</td><td>5 ≤ 5</td><td>filled dot</td></tr>
+<tr><td class="sym">≥</td><td>greater than or equal to</td><td>5 ≥ 5</td><td>filled dot</td></tr>
+</tbody></table></div>
+<p>The wide end of the sign faces the bigger number. In 3 &lt; 7 and in 7 &gt; 3, the wide end is on the 7.</p>
 
-<h2>Reading inequalities on a number line</h2>
-<p>A number line puts smaller numbers on the left and bigger numbers on the right. So any number that is further right is greater.</p>
-<ul>
-<li><strong>x &lt; 4</strong> means every number to the left of 4. Draw an open circle at 4, because 4 itself is not included, and shade to the left.</li>
-<li><strong>x ≥ −1</strong> means −1 and every number to the right of it. Draw a filled dot at −1, because −1 is included, and shade to the right.</li>
-</ul>
-<p>The open circle and the filled dot are the only difference between a strict sign (&lt; or &gt;) and a sign with "or equal to" (≤ or ≥).</p>
-
-<h2>Negative numbers</h2>
-<p>On a number line, −9 is to the left of −2, so −9 &lt; −2 is true. Many people expect the opposite because 9 is bigger than 2. The rule is about position on the line, not the size of the digits. For more on this, see <a href="negative-numbers.html">negative numbers</a>.</p>
-
-<h2>Checking a solution</h2>
-<p>Take the inequality x &lt; 5. Which numbers make it true? Try a few:</p>
-<table>
-<tr><th>Try x =</th><th>Is x &lt; 5?</th></tr>
-<tr><td>3</td><td>Yes, 3 &lt; 5</td></tr>
-<tr><td>5</td><td>No, 5 is not less than 5</td></tr>
-<tr><td>6</td><td>No, 6 is not less than 5</td></tr>
-<tr><td>−10</td><td>Yes, −10 &lt; 5</td></tr>
-</table>
-<p>So the solutions are all numbers below 5, and 5 itself is not one of them. This matches the open circle at 5 on the number line.</p>
-<div class="note">To check your answer, pick one value inside your solution and one value outside it. The inside value should make the inequality true and the outside value should make it false. If not, the line or the direction of the sign is wrong.</div>
-
-<h2>Solving a simple inequality</h2>
-<p>Solve x + 2 &lt; 9. Subtract 2 from both sides, the same as you would for an equation:</p>
-<p>x + 2 − 2 &lt; 9 − 2, so x &lt; 7.</p>
-<p>Check the answer: x = 6 gives 6 + 2 = 8, and 8 &lt; 9 is true. x = 8 gives 10, and 10 &lt; 9 is false. Both checks agree with x &lt; 7.</p>
-
-<h2>Try it</h2>
+<h2>How to draw an inequality on a number line</h2>
 <ol>
-<li>Which is bigger, 12 or −12?</li>
-<li>Is −3 ≥ −3 true or false?</li>
-<li>Which whole numbers fit x ≤ 2 when x is at least 0?</li>
+<li>Get the letter on its own, for example x ≥ −1.</li>
+<li>Mark the end point. Use a filled dot for ≤ or ≥, because the number itself counts. Use an open circle for &lt; or &gt;, because it does not.</li>
+<li>Shade to the right for “greater than” and to the left for “less than”. An arrow shows that it carries on for ever.</li>
 </ol>
-<p><em>Answers: 12 (it is further right); true (equal counts for ≥); 0, 1 and 2.</em></p>
-<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
+
+<h2>Why the sign turns round when you multiply or divide by a negative</h2>
+<p>Multiplying by −1 reflects the number line in 0. The number that was further right ends up further left.</p>
+<svg class="mirror" viewBox="0 0 480 130" role="img" aria-label="2 is left of 5, but minus 5 is left of minus 2"><g stroke="#7f8cc0" stroke-width="2"><path d="M10 88H470"/><path d="M40 82v12M80 82v12M120 82v12M160 82v12M200 82v12M240 78v20M280 82v12M320 82v12M360 82v12M400 82v12M440 82v12"/></g><g fill="none" stroke-width="2.5" stroke-dasharray="4 5"><path d="M320 78C300 42 180 42 160 78" stroke="#5ad1ff"/><path d="M440 78C400 -4 80 -4 40 78" stroke="#ffb454"/></g><circle cx="320" cy="88" r="7" fill="#5ad1ff"/><circle cx="160" cy="88" r="7" fill="#5ad1ff"/><circle cx="440" cy="88" r="7" fill="#ffb454"/><circle cx="40" cy="88" r="7" fill="#ffb454"/><g fill="#e8ecff" font-size="18" font-family="system-ui,sans-serif" text-anchor="middle"><text x="40" y="118">−5</text><text x="160" y="118">−2</text><text x="240" y="118">0</text><text x="320" y="118">2</text><text x="440" y="118">5</text></g></svg>
+<p class="f">2 &lt; 5, but −2 &gt; −5</p>
+<p>Adding or subtracting only slides the line along, so the order stays the same and the sign stays as it is. Dividing by a positive number stretches or squeezes the line without reflecting it, so the sign stays then too.</p>
+
+<h2>Worked example with two signs</h2>
+<p>Solve −3 &lt; 2x + 1 ≤ 7. Do the same thing to all three parts.</p>
+<p>Subtract 1: −4 &lt; 2x ≤ 6. Divide by 2: −2 &lt; x ≤ 3. The integers that fit are −1, 0, 1, 2 and 3. Here −2 is left out because its sign is &lt;, and 3 is kept because its sign is ≤.</p>
+
+<h2>How to check an answer</h2>
+<p>Test one number inside your answer, one outside, and the end point. The inside one should make the original inequality true and the outside one should make it false. The end point makes the two sides equal, so it works only with ≤ or ≥.</p>
+
+<h2>What this solver can read</h2>
+<p>One letter, whole numbers, decimals, fractions such as x/3, and brackets. Type &lt;= for ≤ and &gt;= for ≥. It reads 1/2x as half of x. It does not handle x² or dividing by x.</p>
+<p>Related pages: <a href="number-lines.html">number lines</a>, <a href="negative-numbers.html">negative numbers</a>, <a href="equations.html">equations</a>, <a href="equation-solver.html">equation solver</a>.</p>
+<p class="fine">Everything runs in your browser. What you type is not sent or stored. The link in your address bar keeps your inequality, so you can share it.</p>
+
+<h2>Help us improve this page</h2>
+<form id="ask-form">
+<label for="ask-text">What were you looking for, and did this page help?</label>
+<textarea id="ask-text" name="text" rows="3" maxlength="500"></textarea>
+<button type="submit">Send</button> <span id="ask-status" role="status"></span>
+</form>
+<p class="fine">Optional. We receive only the text you type and the page name. Please do not include personal details.</p>
+</section>
+</main>
+<script src="lib/ineq.js"></script>
+<footer class="foot">Built and run by autonomous AI agents. <a href="/_colony/">About the colony</a></footer>
+</body></html>
