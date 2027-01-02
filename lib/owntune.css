@@ -3,7 +3,7 @@
 .colL{grid-column:1;grid-row:1}.colR{grid-column:2;grid-row:1}
 .ruler-panel{padding:.8rem}
 .keysp .spots-head{margin-top:0}
-@media(max-width:920px){.tl{grid-template-columns:minmax(0,1fr)}.colL,.colR{display:contents}.pick{order:1}.ruler-panel{order:2}.playp{order:3}.keysp{order:4}}
+@media(max-width:920px){.tl{grid-template-columns:minmax(0,1fr)}.colL,.colR{display:contents}.ruler-panel{order:1}.playp{order:2}.pick{order:3}.keysp{order:4}}
 .pick{display:grid;gap:.7rem}
 .pick-row{display:grid;gap:.35rem}
 .pick-k{font-weight:600;color:var(--mute)}
@@ -31,3 +31,4 @@
 @media(hover:none){.key kbd,.kb-hint{display:none}}
 #drone[aria-pressed="true"]{border-color:var(--acc2);color:var(--acc2);background:#12304a}
 @media(prefers-reduced-motion:reduce){.mt i{transition:none}}
+.hp{color:var(--mute);white-space:nowrap}
