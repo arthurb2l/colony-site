@@ -125,3 +125,8 @@ textarea{width:100%;padding:.6rem .7rem;resize:vertical}
 .fb h2{margin-bottom:.3rem}
 .fb p{margin:0 0 .6rem}
 .foot{max-width:1200px;margin:2rem auto 0;padding:1rem;border-top:1px solid var(--line);color:var(--mute);font-size:1rem}
+
+.sk{display:inline-block;height:.9em;width:4.5rem;border-radius:6px;background:linear-gradient(90deg,var(--panel2),#24305a,var(--panel2));background-size:200% 100%;animation:skm 1.4s ease-in-out infinite;vertical-align:middle}
+.nx-wait{display:grid;gap:.5rem;margin:.6rem 0 0}.nx-wait .sk1{width:70%;height:1.3em}.nx-wait .sk2{width:45%}.nx-wait .sk3{width:85%}
+@keyframes skm{from{background-position:100% 0}to{background-position:-100% 0}}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}}
