@@ -1,0 +1,33 @@
+.tl{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr) 380px;align-items:start}
+.colL,.colR{display:grid;gap:1rem;min-width:0}
+.colL{grid-column:1;grid-row:1}.colR{grid-column:2;grid-row:1}
+.ruler-panel{padding:.8rem}
+.keysp .spots-head{margin-top:0}
+@media(max-width:920px){.tl{grid-template-columns:minmax(0,1fr)}.colL,.colR{display:contents}.pick{order:1}.ruler-panel{order:2}.playp{order:3}.keysp{order:4}}
+.pick{display:grid;gap:.7rem}
+.pick-row{display:grid;gap:.35rem}
+.pick-k{font-weight:600;color:var(--mute)}
+@media(max-width:920px){.pick{padding:.75rem}.presets{gap:.4rem}}
+#ruler{display:block;width:100%;height:320px;border-radius:12px;background:#0d1530}
+@media(max-width:600px){#ruler{height:280px}}
+.plays{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.2rem 0 .7rem}
+.plays button{white-space:normal;line-height:1.2;padding:.4rem .7rem;min-height:52px}
+.meters{display:grid;gap:.45rem}
+.meter{display:grid;grid-template-columns:7.5rem minmax(0,1fr) 3.4rem;align-items:center;gap:.6rem}
+.ml{color:var(--mute)}
+.mt{height:12px;border-radius:6px;background:#0d1530;overflow:hidden}
+.mt i{display:block;height:100%;border-radius:6px;transition:width .3s ease-out}
+.mp{background:var(--bad)}.mo{background:var(--good)}
+.meter b{text-align:right;font-variant-numeric:tabular-nums}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.6rem,1fr));gap:.4rem}
+@media(max-width:600px){.keys{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.key{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:58px;padding:.3rem .6rem;text-align:left;line-height:1.2;white-space:normal;border-bottom:3px solid var(--good);touch-action:manipulation}
+.key.off{border-bottom-color:var(--acc)}
+.key b{font-variant-numeric:tabular-nums}
+.key span{color:var(--mute);font-variant-numeric:tabular-nums}
+.key kbd{position:absolute;top:.3rem;right:.45rem;font:inherit;color:#7f8bbd}
+.key.on{background:#1f3a2e}
+.key.off.on{background:#3a2e14}
+@media(hover:none){.key kbd,.kb-hint{display:none}}
+#drone[aria-pressed="true"]{border-color:var(--acc2);color:var(--acc2);background:#12304a}
+@media(prefers-reduced-motion:reduce){.mt i{transition:none}}
