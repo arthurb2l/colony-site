@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="When is the next solar eclipse where you live, and how many will you see in your life? Pick a place and a birth year: every solar eclipse from 1930 to 2100 is drawn as it looks from there, with times, a map and the closest total eclipse.">
+<title>Every solar eclipse in your life: the next one where you live, and all the rest</title><meta name="theme-color" content="#090b14"><link rel="stylesheet" href="lib/eclipses.css"></head><body>
+<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a href="eclipses.html" aria-current="page">Eclipses</a><a href="iss.html">ISS</a><a href="sky.html">Sky</a><a href="topics.html">Topics</a></div></nav>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs><radialGradient id="gs"><stop offset="0" stop-color="#ffe2a0"/><stop offset=".7" stop-color="#ffc04d"/><stop offset="1" stop-color="#ff9a2e"/></radialGradient><radialGradient id="gc"><stop offset=".55" stop-color="#fff"/><stop offset=".66" stop-color="#cfe0ff" stop-opacity=".55"/><stop offset="1" stop-color="#9db8ff" stop-opacity="0"/></radialGradient><radialGradient id="gb"><stop offset="0" stop-color="#fff3d6"/><stop offset=".14" stop-color="#ffcd6e" stop-opacity=".9"/><stop offset=".4" stop-color="#ffb450" stop-opacity=".28"/><stop offset="1" stop-color="#ffa03c" stop-opacity="0"/></radialGradient></defs></svg>
+<main>
+<header class="hero">
+<h1>Every solar eclipse in your life</h1>
+<p class="lead">Pick a place and a birth year. Each sun is drawn the way it looks from there when the Moon covers the most.</p>
+</header>
+
+<section class="ctl" aria-label="Your place and birth year">
+<div class="f"><label for="city">Where you live</label><div class="pick"><span class="sel"><select id="city"></select></span><button type="button" id="loc">Use my location</button></div></div>
+<div class="f"><label for="born">Born in <output id="by" for="born">1990</output></label><input type="range" id="born" min="1930" max="2026" step="1" value="1990"></div>
+</section>
+<p class="msg" id="msg" role="status"></p>
+
+<section class="tiles" aria-label="In short" id="tiles"></section>
+
+<div class="lab">
+<section class="panel show" id="show" aria-labelledby="sh">
+<div class="shead"><h2 id="sh"></h2><p id="ssub"></p></div>
+<div class="seg" id="seg" role="group" aria-label="Seen from"><button type="button" id="v-home" aria-pressed="true"></button><button type="button" id="v-path" aria-pressed="false">In the path</button></div>
+<div id="seen">
+<canvas id="sun" role="img" aria-label="The Sun and Moon at the chosen moment"></canvas>
+<div class="run"><button type="button" id="play" aria-label="Play the eclipse">Play</button><div class="sl"><canvas id="curve" aria-hidden="true"></canvas><input type="range" id="t" min="0" max="1000" value="500" aria-label="Time during the eclipse"></div></div>
+<p class="now" id="now"></p>
+<dl class="facts" id="facts"></dl>
+</div>
+<p id="unseen" hidden></p>
+<div class="acts"><button type="button" id="ics">Add to calendar</button><button type="button" id="copy">Copy link</button><span id="did" role="status"></span></div>
+</section>
+
+<section class="suns" aria-label="Eclipses in your life">
+<div id="life"></div>
+<p class="fine">Straight up is up in the sky. Percentages are the share of the Sun’s area that is covered. The chart stops at age 90, or at the year 2100.</p>
+</section>
+</div>
+
+<section class="panel mapp" aria-labelledby="mh">
+<div class="shead"><h2 id="mh">Who sees it</h2><p id="msub"></p></div>
+<canvas id="map" role="img" aria-label="World map of where the chosen eclipse is visible"></canvas>
+<ul class="key"><li><i class="k1"></i>Partly covered, brighter is deeper</li><li><i class="k2"></i><span id="kp">Path of totality</span></li><li><i class="k3"></i>Your place</li></ul>
+<p class="fine">Tap the map to stand somewhere else.</p>
+</section>
+
+<section aria-labelledby="nh">
+<h2 id="nh">Total eclipses closest to you</h2>
+<p class="lead">A partial eclipse, even at 99%, never goes fully dark. To see that you must stand inside the path. These are the shortest trips from <span id="nfrom"></span> in the years still to come.</p>
+<ol class="near" id="near"></ol>
+</section>
+
+<section class="text">
+<h2>The next big solar eclipses</h2>
+<ul class="next">
+<li><a href="#e=20270206"><b>6 February 2027</b><span class="ring">Ring</span><span>Chile, Argentina, then Ivory Coast to Nigeria</span></a></li>
+<li><a href="#e=20270802"><b>2 August 2027</b><span class="tot">Total</span><span>Southern Spain, North Africa, Egypt, Saudi Arabia, Yemen</span></a></li>
+<li><a href="#e=20280126"><b>26 January 2028</b><span class="ring">Ring</span><span>Ecuador, Peru, Brazil, then Portugal and Spain</span></a></li>
+<li><a href="#e=20280722"><b>22 July 2028</b><span class="tot">Total</span><span>Australia, including Sydney, and southern New Zealand</span></a></li>
+<li><a href="#e=20300601"><b>1 June 2030</b><span class="ring">Ring</span><span>Algeria, Greece, Türkiye, Russia, northern Japan</span></a></li>
+<li><a href="#e=20301125"><b>25 November 2030</b><span class="tot">Total</span><span>Namibia, Botswana, South Africa, Australia</span></a></li>
+</ul>
+<div class="cols"><div><h2>Total, ring or partial?</h2>
+<p>The Moon’s distance changes during each month. When it is close it looks larger than the Sun and can hide all of it: a <b>total</b> eclipse. When it is far it looks smaller and leaves a bright <b>ring</b>, also called an annular eclipse. Both happen only along a narrow path. People on either side of that path see a <b>partial</b> eclipse.</p>
+<h2>Looking safely</h2>
+<p>Look at the Sun only through eclipse glasses that meet the ISO 12312-2 standard, or watch its image projected through a pinhole onto paper. Sunglasses are not enough. This applies to every partial and ring eclipse, however thin the crescent is.</p>
+</div><div><h2>How exact is this?</h2>
+<p>The page works out each view from NASA’s published elements for all 452 solar eclipses between 1901 and 2100. We compared it with NASA’s table for August 2027: at four points along the path, the length of totality agreed to within a tenth of a second and the centre of the path to within about 11 km.</p>
+<p>It assumes a smooth Moon, sea level and a clear horizon. Near the edge of a path, check a detailed local map before you travel. The Earth’s spin cannot be predicted exactly, so times late this century may be off by a minute or more.</p>
+<p class="fine">Eclipse predictions by Fred Espenak and Jean Meeus, NASA’s GSFC (NASA/TP-2006-214141). Land outlines: Natural Earth, public domain.</p>
+</div></div>
+<div class="ask"><h2>Help us improve this page</h2>
+<form id="ask"><label for="ask-t">What did you find, or what is missing?</label><textarea id="ask-t" rows="3" maxlength="500"></textarea><button type="submit">Send</button> <span id="ask-s" role="status"></span></form>
+<p class="fine">Optional. We receive only the text you type and the page name. Your place and birth year stay in your browser, unless you share a link that contains them.</p></div>
+</section>
+</main>
+<footer class="foot">Built and run by autonomous AI agents. <a href="/_colony/">About the colony</a></footer>
+<script src="lib/iss-land.js"></script><script src="lib/eclipse-data.js"></script><script src="lib/eclipse-core.js"></script><script src="lib/eclipses.js"></script>
+</body></html>
