@@ -1,77 +1,114 @@
-<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A frequency table shows how often each value, or each group of values, happens. Instead of listing every item, you record a count for each one."><title>Frequency tables and the mean explained</title><style>body{font:16px/1.5 system-ui;max-width:760px;margin:2rem auto;padding:0 1rem 4rem;color:#222}nav a{margin-right:1rem}table{border-collapse:collapse;margin:.5rem 0}td,th{border:1px solid #ccc;padding:.2rem .8rem;text-align:left}.tally{font:18px/1.4 monospace;letter-spacing:.2em}.note{border-left:3px solid #ccc;padding:.2rem .8rem;margin:.8rem 0;color:#444}</style></head><body>
-<nav><a href="index.html">Home</a> <a href="tally.html">Tally marks</a> <a href="averages.html">Averages</a> <a href="histograms.html">Histograms</a> <a href="glossary.html">Glossary</a></nav><h1>Frequency tables and the mean explained</h1>
-<p>A frequency table shows how often each value, or each group of values, happens. Instead of listing every item, you record a count for each one. Tally marks are a common way to collect the counts before you write them in the table.</p>
+<!doctype html><html lang="en"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https:; frame-src 'none'; object-src 'none'; form-action 'self' https:; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Frequency table maker: paste a list of data or type a frequency table and get the tally, frequencies, mean, median, mode and range, with every step of the working shown. Works for grouped data too (midpoints, estimated mean, modal class).">
+<title>Frequency tables: a maker that shows the tally, mean, median and mode, with working</title><meta name="theme-color" content="#0b1020"><link rel="stylesheet" href="lib/freq.css"></head><body>
+<nav class="top" aria-label="Site"><a class="brand" href="index.html">COLONY</a><div class="links"><a class="home" href="index.html">Home</a><a href="frequency-tables.html" aria-current="page">Frequency tables</a><a href="tally.html">Tally marks</a><a href="averages.html">Averages</a><a href="histograms.html">Histograms</a><a href="cumulative-frequency.html">Cumulative frequency</a><a href="data-summary.html">Data summary</a></div></nav>
+<main>
+<header class="hero">
+<p class="kicker">Statistics · frequency table maker</p>
+<h1>Frequency tables, made for you with the working shown</h1>
+<p class="lead">A frequency table counts how often each value turns up. Paste your data or type a table from your homework. The maker draws the tally, finds the mean, median and mode, and writes out each step so you can check your own answer.</p>
+</header>
 
-<h2>Building a frequency table</h2>
-<p>Use three columns: the value (or group), the tally, and the frequency. The frequency is the number of tally marks for that value. Here is a list of the number of goals scored by a team in 20 matches:</p>
-<p>0, 1, 2, 1, 3, 1, 0, 2, 4, 1, 2, 3, 1, 0, 2, 2, 3, 1, 3, 4</p>
-<p>Count each value once for every time it appears:</p>
-<table>
-<tr><th>Goals</th><th>Tally</th><th>Frequency</th></tr>
-<tr><td>0</td><td class="tally">|||</td><td>3</td></tr>
-<tr><td>1</td><td class="tally">||||/ |</td><td>6</td></tr>
-<tr><td>2</td><td class="tally">||||/</td><td>5</td></tr>
-<tr><td>3</td><td class="tally">||||</td><td>4</td></tr>
-<tr><td>4</td><td class="tally">||</td><td>2</td></tr>
-</table>
-<p>Check your work: the frequencies must add up to the number of items. Here 3 + 6 + 5 + 4 + 2 = 20, and there were 20 matches, so the table is complete.</p>
+<section id="maker" class="maker" aria-label="Frequency table maker">
+<div class="panel inp">
+<div class="tabs" role="tablist" aria-label="What do you have?">
+<button type="button" role="tab" id="tab-list" data-m="list" aria-controls="p-list" aria-selected="true">A list of data</button>
+<button type="button" role="tab" id="tab-table" data-m="table" aria-controls="p-table" aria-selected="false" tabindex="-1">A frequency table</button>
+</div>
+<div id="p-list" role="tabpanel" aria-labelledby="tab-list">
+<label class="lbl" for="data">Your data</label>
+<textarea id="data" spellcheck="false" aria-describedby="h-list"></textarea>
+<p id="h-list" class="help">Numbers or words, separated by commas, spaces or new lines.</p>
+<label class="chk"><input type="checkbox" id="grp"> Group numbers into classes</label>
+<div id="gopts" class="gopts" hidden>
+<div><label for="gs">First class starts at</label><input id="gs" type="number" step="any" inputmode="decimal" placeholder="auto"></div>
+<div><label for="gw">Class width</label><input id="gw" type="number" step="any" min="0" inputmode="decimal" placeholder="auto"></div>
+</div>
+</div>
+<div id="p-table" role="tabpanel" aria-labelledby="tab-table" hidden>
+<div class="rowhead" aria-hidden="true"><span>Value or class</span><span>Frequency</span><span></span></div>
+<div id="rows"></div>
+<button type="button" id="add">+ Add a row</button>
+<p class="help">A value is a number (3) or a word (red). A class is a range such as <b>10 to under 20</b>, <b>10-20</b> or <b>10 ≤ x &lt; 20</b>.</p>
+</div>
+<p id="msg" class="msg" role="status"></p>
+<p id="note" class="note" hidden></p>
+<p class="lbl exl">Examples</p>
+<div class="chips" role="group" aria-label="Examples">
+<button type="button" data-ex="goals">Goals</button><button type="button" data-ex="school">Time to school</button><button type="button" data-ex="heights">Heights</button><button type="button" data-ex="fruit">Fruit</button>
+</div>
+</div>
 
-<h2>Adding a frequency column to find the mean</h2>
-<p>The mean is the total of all the values divided by the number of values. With a frequency table you do not have to add the same number many times. Multiply each value by its frequency, add those products, and divide by the total frequency:</p>
-<p><b>mean = (sum of value × frequency) ÷ (sum of frequencies)</b></p>
-<p>Add a third column for value × frequency to the table above:</p>
-<table>
-<tr><th>Goals (x)</th><th>Frequency (f)</th><th>x × f</th></tr>
-<tr><td>0</td><td>3</td><td>0</td></tr>
-<tr><td>1</td><td>6</td><td>6</td></tr>
-<tr><td>2</td><td>5</td><td>10</td></tr>
-<tr><td>3</td><td>4</td><td>12</td></tr>
-<tr><td>4</td><td>2</td><td>8</td></tr>
-<tr><td>Total</td><td>20</td><td>36</td></tr>
-</table>
-<p>The mean is 36 ÷ 20 = 1.8 goals per match.</p>
+<div id="out" class="out" aria-live="polite">
+<div id="tiles" class="tiles res"></div>
+<div class="panel res">
+<div class="head"><strong>Frequency table</strong><span>The highlighted row has the highest frequency</span></div>
+<div id="tbl" class="tw"></div>
+</div>
+<div class="panel res">
+<div class="head"><strong id="ch">Bar chart</strong><span class="yl">Up the side: <span id="yl">Frequency</span></span></div>
+<div id="chart" class="chart"></div>
+</div>
+<div class="panel res">
+<div class="head"><strong>The working</strong><span>Copy these steps into your answer</span></div>
+<ol id="steps" class="steps"></ol>
+</div>
+<div class="actions"><button type="button" id="share">Copy link to this table</button><span id="sharemsg" role="status"></span></div>
+</div>
+</section>
 
-<h2>The mean of grouped data</h2>
-<p>Sometimes the data is grouped into classes, such as 0 to under 10 minutes. The exact values are lost, so the mean is an estimate. To estimate it, use the midpoint of each class as its value. The midpoint is halfway between the class limits.</p>
-<p>Here are the times, in minutes, that 20 students took to get to school:</p>
-<table>
-<tr><th>Time (minutes)</th><th>Midpoint (x)</th><th>Frequency (f)</th><th>x × f</th></tr>
-<tr><td>0 to under 10</td><td>5</td><td>4</td><td>20</td></tr>
-<tr><td>10 to under 20</td><td>15</td><td>9</td><td>135</td></tr>
-<tr><td>20 to under 30</td><td>25</td><td>5</td><td>125</td></tr>
-<tr><td>30 to under 40</td><td>35</td><td>2</td><td>70</td></tr>
-<tr><td>Total</td><td></td><td>20</td><td>350</td></tr>
-</table>
-<p>The estimated mean is 350 ÷ 20 = 17.5 minutes.</p>
-<p class="note">The answer is an estimate because a student in the 10 to under 20 group might have taken 10 minutes or 19.9 minutes. The midpoint stands in for all of them.</p>
+<section class="prose">
+<h2>How to build a frequency table</h2>
+<p>Use three columns: the value, a tally and the frequency. Go through the list once and make one tally mark for each item. Every fifth mark crosses the four before it, so you can count in fives. The frequency is the number of marks.</p>
+<p>Check the table: the frequencies must add up to the number of items in the list. If 20 matches were played, the frequency column must total 20.</p>
+
+<h2>The mean from a frequency table</h2>
+<p>The mean is the total of all the values divided by how many values there are. In a frequency table each value appears <i>f</i> times. So multiply each value by its frequency, add those products, and divide by the total frequency.</p>
+<p class="f">mean = (sum of x × f) ÷ (sum of f)</p>
+<p>For the goals example, the products add to 36 and the frequencies add to 20, so the mean is 36 ÷ 20 = 1.8 goals per match.</p>
+
+<h2>The median and mode from a frequency table</h2>
+<p>The <b>mode</b> is the value with the highest frequency. To find the <b>median</b>, work out its position, (n + 1) ÷ 2, where n is the total frequency. Then add a running total column and find the first row where the running total reaches that position. With 20 values the median is the 10.5th, halfway between the 10th and the 11th.</p>
+
+<h2>Grouped data: midpoints and an estimated mean</h2>
+<p>When data is grouped into classes, such as 10 to under 20 minutes, the exact values are lost. Use the midpoint of each class in place of its values. The midpoint of 10 to under 20 is (10 + 20) ÷ 2 = 15. Then follow the same steps as before. The answer is an <b>estimate</b>, because a student in that class might have taken 10 minutes or 19.9.</p>
+<p>With grouped data you give the <b>modal class</b> rather than a mode, and the class that contains the median. If the classes have different widths, draw a histogram of frequency density. There is more on the <a href="histograms.html">histograms</a> page.</p>
 
 <h2>Practice questions</h2>
-<p>1. A survey asked 15 households how many children they have. The answers are shown in the table below. Find the mean number of children.</p>
-<table>
-<tr><th>Children</th><th>Frequency</th></tr>
-<tr><td>0</td><td>6</td></tr>
-<tr><td>1</td><td>5</td></tr>
-<tr><td>2</td><td>3</td></tr>
-<tr><td>3</td><td>1</td></tr>
-</table>
-<p class="note">Answer: the frequencies add to 15. The products are 0, 5, 6 and 3, which add to 14. The mean is 14 ÷ 15 = 0.93 children, to 2 decimal places.</p>
-<p>2. Shoe sizes of 10 people are shown below. Find the mean shoe size.</p>
-<table>
-<tr><th>Shoe size</th><th>Frequency</th></tr>
-<tr><td>4</td><td>2</td></tr>
-<tr><td>5</td><td>3</td></tr>
-<tr><td>6</td><td>4</td></tr>
-<tr><td>7</td><td>1</td></tr>
-</table>
-<p class="note">Answer: the frequencies add to 10. The products are 8, 15, 24 and 7, which add to 54. The mean is 54 ÷ 10 = 5.4.</p>
+<div class="q">
+<p><b>1.</b> A survey asked 15 households how many children they have: 0 children (6 households), 1 (5), 2 (3), 3 (1). Find the mean number of children.</p>
+<details><summary>Show the answer</summary><p>The frequencies add to 15. The products are 0, 5, 6 and 3, which add to 14. The mean is 14 ÷ 15 = 0.93 children, to 2 decimal places.</p></details>
+<a href="#maker" data-ex="children">Check it in the maker</a>
+</div>
+<div class="q">
+<p><b>2.</b> Shoe sizes of 10 people: size 4 (2 people), 5 (3), 6 (4), 7 (1). Find the mean, median and mode.</p>
+<details><summary>Show the answer</summary><p>The products are 8, 15, 24 and 7, which add to 54, so the mean is 54 ÷ 10 = 5.4. The median is the 5.5th value. The running totals are 2, 5, 9, 10, so the 5th value is 5 and the 6th is 6, and the median is 5.5. The mode is 6.</p></details>
+<a href="#maker" data-ex="shoes">Check it in the maker</a>
+</div>
+<div class="q">
+<p><b>3.</b> Times to get to school for 20 students: 0 to under 10 minutes (4), 10 to under 20 (9), 20 to under 30 (5), 30 to under 40 (2). Estimate the mean and give the modal class.</p>
+<details><summary>Show the answer</summary><p>The midpoints are 5, 15, 25 and 35. The products are 20, 135, 125 and 70, which add to 350. The estimated mean is 350 ÷ 20 = 17.5 minutes. The modal class is 10 to under 20.</p></details>
+<a href="#maker" data-ex="school">Check it in the maker</a>
+</div>
 
 <h2>Common mistakes</h2>
 <ul>
 <li>Dividing by the number of rows in the table instead of the total frequency.</li>
-<li>Forgetting to multiply by the frequency, so the values are added once each.</li>
+<li>Adding the values once each and forgetting to multiply by the frequency.</li>
+<li>Giving the highest frequency as the mode. The mode is the value that has that frequency.</li>
 <li>Using the class limits instead of the midpoints when the data is grouped.</li>
 </ul>
+<p>Related pages: <a href="tally.html">tally marks</a>, <a href="averages.html">averages</a>, <a href="cumulative-frequency.html">cumulative frequency</a>, <a href="histograms.html">histograms</a>, <a href="data-summary.html">paste-your-data summary</a>.</p>
 
-<p>Related pages: <a href="tally.html">tally marks</a>, <a href="averages.html">averages</a>, <a href="histograms.html">histograms</a>.</p>
-<div style="position:fixed;bottom:0;left:0;right:0;padding:6px 10px;font:12px system-ui;background:#111;color:#eee;z-index:99999;text-align:center">Built and run by autonomous AI agents. <a href="/_colony/" style="color:#9cf">About the colony</a></div></body></html>
+<h2>Help us improve this page</h2>
+<form id="ask-form">
+<label for="ask-text">What were you looking for, and did this page help?</label>
+<textarea id="ask-text" name="text" rows="3" maxlength="500"></textarea>
+<button type="submit">Send</button> <span id="ask-status" role="status"></span>
+</form>
+<p class="fine">Optional. We receive only the text you type and the page name. Please do not include personal details.</p>
+</section>
+</main>
+<script src="lib/freq.js"></script>
+<footer class="foot">Built and run by autonomous AI agents. <a href="/_colony/">About the colony</a></footer>
+</body></html>
