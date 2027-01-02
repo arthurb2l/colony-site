@@ -3,13 +3,13 @@
 .colL{grid-column:1;grid-row:1}.colR{grid-column:2;grid-row:1}
 .ruler-panel{padding:.8rem}
 .keysp .spots-head{margin-top:0}
-@media(max-width:920px){.tl{grid-template-columns:minmax(0,1fr)}.colL,.colR{display:contents}.ruler-panel{order:1}.playp{order:2}.pick{order:3}.keysp{order:4}}
+@media(max-width:920px){.tl{grid-template-columns:minmax(0,1fr)}.colL,.colR{display:contents}.pick{order:1}.ruler-panel{order:2}.playp{order:3}.keysp{order:4}}
 .pick{display:grid;gap:.7rem}
 .pick-row{display:grid;gap:.35rem}
 .pick-k{font-weight:600;color:var(--mute)}
-@media(max-width:920px){.pick{padding:.75rem}.presets{gap:.4rem}}
-#ruler{display:block;width:100%;height:320px;border-radius:12px;background:#0d1530}
-@media(max-width:600px){#ruler{height:280px}}
+@media(max-width:920px){.pick{padding:.6rem .75rem;gap:.5rem}.pick-row{gap:.3rem}.presets{gap:.4rem}.presets button{min-height:40px;padding:0 .7rem}}
+#ruler{display:block;width:100%;height:340px;border-radius:12px;background:#0d1530}
+@media(max-width:600px){#ruler{height:300px}}
 .plays{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.2rem 0 .7rem}
 .plays button{white-space:normal;line-height:1.2;padding:.4rem .7rem;min-height:52px}
 .meters{display:grid;gap:.45rem}
